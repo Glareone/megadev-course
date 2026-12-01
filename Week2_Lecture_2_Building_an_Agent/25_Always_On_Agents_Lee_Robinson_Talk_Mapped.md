@@ -45,6 +45,19 @@ All talk claims below come from secondary summaries.
 | Record errors, fix prompts, evaluate, maybe train | [20](20_Repair_Tool_Calls_Before_A_Step_Is_Spent.md), [W2L1 16](../Week2_Lecture_1_Agent_Primitives/16_Evals_For_Agent_Changes.md) |
 | Better models make the interface simpler: direct it by talking, not by approving every command | [12](12_Sandbox_For_Agent_Code_Pi_And_Search_Execute.md) section 7 |
 
+The two rows marked not covered, as flows:
+
+```mermaid
+flowchart LR
+    E["Events"] --> R["Trigger router: dedupe, add to conversation, batch"]
+    R --> A["Agent"]
+    A --> H["Heuristics: interrupt me?"]
+    Q["Retrieval: conversation"] --> F["Files or APIs"] --> W["Web"] --> B["Browser or desktop"] --> M["Ask me last"]
+    style H fill:#d44,stroke:#d44,color:#fff
+    style M fill:#d44,stroke:#d44,color:#fff
+    style R fill:#888,stroke:#888,color:#fff
+```
+
 ## 4. Where the secondary sources disagree
 
 The tianpan.co write-up says its Temporal and Firecracker details are its own recommended implementation and go beyond what the talk confirms. The YouTubeSummary page, generated from the video, says the talk names both. I cannot settle it without the video.
@@ -72,9 +85,9 @@ The secondary sources describe a design that my existing notes already cover alm
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | The talk is 45 minutes, by Lee Robinson, for Stanford CS146S, with six chapters | **Unverified** | [Digg](https://digg.com/ai/vra86c5o) quoting the speaker's post, [Lifeboat](https://lifeboat.com/blog/2026/10/stanford-cs146s-how-always-on-agents-work). The X post returned HTTP 402 | 2026-11-22 |
+| 1 | The talk is 45 minutes, by Lee Robinson, for Stanford CS146S, with six chapters | **Unverified** | [Digg](https://digg.com/ai/vra86c5o) quoting the speaker's post, [Lifeboat](https://lifeboat.com/blog/2026/10/stanford-cs146s-how-always-on-agents-work). The X post returned HTTP 402. Course site (https://cs146s.stanford.edu) unreachable on 2026-12-01 (DNS error), no transcript | 2026-12-01 |
 | 2 | Architecture, state, triggers, context practices, sub-agents, safeguards as in section 3 | **Unverified** | [YouTubeSummary](https://youtubesummary.com/summary/L1OBRtfPS34), AI-generated, and [tianpan.co](https://tianpan.co/notes/2026-10-21-designing-always-on-agent) | 2026-11-22 |
-| 3 | The talk names Temporal and Firecracker | **Unverified**, sources disagree | Same two pages | 2026-11-22 |
+| 3 | The talk names Temporal and Firecracker | **Unverified**, sources disagree | Same two pages. Course site unreachable on 2026-12-01 (DNS error), no transcript | 2026-12-01 |
 | 4 | My notes cover the listed points | **Agrees** | The notes linked in section 3 | 2026-11-22 |
 
 ## Sources

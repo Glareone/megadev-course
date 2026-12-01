@@ -102,7 +102,7 @@ Content Safety and prompt rules read text and do not enforce who may read what. 
 | 5 | promptfoo has plugins for BOLA, BFLA, RBAC, cross-session leak, SSRF, indirect injection | **Agrees** | [Plugin list](https://www.promptfoo.dev/docs/red-team/plugins/). The page states no license | 2026-11-22 |
 | 6 | PyRIT (MIT) can target custom application endpoints; garak (Apache-2.0) is model-level | **Agrees** | READMEs of [PyRIT](https://github.com/microsoft/PyRIT) and [garak](https://github.com/NVIDIA/garak), fetch summaries | 2026-11-22 |
 | 7 | Wrong-source data is an authorization defect, not a content-safety one | **Lecture-specific** reasoning | My conclusion, consistent with the S02E02 demo where identity comes from the session | 2026-11-22 |
-| 8 | Foundry's agentic red teaming applies to my agent | **Unverified** | Depends on how my agent is hosted | 2026-11-22 |
+| 8 | Foundry's agentic red teaming applies to my agent | **Unverified** for my own agent. The page scans content-risk categories (hateful and unfair, sexual, violent, self-harm, protected materials, code vulnerability, ungrounded attributes) and agent categories (prohibited actions, sensitive data leakage, task adherence, XPIA). "Only text-based scenarios are supported." Agent categories are cloud-only and cover Foundry hosted prompt and container agents; workflow agents are not supported | [AI Red Teaming Agent](https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/ai-red-teaming-agent) (ms.date 2026-08-19, updated 2026-11-24), page read | 2026-12-01 |
 
 ## Sources
 

@@ -1,4 +1,4 @@
-# 1. Two paradigms for turning text into a category: trained classifiers and LLM-based decision steps differ in setup, cost per call and upkeep, and the choice follows volume, stability of the categories and available labels
+# 01. Two paradigms for turning text into a category: trained classifiers and LLM-based decision steps differ in setup, cost per call and upkeep, and the choice follows volume, stability of the categories and available labels
 
 > Trained models (classical ML, fine-tuned encoders, managed classifiers) cost labeling and retraining but are cheap and fast per call; LLM-based steps (an LLM with an enum, a decision model) need no training and absorb change by editing text but cost more per call and depend on a provider's model lifecycle; both need a test set, and cascades combine them.
 
@@ -66,7 +66,7 @@ flowchart LR
 | Changing categories | Retrain | Edit text, re-test | Mine |
 | Probabilities and explanations | Native scores, meaning varies by service; no rationale | Decision model: normalized, not calibrated, "does not generate explanations"; plain LLM: logprobs where exposed | [03](03_Classification_Options_Market.md), Decision-1 catalog |
 | Languages | Azure about 100; DeBERTa zero-shot card English only | Model dependent | [Azure](https://learn.microsoft.com/en-us/azure/ai-services/language-service/custom-text-classification/language-support), [HF card](https://huggingface.co/MoritzLaurer/deberta-v3-base-zeroshot-v1.1-all-33) |
-| Vendor lifecycle risk | Service retirement (Vertex AutoML Text deprecated; Azure custom text classification and CLU retire 2029-03-31) | Model retirement | [Google](https://docs.cloud.google.com/vertex-ai/docs/deprecations), [Azure](https://learn.microsoft.com/en-us/azure/ai-services/language-service/custom-text-classification/overview), provider pages |
+| Vendor lifecycle risk | Service retirement (Vertex AutoML Text deprecated 2024-09-15 and shut down 2025-06-15; Azure custom text classification and CLU retire 2029-03-31) | Model retirement | [Google](https://docs.cloud.google.com/vertex-ai/docs/deprecations), [Azure](https://learn.microsoft.com/en-us/azure/ai-services/language-service/custom-text-classification/overview), provider pages |
 | Data stays with me | Self-hosted encoder possible | Ollama can run System One models locally | [Ollama](https://docs.ollama.com/api/systemone.md) |
 
 Small open models are viable on the B side: a 41-model zero-shot intent study found instruction-tuned 3B models can beat several 7B base models and the top models "statistically indistinguishable" on one dataset ([arXiv 2607.27421](https://arxiv.org/abs/2607.27421), abstract only).

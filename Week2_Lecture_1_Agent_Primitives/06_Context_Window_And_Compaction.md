@@ -1,4 +1,4 @@
-# 6. Context window: keep it small, load on demand, compact without losing what the task needs
+# 06. Context window: keep it small, load on demand, compact without losing what the task needs
 
 > I keep the context small by loading tools and results on demand and compacting the thread, and I keep it not lossy by putting durable instructions in files that are re-read after compaction, because anything said only in chat is gone.
 

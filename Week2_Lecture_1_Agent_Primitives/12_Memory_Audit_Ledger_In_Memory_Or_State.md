@@ -44,7 +44,7 @@ State is the better home for the in-run record. Putting it in the Store mixes au
 | Schemas "do not hide channels from streaming by default"; values streaming emits private channels too | The ledger can reach clients |
 | Checkpoints "write the full value of every state channel at each super-step" | The ledger is copied at every step. Growth. `DeltaChannel` stores deltas, beta, langgraph 1.2 and later |
 | `update_state` creates a new checkpoint that branches, the original stays | No mutation, but a fork is an alternate history |
-| Retention is manual ("a cron job to delete checkpoints"). Thread deletion API not confirmed | Ledger lifetime equals checkpoint lifetime |
+| Retention is manual ("a cron job to delete checkpoints"). The checkpointer interface has `adelete_thread`, but no user-facing delete call is documented | Ledger lifetime equals checkpoint lifetime |
 | Checkpointers can optionally encrypt persisted state | The ledger is plain text otherwise |
 | Audit, immutability, tamper-evidence: not found on any page read | Guarantees are mine to build |
 
@@ -99,11 +99,11 @@ State suits an ordered, per-run ledger that must not sit in memory. It is not ha
 | 2 | A node can write any channel. Schemas do not hide channels from streaming | **Agrees** | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), read | 2026-11-15 |
 | 3 | Checkpoints store the full value of every channel per super-step | **Agrees** | [Checkpointers](https://docs.langchain.com/oss/python/langgraph/checkpointers.md), first 40k of 50.6k characters read | 2026-11-15 |
 | 4 | `update_state` branches and leaves the original | **Agrees** | [Time travel](https://docs.langchain.com/oss/python/langgraph/use-time-travel), read | 2026-11-15 |
-| 5 | Private channels are stored in checkpoints | **Unverified** | Inferred: they are channels. Not stated | 2026-11-15 |
+| 5 | Private channels are stored in checkpoints | **Unverified** (inference) | The concept is documented: "Private channels that internal nodes share, but that are not part of graph input or output" ([graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)). That they are stored in checkpoints is not stated on the persistence, graph API or checkpointers pages | 2026-12-01 |
 | 6 | Store is cross-thread key-value memory, no TTL or access control documented | **Agrees** | [Stores](https://docs.langchain.com/oss/python/langgraph/stores.md), read in full | 2026-11-15 |
-| 7 | A replayed node restarts from the start and repeats side effects | **Agrees** | Checkpointers page. The durable-execution page failed to load: the URL returned the persistence page | 2026-11-15 |
-| 8 | Thread deletion API exists | **Unverified** | Two summaries conflict | 2026-11-15 |
-| 9 | LangGraph documents audit or immutability features | **Not found** | None on the pages read | 2026-11-15 |
+| 7 | A replayed node restarts from the start and repeats side effects | **Agrees**: "at-least-once semantics for node execution"; "Application code must make those effects idempotent." | [Fault tolerance](https://docs.langchain.com/oss/python/langgraph/fault-tolerance), [functional API](https://docs.langchain.com/oss/python/langgraph/functional-api), pages read | 2026-12-01 |
+| 8 | A user-facing thread deletion call exists | **Unverified** | [Checkpointers](https://docs.langchain.com/oss/python/langgraph/checkpointers) documents `adelete_thread` on `BaseCheckpointSaver`: "Delete all checkpoints and writes for a thread". No user-facing delete call is shown, and the persistence page only suggests a cron job to delete old checkpoints | 2026-12-01 |
+| 9 | LangGraph documents audit or immutability features | **Unverified**, not found | None on the pages read. The checkpointers page says updating state "does not modify the original checkpoint" | 2026-12-01 |
 | 10 | The ledger belongs in state, with an external sink | **Lecture-specific**, my position | No source | 2026-11-15 |
 
 ## Sources

@@ -2,7 +2,7 @@
 
 > Verbose is not the defect, always-on is: a long procedure is fine when it loads only for its task. The review question for each line is where it should live, and the sources agree on a list of moves I make, plus an optional softening of tone that explains instead of forcing.
 
-Related: [W2L1 05 Instructions, five parts and my tagged chapters](../Week2_Lecture_1_Agent_Primitives/05_Instructions_Five_Parts_And_Enforcement.md) · [W2L2 10 Cache and context window](../Week2_Lecture_2_Building_an_Agent/10_Cache_And_Context_Window.md) · [W2L2 14 Execution flows, one skill per conversation](../Week2_Lecture_2_Building_an_Agent/14_Execution_Flows_Skill_Tool_Or_Workflow.md) · [W2L1 02 Rethinking the skills](../Week2_Lecture_1_Agent_Primitives/02_Rethinking_The_Skills.md) · [12 Self-evolution of the harness](12_Self_Evolution_Of_Harness_On_Event.md) · [10 Instruction precedence and tool pollution](10_Sys_Prompt_vs_Skills_Content_And_Threats.md)
+Related: [W2L1 05 Instructions, five parts and what code must enforce](../Week2_Lecture_1_Agent_Primitives/05_Instructions_Five_Parts_And_Enforcement.md) · [W2L1 27 My prompt layout: tagged chapters](../Week2_Lecture_1_Agent_Primitives/27_Prompt_Layout_Tagged_Chapters.md) · [W2L2 10 Cache and context window](../Week2_Lecture_2_Building_an_Agent/10_Cache_And_Context_Window.md) · [W2L2 14 Execution flows, one skill per conversation](../Week2_Lecture_2_Building_an_Agent/14_Execution_Flows_Skill_Tool_Or_Workflow.md) · [W2L1 02 Rethinking the skills](../Week2_Lecture_1_Agent_Primitives/02_Rethinking_The_Skills.md) · [12 Self-evolution of the harness](12_Self_Evolution_Of_Harness_On_Event.md) · [10 Instruction precedence and tool pollution](10_Sys_Prompt_vs_Skills_Content_And_Threats.md)
 
 Source: my layout and platform limits from the notes linked above (tagged chapters, a `<loaded_skill>` capped at 5,000 characters, one skill per conversation, system prompt and tools fixed with developer messages after the cached part). Anthropic's context-engineering post (2025-09-29), skill and prompting docs, OpenAI's GPT-6.2 and skills docs, two arXiv abstracts, read on 2026-11-25. I did not read my prompts. See [Fact-check](#fact-check).
 
@@ -126,18 +126,18 @@ The review is a loop of relocations: test where each line should live, move it v
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | Right altitude, a minimal set that "does not necessarily mean short", just-in-time identifiers, canonical examples, no laundry list | agrees | [Anthropic, 2025-09-29](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | 2026-11-25 |
-| 2 | IFScale: 68% at 500 instructions, bias to earlier ones | agrees, abstract, keyword task | [arXiv 2507.11538](https://arxiv.org/abs/2507.11538) | 2026-11-25 |
-| 3 | Information at the start or end is used best | agrees, abstract, two tasks | [arXiv 2307.03172](https://arxiv.org/abs/2307.03172) | 2026-11-25 |
-| 4 | SKILL.md under 500 lines, references one level deep, degrees of freedom, no outdated facts, "MUST filter" suggestion | agrees | [Skill best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) | 2026-11-25 |
-| 5 | Skill description says what and when. Keep SKILL.md focused and link out | agrees | [OpenAI skills](https://developers.openai.com/api/docs/guides/tools-skills) | 2026-11-25 |
-| 6 | `instructions` appended after input from GPT-6.2. Revisit instructions on migration | agrees, Luna unverified | [Using GPT-6.2](https://developers.openai.com/api/docs/guides/latest-model) | 2026-11-25 |
-| 7 | Mid-conversation system messages. "Use this tool when...", "If in doubt" overtriggers, explain motivation, prefer general instructions | agrees, partly from a summary | [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) | 2026-11-25 |
-| 8 | Actionable error messages | agrees | [Writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) | 2026-11-25 |
-| 9 | Rule with reason: 24 of 24 against 0 of 24 | agrees as the lecturer's README, not run | [rule-with-reason](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/rule-with-reason) | 2026-11-25 |
-| 10 | My `<loaded_skill>` cap, one skill per conversation, a fixed prefix | my platform, from my notes | W2L1 05, W2L2 10, W2L2 14 | 2026-11-25 |
-| 11 | "Curse of Instructions" paper | not found on arXiv, not cited | searched 2026-11-25 | 2026-11-25 |
-| 12 | The test order, promote and demote rules, the loop | lecture-independent, my reasoning | | 2026-11-25 |
+| 1 | Right altitude, a minimal set that "does not necessarily mean short", just-in-time identifiers, canonical examples, no laundry list | **Agrees** | [Anthropic, 2025-09-29](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | 2026-11-25 |
+| 2 | IFScale: 68% at 500 instructions, bias to earlier ones | **Agrees**, abstract, keyword task | [arXiv 2507.11538](https://arxiv.org/abs/2507.11538) | 2026-11-25 |
+| 3 | Information at the start or end is used best | **Agrees**, abstract, two tasks | [arXiv 2307.03172](https://arxiv.org/abs/2307.03172) | 2026-11-25 |
+| 4 | SKILL.md under 500 lines, references one level deep, degrees of freedom, no outdated facts, "MUST filter" suggestion | **Agrees** | [Skill best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) | 2026-11-25 |
+| 5 | Skill description says what and when. Keep SKILL.md focused and link out | **Agrees** | [OpenAI skills](https://developers.openai.com/api/docs/guides/tools-skills) | 2026-11-25 |
+| 6 | `instructions` appended after input from GPT-6.2. Revisit instructions on migration | **Agrees**, Luna unverified | [Using GPT-6.2](https://developers.openai.com/api/docs/guides/latest-model) | 2026-11-25 |
+| 7 | Mid-conversation system messages. "Use this tool when...", "If in doubt" overtriggers, explain motivation, prefer general instructions | **Agrees**, partly from a summary | [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) | 2026-11-25 |
+| 8 | Actionable error messages | **Agrees** | [Writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) | 2026-11-25 |
+| 9 | Rule with reason: 24 of 24 against 0 of 24 | **Agrees** as the lecturer's README, not run | [rule-with-reason](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/rule-with-reason) | 2026-11-25 |
+| 10 | My `<loaded_skill>` cap, one skill per conversation, a fixed prefix | **Lecture-specific**, my platform, from my notes | W2L1 05, W2L2 10, W2L2 14 | 2026-11-25 |
+| 11 | "Curse of Instructions" paper | **Unverified**, not found on arXiv, not cited | searched 2026-11-25 | 2026-11-25 |
+| 12 | The test order, promote and demote rules, the loop | **Unverified**, my reasoning | | 2026-11-25 |
 
 ## Sources
 

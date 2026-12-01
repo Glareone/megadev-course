@@ -1,6 +1,6 @@
-# 8. The lecture's Mastra workflow maps onto a LangGraph graph with `interrupt` and a checkpointer; the differences are in what reruns on resume, how a run is tied to a conversation, and how an agent reaches it
+# 08. The lecture's Mastra workflow maps onto a LangGraph graph with `interrupt` and a checkpointer; the differences are in what reruns on resume, how a run is tied to a conversation, and how an agent reaches it
 
-> A Mastra step with `suspend()` and `resumeData` corresponds to a LangGraph node with `interrupt()` and `Command(resume=…)`, `runId` to `thread_id` and snapshots to checkpoints, and both rerun the interrupted step from its start, so the exchange flow needs the same split (assess, confirm, then act with an idempotency key) in either engine.
+> A Mastra step with `suspend()` and `resumeData` corresponds to a LangGraph node with `interrupt()` and `Command(resume=…)`, `runId` to `thread_id` and snapshots to checkpoints, and LangGraph reruns the interrupted node from its start (Mastra does not state it), so the exchange flow needs the same split (assess, confirm, then act with an idempotency key) in either engine.
 
 Related: [06 Workflow vs LangGraph](06_Workflow_vs_LangGraph.md) · [07 Workflows on the fly and todo lists](07_Workflows_On_The_Fly_And_Todo_Lists.md) · [W2L1 14 Approval and durable waits](../Week2_Lecture_1_Agent_Primitives/14_Tool_Approval_Durable_Waits.md) · [W2L1 17 Extend, adjust, leave](../Week2_Lecture_1_Agent_Primitives/17_Extend_Adjust_Or_Leave_The_Framework.md)
 
@@ -64,6 +64,19 @@ graph = builder.compile(checkpointer=checkpointer)
 
 The effect sits in its own node or step after the pause, which is why the lecture has an `assess` step, a `confirm` step and then the action.
 
+In LangGraph the paused node reruns from its start, so only the step after it carries the effect. I design Mastra the same way, because its docs do not say:
+
+```mermaid
+flowchart LR
+    A["assess"] --> B["confirm: suspend or interrupt"]
+    B -->|"resume data"| C["confirm reruns from its start"]
+    C --> D["execute with key from durable state"]
+    style C fill:#d44,stroke:#d44,color:#fff
+    style D fill:#2a7,stroke:#2a7,color:#fff
+    style A fill:#888,stroke:#888,color:#fff
+    style B fill:#888,stroke:#888,color:#fff
+```
+
 ## 4. What reruns on resume
 
 - **LangGraph:** "the runtime restarts the entire node from the beginning", so code before `interrupt` runs again. Side effects there must be idempotent, or go after the `interrupt` or into another node.
@@ -92,7 +105,7 @@ Linking a conversation to a run is mine to build in both: store the conversation
 
 ## Summary
 
-The lecture's flow ports one to one: steps become nodes, `suspend` becomes `interrupt`, `runId` becomes `thread_id`, snapshots become checkpoints. Both rerun the interrupted step, so the action goes after the pause with a key from durable state. The real differences are the conversation link, the resume entry point and how an agent calls the run.
+The lecture's flow ports one to one: steps become nodes, `suspend` becomes `interrupt`, `runId` becomes `thread_id`, snapshots become checkpoints. LangGraph reruns the interrupted node and Mastra does not say, so the action goes after the pause in both with a key from durable state. The real differences are the conversation link, the resume entry point and how an agent calls the run.
 
 ## Open questions
 
@@ -104,13 +117,13 @@ The lecture's flow ports one to one: steps become nodes, `suspend` becomes `inte
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
 | 1 | Mastra suspends with `suspend()` and resumes with `run.resume({ step, resumeData })`, snapshots persist across restarts | **Agrees** | [Mastra suspend and resume](https://mastra.ai/docs/workflows/suspend-and-resume), [snapshots](https://mastra.ai/docs/workflows/snapshots), pages read | 2026-11-18 |
-| 2 | A suspended Mastra step reruns from its first line | **Unverified**: implied by examples, not stated | Same pages | 2026-11-18 |
+| 2 | A suspended Mastra step reruns from its first line | **Unverified**: the pages say it resumes "from the step where it paused" and "Suspension saves the current execution state as a snapshot"; they do not say the step reruns from its first line | [Suspend and resume](https://mastra.ai/docs/workflows/suspend-and-resume), [human in the loop](https://mastra.ai/docs/workflows/human-in-the-loop), pages read | 2026-12-01 |
 | 3 | LangGraph restarts the whole node on resume, side effects before `interrupt` must be idempotent | **Agrees** | [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts), page read | 2026-11-18 |
 | 4 | LangGraph idempotency key comes from durable state, not a new uuid | **Agrees** | [Fault tolerance](https://docs.langchain.com/oss/python/langgraph/fault-tolerance), page read | 2026-11-18 |
 | 5 | Mastra suggests a key from `runId`, `workflowId`, step `id` | **Agrees** | [Mastra overview](https://mastra.ai/docs/workflows/overview), page read | 2026-11-18 |
 | 6 | Interrupts bypass LangGraph retry policies | **Agrees** | Fault tolerance page | 2026-11-18 |
-| 7 | A Mastra run is tied to a conversation | **Unverified**: only `runId` documented | Mastra pages read | 2026-11-18 |
-| 8 | A workflow is exposed to a Mastra agent as a tool | **Unverified**: docs say callable from agents and tools, no example read | Mastra overview | 2026-11-18 |
+| 7 | A Mastra run is tied to a conversation | **Agrees** that only `runId` is documented for workflow runs ("When resuming with only a `runId`, create a run instance first using `createRun()`"); no conversation binding on these pages. Agent memory uses `memory.thread` on agent calls | [Suspend and resume](https://mastra.ai/docs/workflows/suspend-and-resume), [agents and tools](https://mastra.ai/docs/workflows/agents-and-tools), pages read | 2026-12-01 |
+| 8 | A workflow is exposed to a Mastra agent as a tool | **Unverified**: not found on the suspend-and-resume, human-in-the-loop and agents-and-tools pages | [Agents and tools](https://mastra.ai/docs/workflows/agents-and-tools), page read | 2026-12-01 |
 | 9 | LangGraph graph as a tool is a `@tool` wrapper over `invoke`, no built-in | **Agrees** | [Subgraphs](https://docs.langchain.com/oss/python/langgraph/use-subgraphs), page read | 2026-11-18 |
 | 10 | LangGraph definitions can change without breaking resume, except the node a thread is about to enter | **Agrees** | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), page read | 2026-11-18 |
 

@@ -47,8 +47,8 @@ flowchart LR
 | Breakpoints | Up to 4. Prefix order tools, system, messages. Lookback 20 blocks | `prompt_cache_breakpoint` on a content block, up to 4 cache writes |
 | Lifetime | 5 min default, `ttl: "1h"`. Reads refresh it | `ttl` 30m default or 12h (GPT-5.6+). Earlier: `prompt_cache_retention` in_memory or 24h |
 | Routing | None | `prompt_cache_key`, about 15 requests per minute per key. `prewarm: true` writes without output |
-| Minimum prefix | 512 to 4,096 tokens by model | 1,024 visible input tokens (GPT-5.6+) |
-| Prices | Write 1.25x (5 min) or 2x (1 h), read 0.1x, some models 0.05x or 0.025x | Write 1.25x (30m) or 2.5x (12h), read 0.1x, some 0.05x |
+| Minimum prefix | 512 tokens (Fable, Mythos, Opus 5.x, Sonnet 5.5, Haiku 5.5), 1,024 (Sonnet 5, Sonnet 4.6, Opus 4.x earlier), 2,048 (Opus 4.7), 4,096 (Opus 4.6, Opus 4.5, Haiku 4.5) | 1,024 visible input tokens (GPT-5.6+) |
+| Prices | Write 1.25x (5 min) or 2x (1 h), read 0.1x, 0.05x on Opus 5.5 and Sonnet 5.5, 0.025x on Fable and Mythos 5.1 and 5.2 | Write 1.25x (30m) or 2.5x (12h), read 0.1x, 0.05x on GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Sol and GPT-6.1 Terra. Example: gpt-6-luna input $0.10, cached $0.01, 12h write $0.25 per 1M |
 | Check a hit | `cache_read_input_tokens`, `cache_creation_input_tokens`, per-TTL `cache_creation` | `usage.input_tokens_details.cached_tokens`, `cache_write_tokens` |
 
 ```json
@@ -111,7 +111,7 @@ The cache saves prefill for an identical prefix. I order content static first, m
 | 2 | The KV cache stores tensors, not tokens | **Agrees** | OpenAI guide. vLLM pages do not define "KV cache" in one sentence: not found | 2026-11-15 |
 | 3 | Anthropic: up to 4 breakpoints, order tools, system, messages, lookback 20 | **Agrees** | Anthropic page, verbatim | 2026-11-15 |
 | 4 | OpenAI `prompt_cache_options`, `prompt_cache_breakpoint`, `ttl` 30m or 12h | **Agrees**, partly summary | OpenAI guide, the last 30% came as a summary. Default of `mode` not found | 2026-11-15 |
-| 5 | Prices and minimum lengths as in section 3 | **Unverified for durability** | Vendor pages and [OpenAI pricing](https://developers.openai.com/api/docs/pricing) on the check date. They change often | 2026-11-15 |
+| 5 | Prices and minimum lengths as in section 3 | **Unverified for durability** | Volatile, re-read before presenting. [OpenAI guide](https://developers.openai.com/api/docs/guides/prompt-caching) (read 39,927 of 59,118 characters, rest a summary) and [OpenAI pricing](https://developers.openai.com/api/docs/pricing); [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) (last about 15,700 characters unread): shorter prompts are processed without caching and return no error. Prices and minimums change by model | 2026-12-01 |
 | 6 | Caches are isolated and ZDR eligible | **Agrees** | Anthropic isolation and ZDR text, verbatim. OpenAI ZDR statement: summary only | 2026-11-15 |
 | 7 | vLLM APC reduces only the prefill phase | **Agrees** | [vLLM APC](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/), dated 2026-11-12 | 2026-11-15 |
 

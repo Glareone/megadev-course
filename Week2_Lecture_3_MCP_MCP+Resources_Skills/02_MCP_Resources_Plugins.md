@@ -54,7 +54,7 @@ flowchart TB
 | Cursor | Rules, skills, agents, commands, MCP servers, hooks | `.cursor-plugin/plugin.json` or `plugin.json` | `mcp.json` at the root, key names not verified |
 | Gemini CLI | Prompts, MCP servers, commands, hooks, sub-agents, skills, policies, themes, a `GEMINI.md` context file | `gemini-extension.json` | `mcpServers` map in the manifest, path variable `${extensionPath}` |
 | VS Code | Skills, MCP servers, agents, hooks, commands, instructions | `plugin.json` with the Agent Plugins schema, also reads Claude's and OpenPlugin's | `mcp.json` or `.mcp.json`, root variable `${PLUGIN_ROOT}` in Agent Plugins 1.0 |
-| Codex | Skills, MCP servers with an optional custom UI, browser extensions, hooks | Not stated on the page I read | Not stated |
+| Codex | Skills, MCP servers with an optional custom UI, browser extensions, hooks | `plugin.json` at the plugin root (`.codex-plugin/plugin.json` still works as a fallback). Fields: `$schema`, `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `keywords`. OpenAI settings sit under `extensions.com.openai` (apps, hooks, onboardingSkill, interface) | `mcp.json` at the root: `mcpServers`, each with a `type` such as `streamable-http` |
 
 - The shared core is skills plus MCP servers. VS Code's reference calls exactly these two the portable component types of Agent Plugins 1.0.
 - A Claude Code plugin's own `CLAUDE.md` is not loaded. Instructions that must reach the model go into a skill.
@@ -85,7 +85,7 @@ flowchart TB
 ## 5. Cautions
 
 - Manifest names and root variables differ per host, so a plugin is portable only through the shared Agent Plugins core.
-- Cursor's MCP keys, Codex's manifest and the Agent Plugins spec itself are not read.
+- Cursor's MCP keys and the Agent Plugins spec itself are not read.
 
 ## Summary
 
@@ -101,18 +101,18 @@ flowchart TB
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | MCP defines no "plugin". An extension is an opt-in protocol feature | agrees | [Extensions overview](https://modelcontextprotocol.io/extensions/overview) | 2026-11-23 |
-| 2 | The spec has no bundle of tools, resources and prompts | agrees, by absence | [Server concepts](https://modelcontextprotocol.io/docs/learn/server-concepts), [Server spec](https://modelcontextprotocol.io/specification/2026-07-28/server) | 2026-11-23 |
-| 3 | The registry points to packages, preview, no private servers | agrees | [Registry about](https://modelcontextprotocol.io/registry/about) | 2026-11-23 |
-| 4 | Skills over MCP: SEP-2640 is Final (merged 2026-09-13 per the working group charter) and the extension stage is Beta | agrees. They are two different labels | [Extensions overview](https://modelcontextprotocol.io/extensions/overview), [SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension), [Charter](https://modelcontextprotocol.io/community/skills-over-mcp/charter) | 2026-11-23 |
-| 5 | A Claude Code plugin bundles skills, agents, hooks, MCP servers and more as one unit | agrees | [Plugins](https://code.claude.com/docs/en/plugins) | 2026-11-23 |
-| 6 | Claude Code starts plugin MCP servers when the plugin is enabled | agrees | [Claude Code MCP](https://code.claude.com/docs/en/mcp) | 2026-11-23 |
-| 7 | No Claude Code page I read says plugins ship MCP resources | agrees, by absence | same pages | 2026-11-23 |
-| 8 | Cursor plugins bundle rules, skills, agents, commands, MCP servers, hooks | agrees. MCP keys not verified | [Cursor plugins](https://cursor.com/docs/plugins) | 2026-11-23 |
-| 9 | Gemini CLI extensions declare `mcpServers` in `gemini-extension.json` | agrees | [Gemini extensions reference](https://geminicli.com/docs/extensions/reference/) | 2026-11-23 |
-| 10 | VS Code agent plugins treat skills and MCP servers as the portable core | agrees | [VS Code agent plugins](https://code.visualstudio.com/docs/copilot/customization/agent-plugins) | 2026-11-23 |
-| 11 | Codex plugins include skills and MCP servers | agrees from a summary of the page. Manifest not read | [Codex plugins](https://learn.chatgpt.com/docs/plugins) | 2026-11-23 |
-| 12 | Installing a Claude Code plugin can run arbitrary code | agrees | [Plugin security](https://code.claude.com/docs/en/plugins/security) | 2026-11-23 |
+| 1 | MCP defines no "plugin". An extension is an opt-in protocol feature | **Agrees** | [Extensions overview](https://modelcontextprotocol.io/extensions/overview) | 2026-11-23 |
+| 2 | The spec has no bundle of tools, resources and prompts | **Agrees**, by absence | [Server concepts](https://modelcontextprotocol.io/docs/learn/server-concepts), [Server spec](https://modelcontextprotocol.io/specification/2026-07-28/server) | 2026-11-23 |
+| 3 | The registry points to packages, preview, no private servers | **Agrees** | [Registry about](https://modelcontextprotocol.io/registry/about) | 2026-11-23 |
+| 4 | Skills over MCP: SEP-2640 is Final (merged 2026-09-13 per the working group charter) and the extension stage is Beta | **Agrees**. They are two different labels | [Extensions overview](https://modelcontextprotocol.io/extensions/overview), [SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension), [Charter](https://modelcontextprotocol.io/community/skills-over-mcp/charter) | 2026-11-23 |
+| 5 | A Claude Code plugin bundles skills, agents, hooks, MCP servers and more as one unit | **Agrees** | [Plugins](https://code.claude.com/docs/en/plugins) | 2026-11-23 |
+| 6 | Claude Code starts plugin MCP servers when the plugin is enabled | **Agrees** | [Claude Code MCP](https://code.claude.com/docs/en/mcp) | 2026-11-23 |
+| 7 | No Claude Code page I read says plugins ship MCP resources | **Agrees**, by absence | same pages | 2026-11-23 |
+| 8 | Cursor plugins bundle rules, skills, agents, commands, MCP servers, hooks | **Agrees**. MCP keys not verified | [Cursor plugins](https://cursor.com/docs/plugins) | 2026-11-23 |
+| 9 | Gemini CLI extensions declare `mcpServers` in `gemini-extension.json` | **Agrees** | [Gemini extensions reference](https://geminicli.com/docs/extensions/reference/) | 2026-11-23 |
+| 10 | VS Code agent plugins treat skills and MCP servers as the portable core | **Agrees** | [VS Code agent plugins](https://code.visualstudio.com/docs/copilot/customization/agent-plugins) | 2026-11-23 |
+| 11 | Codex plugins include skills and MCP servers, with a root `plugin.json` manifest and MCP servers in a root `mcp.json` | **Agrees**: "They can include skills and MCP servers."; "add `plugin.json` at the plugin root", and "Existing `.codex-plugin/plugin.json` files remain supported as a compatibility fallback." | [Codex plugins](https://learn.chatgpt.com/docs/plugins), [Build plugins](https://developers.openai.com/plugins/build/plugins) | 2026-12-01 |
+| 12 | Installing a Claude Code plugin can run arbitrary code | **Agrees** | [Plugin security](https://code.claude.com/docs/en/plugins/security) | 2026-11-23 |
 
 ## Sources
 

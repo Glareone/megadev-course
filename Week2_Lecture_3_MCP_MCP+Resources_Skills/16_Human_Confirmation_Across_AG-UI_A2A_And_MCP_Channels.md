@@ -35,7 +35,7 @@ My cards' buttons are HITL confirmations. **On Claude Code, Copilot and ChatGPT,
 
 ## 3. Why a click is not proof
 
-- Claude Code has an `Elicitation` hook that can decline with no dialog or answer with `accept` and content (docs summary), and it cancels in non-interactive sessions.
+- Claude Code has an `Elicitation` hook, run "when an MCP server requests user input during a tool call". It can answer without a dialog: `action` is accept, decline or cancel, plus `content`, and exit code 2 declines (decision fields from a page summary). An `ElicitationResult` hook runs after the user responds, before the response returns to the server. Elicitation cancels in non-interactive sessions.
 - Copilot cancels elicitation in Autopilot, declines it with no active turn, and says "Don't assume every call prompts the user".
 - ChatGPT's annotations "only influence how ChatGPT or Codex frames the tool call... servers must still enforce their own authorization logic". The MCP spec says annotations are untrusted unless the server is trusted, and that a human SHOULD be able to deny tool calls.
 - OWASP LLM06 says the same: authorization downstream, human approval for high-impact actions.
@@ -120,21 +120,21 @@ Third-party hosts can ask a human in several ways and cannot always prove it. I 
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | Stateless elicitation uses `InputRequiredResult`, `inputRequests`, `requestState` and a retry | agrees | [MRTR](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr), [elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation) | 2026-11-24 |
-| 2 | `requestState` is attacker-controlled, protect it with HMAC or AEAD, enforce single use server-side | agrees | MRTR page | 2026-11-24 |
-| 3 | Elicitation answers are accept, decline, cancel. Secrets only through URL mode | agrees | elicitation page | 2026-11-24 |
-| 4 | A human SHOULD be able to deny tool calls. Annotations are untrusted unless the server is trusted | agrees. The second part partly from a summary | [Tools spec](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) | 2026-11-24 |
-| 5 | AG-UI pauses with an `interrupt` outcome and resumes with a `resume` list | agrees | [AG-UI interrupts](https://docs.ag-ui.com/concepts/interrupts.md) | 2026-11-24 |
-| 6 | The LangGraph adapter emits the interrupt outcome only when enabled | agrees | same page | 2026-11-24 |
-| 7 | A2A has `INPUT_REQUIRED`, continued by a message on the same task, and no approval schema | agrees, part of the spec read | [A2A spec](https://a2a-protocol.org/latest/specification/) | 2026-11-24 |
-| 8 | LangGraph interrupts need a checkpointer and thread id, and earlier side effects must be idempotent | agrees | [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) | 2026-11-24 |
-| 9 | Claude Code elicitation is form and URL, interactive sessions only | agrees. Modes from a summary | [Claude Code MCP docs](https://code.claude.com/docs/en/mcp) | 2026-11-24 |
-| 10 | A Claude Code `Elicitation` hook can answer the request | unverified, from a summary | [Hooks](https://code.claude.com/docs/en/hooks) | 2026-11-24 |
-| 11 | Copilot: form and URL elicitation, cancelled in Autopilot. Apps Experimental, inline. Approval depends on policy | agrees | [MCP developer guide](https://code.visualstudio.com/docs/copilot/guides/mcp-developer-guide) | 2026-11-24 |
-| 12 | ChatGPT renders MCP Apps. Hints only frame approval. Elicitation not stated | agrees | [ChatGPT UI](https://developers.openai.com/plugins/build/chatgpt-ui.md), [reference](https://developers.openai.com/plugins/reference.md) | 2026-11-24 |
-| 13 | OWASP: authorization downstream, human approval for high impact | agrees | [LLM06](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) | 2026-11-24 |
-| 14 | The lecturer's elicitation keeps the run id in the form's message and resumes the saved workflow, and the workflow and database hold the state | lecture-specific, transcript quote | S02E03 transcript | 2026-11-24 |
-| 15 | The pending-record design | lecture-independent, my reasoning | | 2026-11-24 |
+| 1 | Stateless elicitation uses `InputRequiredResult`, `inputRequests`, `requestState` and a retry | **Agrees** | [MRTR](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr), [elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation) | 2026-11-24 |
+| 2 | `requestState` is attacker-controlled, protect it with HMAC or AEAD, enforce single use server-side | **Agrees** | MRTR page | 2026-11-24 |
+| 3 | Elicitation answers are accept, decline, cancel. Secrets only through URL mode | **Agrees** | elicitation page | 2026-11-24 |
+| 4 | A human SHOULD be able to deny tool calls. Annotations are untrusted unless the server is trusted | **Agrees**. The second part partly from a summary | [Tools spec](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) | 2026-11-24 |
+| 5 | AG-UI pauses with an `interrupt` outcome and resumes with a `resume` list | **Agrees** | [AG-UI interrupts](https://docs.ag-ui.com/concepts/interrupts.md) | 2026-11-24 |
+| 6 | The LangGraph adapter emits the interrupt outcome only when enabled | **Agrees** | same page | 2026-11-24 |
+| 7 | A2A has `INPUT_REQUIRED`, continued by a message on the same task, and no approval schema | **Agrees**, part of the spec read | [A2A spec](https://a2a-protocol.org/latest/specification/) | 2026-11-24 |
+| 8 | LangGraph interrupts need a checkpointer and thread id, and earlier side effects must be idempotent | **Agrees** | [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) | 2026-11-24 |
+| 9 | Claude Code elicitation is form and URL, interactive sessions only | **Agrees**. Modes from a summary | [Claude Code MCP docs](https://code.claude.com/docs/en/mcp) | 2026-11-24 |
+| 10 | A Claude Code `Elicitation` hook can answer the request | **Agrees**: the hooks table row reads "When an MCP server requests user input during a tool call", and the MCP page says "To auto-respond to elicitation requests without showing a dialog, use the" `Elicitation` hook. Decision fields (`action`, `content`, exit code 2) are from a page summary | [Hooks](https://code.claude.com/docs/en/hooks), [MCP](https://code.claude.com/docs/en/mcp) | 2026-12-01 |
+| 11 | Copilot: form and URL elicitation, cancelled in Autopilot. Apps Experimental, inline. Approval depends on policy | **Agrees** | [MCP developer guide](https://code.visualstudio.com/docs/copilot/guides/mcp-developer-guide) | 2026-11-24 |
+| 12 | ChatGPT renders MCP Apps. Hints only frame approval. Elicitation not stated | **Agrees** | [ChatGPT UI](https://developers.openai.com/plugins/build/chatgpt-ui.md), [reference](https://developers.openai.com/plugins/reference.md) | 2026-11-24 |
+| 13 | OWASP: authorization downstream, human approval for high impact | **Agrees** | [LLM06](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) | 2026-11-24 |
+| 14 | The lecturer's elicitation keeps the run id in the form's message and resumes the saved workflow, and the workflow and database hold the state | **Lecture-specific**, transcript quote | S02E03 transcript | 2026-11-24 |
+| 15 | The pending-record design | **Unverified**, my reasoning | | 2026-11-24 |
 
 ## Sources
 

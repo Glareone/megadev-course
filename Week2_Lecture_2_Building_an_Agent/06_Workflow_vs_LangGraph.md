@@ -1,4 +1,4 @@
-# 6. "Workflow" means steps whose order is fixed in code; LangGraph is a workflow engine that also runs agent loops, and the lecture uses the word for a process-enforcement use the same engine supports
+# 06. "Workflow" means steps whose order is fixed in code; LangGraph is a workflow engine that also runs agent loops, and the lecture uses the word for a process-enforcement use the same engine supports
 
 > A workflow fixes the order of steps in code and a model is a step or the caller of it; LangGraph, Mastra, CrewAI Flows and Microsoft Agent Framework are workflow engines, the lecture's workflow is the process-enforcement use (a saved proposal, a customer's yes, then the action), and guardrails are a separate check at the entry or inside the harness.
 
@@ -69,7 +69,7 @@ Both directions work. The design choice is which side carries the risky process.
 | Framework | Primitive | Suspend and resume | Note |
 |---|---|---|---|
 | LangGraph | `StateGraph`; Functional API (`entrypoint`, `task`) | `interrupt()`, `Command(resume=…)`, checkpointer, `thread_id` | "Prefer the Graph API for building new agents". The node restarts on resume, so earlier side effects must be idempotent |
-| LangChain | `create_agent` on the LangGraph runtime | Through LangGraph | Chains: no page found, status unknown |
+| LangChain | `create_agent` on the LangGraph runtime | Through LangGraph | Legacy chains (`LLMChain`, `ConversationChain`) moved to `langchain-classic` |
 | CrewAI | Flows (`@start`, `@listen`, `@router`) beside Crews (agents plus tasks) | `@persist` (SQLite default), `@human_feedback` | Flows page read in part |
 | Mastra | `createStep`, `createWorkflow`, `.then`, `.parallel`, `.branch`, loops | `suspend()`, `run.resume`, snapshots in storage | The lecture's engine. The transcript spells it "Maestro" |
 | Google ADK | `SequentialAgent`, `ParallelAgent`, `LoopAgent` | Not on the pages read | Template agents marked deprecated for graph-based workflows |
@@ -108,8 +108,8 @@ A workflow is code-fixed order, used either to compose model calls or to enforce
 | 5 | Google ADK template workflow agents are deprecated | **Agrees**: "Deprecated: Use graph-based workflows" | [ADK](https://adk.dev/agents/workflow-agents/), page read | 2026-11-18 |
 | 6 | Microsoft Agent Framework checkpoints each superstep and needs the same topology on resume | **Agrees** | [MAF checkpoints](https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints), page read | 2026-11-18 |
 | 7 | CrewAI Flows persist with `@persist` and pause with `@human_feedback` | **Agrees**, page partly read | [CrewAI Flows](https://docs.crewai.com/en/concepts/flows) | 2026-11-18 |
-| 8 | Semantic Kernel Process is experimental | **Agrees** for the page read, current status **unverified** | [SK Process](https://learn.microsoft.com/en-us/semantic-kernel/frameworks/process/process-framework) | 2026-11-18 |
-| 9 | LangChain chains are legacy | **Unverified**: no page found | LangChain docs index | 2026-11-18 |
+| 8 | Semantic Kernel Process is experimental | **Unverified** for current status. The page (ms.date 2024-09-28, updated 2024-11-08) says the package "is currently experimental and is subject to change until it is moved to preview and GA" | [SK Process](https://learn.microsoft.com/en-us/semantic-kernel/frameworks/process/process-framework), page read | 2026-12-01 |
+| 9 | LangChain chains are legacy | **Agrees**: the v1 migration guide lists "Legacy chains (`LLMChain`, `ConversationChain`, etc.)" among functionality moved to the `langchain-classic` package and recommends `create_agent` | [LangChain v1 migration guide](https://docs.langchain.com/oss/python/migrate/langchain-v1), page read | 2026-12-01 |
 
 ## Sources
 

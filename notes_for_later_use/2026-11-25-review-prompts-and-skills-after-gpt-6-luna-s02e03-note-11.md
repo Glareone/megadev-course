@@ -12,7 +12,7 @@ Where the topic already appears:
 |---|---|
 | [11 Relocating instructions between layers, skills, code and tools](../Week2_Lecture_3_MCP_MCP+Resources_Skills/11_How_To_Adjust_System_Prompt_And_Make_It_Flexible.md) | A ten-question test for where each line should live, what a move changes, moves for verbose skills, the order of operations |
 | [W2L1 02 Rethinking the skills](../Week2_Lecture_1_Agent_Primitives/02_Rethinking_The_Skills.md) | OpenAI's recommendations for skills and AGENTS.md on newer models |
-| [W2L1 05 Instructions, five parts and my tagged chapters](../Week2_Lecture_1_Agent_Primitives/05_Instructions_Five_Parts_And_Enforcement.md) | My layout of tagged chapters |
+| [W2L1 05 Instructions, five parts and what code must enforce](../Week2_Lecture_1_Agent_Primitives/05_Instructions_Five_Parts_And_Enforcement.md) · [W2L1 27 My prompt layout: tagged chapters](../Week2_Lecture_1_Agent_Primitives/27_Prompt_Layout_Tagged_Chapters.md) | My layout of tagged chapters |
 | [10 Instruction precedence and tool pollution](../Week2_Lecture_3_MCP_MCP+Resources_Skills/10_Sys_Prompt_vs_Skills_Content_And_Threats.md) | Where a skill ranks against my layers |
 | [12 Self-evolution of the harness](../Week2_Lecture_3_MCP_MCP+Resources_Skills/12_Self_Evolution_Of_Harness_On_Event.md) | The review loop and the assumption register |
 

@@ -8,7 +8,7 @@ Source: S02E01 article (primary), S02E01 transcript (a retail-agent demo, used o
 
 ```mermaid
 flowchart LR
-    P["Prompts and skills (01, 02, 05)"] --> L["Loop, limits, state, approval (03, 04, 14, 15)"]
+    P["Prompts and skills (01, 02, 05, 27)"] --> L["Loop, limits, state, approval (03, 04, 14, 15)"]
     L --> H["Harness and frameworks (17-23)"]
     L --> C["Context and tool access (06-09, 24-26)"]
     C --> M["Memory (10-13)"]
@@ -27,6 +27,7 @@ flowchart LR
 | [01_Advanced_Prompt_Techniques.md](01_Advanced_Prompt_Techniques.md) | Modern system prompts leave steps to the model | Vendor prompts converge on fewer step rules, judgement over rules and explicit autonomy and stop-or-ask guidance, which matters most with no human present | system prompt, named section, unattended run, progressive disclosure |
 | [02_Rethinking_The_Skills.md](02_Rethinking_The_Skills.md) | Rethinking skills for newer models | OpenAI guidance: short skill descriptions that say when to use, a router skill, no recipes, a re-test on every model change | skill, description, router skill, skill listing, overconstraining |
 | [05_Instructions_Five_Parts_And_Enforcement.md](05_Instructions_Five_Parts_And_Enforcement.md) | Instructions: five parts and enforcement | The system prompt says who the agent is, where it works, what exists, how to look and what is off limits, and only some parts need code | instructions, boundary, enforcement, unattended agent, archetype |
+| [27_Prompt_Layout_Tagged_Chapters.md](27_Prompt_Layout_Tagged_Chapters.md) | My prompt layout: tagged chapters | I lay out the prompt as tagged chapters in a fixed order, and vendors support tags without proving they beat Markdown | tagged chapter, layering, loaded skill, static prefix, archetype |
 
 ### Loop, limits, state and approval
 
@@ -121,6 +122,7 @@ All reminders for this episode, in note order. The index by episode is [notes_fo
 | What a harness stores and how users are separated | [04](04_HITL_And_Execution_Isolation.md) |
 | Threads, sessions, and subagent in-process versus over A2A | [22](22_Threads_Vs_A2A_Subagents.md) |
 | What belongs in instructions and what code must enforce | [05](05_Instructions_Five_Parts_And_Enforcement.md) |
+| How I lay out the prompt as tagged chapters, and what vendors say about tags | [27](27_Prompt_Layout_Tagged_Chapters.md) |
 | How to keep context small and not lossy: window, compaction, what survives | [06](06_Context_Window_And_Compaction.md) |
 | What the KV and prompt cache is, which attributes control it, what to cache | [24](24_KV_Cache_And_Prompt_Caching.md) |
 | How to organize memory: relations, placement, search, immutable and append-only pieces | [10](10_Memory.md) |

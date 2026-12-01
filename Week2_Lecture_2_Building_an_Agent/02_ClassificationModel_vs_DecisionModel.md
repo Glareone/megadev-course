@@ -1,4 +1,4 @@
-# 2. A classification model fixes its labels at training time and returns scores; a decision model takes the question and its options with each request and returns a typed probability distribution, so the difference is the contract more than the architecture
+# 02. A classification model fixes its labels at training time and returns scores; a decision model takes the question and its options with each request and returns a typed probability distribution, so the difference is the contract more than the architecture
 
 > Both turn text into a category, but a classification model learns its labels in training while a decision model receives questions with their options at call time and answers in a typed shape without generating text; TypedBench shows the interface is built on an encoder (Laya), on decoders (Kev, Decision-1) and by a hosted model (Jev) whose mechanism is not published.
 

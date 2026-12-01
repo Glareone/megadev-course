@@ -98,6 +98,10 @@ sequenceDiagram
 
 The closest vendor-endorsed form is a high-level `SKILL.md` that points to reference files inside one skill. A router across skills is a lecturer and community pattern.
 
+## Summary
+
+A router skill is a convention, not a spec field. Over MCP it saves catalog space only if the server lists just the router or the host hides the children, while every hop costs a model decision and a fresh consent. I start flat with sharp descriptions and add a router when the catalog is measured as the problem.
+
 ## Open questions
 
 - Does any host hide child skills behind a router, or list everything?
@@ -108,14 +112,14 @@ The closest vendor-endorsed form is a high-level `SKILL.md` that points to refer
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | Claude Code caps the listing at 1% of the context window and 1,536 characters per entry, keeps names, drops least-used descriptions, shows up to 100 skills per MCP server | agrees | [settings reference](https://code.claude.com/docs/en/settings-reference), [skills](https://code.claude.com/docs/en/skills), via Context7 | 2026-11-25 |
-| 2 | A server may return an empty or partial `skills/list` and must answer `skills/get` for every skill it serves. Hosts load unlisted skills by URI and decide exposure | agrees, spec read in part | [Skills overview](https://modelcontextprotocol.io/extensions/skills/overview) | 2026-11-25 |
-| 3 | A nested skill needs fresh user consent. Reading its file does not activate it | agrees | same page | 2026-11-25 |
-| 4 | References stay one level deep. `SKILL.md` under 500 lines | agrees | [Anthropic](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [spec](https://agentskills.io/specification) | 2026-11-25 |
-| 5 | No vendor documents skill-to-skill routing | agrees by absence, pages read in part | the pages above, [OpenAI](https://developers.openai.com/plugins/concepts/skills.md) | 2026-11-25 |
-| 6 | Router is a pattern, not a spec field | agrees | [Lecture 2: 6](../Lecture_2_Context_Agents_md_Skills_Tools/6_router_skills.md) | 2026-11-25 |
-| 7 | Skills are often not invoked | agrees, Vercel and LlamaIndex (note 03) | [Vercel](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) | 2026-11-25 |
-| 8 | Hosts may or may not hide children, and the hop and consent costs | lecture-independent, my reasoning, verify before presenting | | 2026-11-25 |
+| 1 | Claude Code caps the listing at 1% of the context window and 1,536 characters per entry, keeps names, drops least-used descriptions, shows up to 100 skills per MCP server | **Agrees** | [settings reference](https://code.claude.com/docs/en/settings-reference), [skills](https://code.claude.com/docs/en/skills), via Context7 | 2026-11-25 |
+| 2 | A server may return an empty or partial `skills/list` and must answer `skills/get` for every skill it serves. Hosts load unlisted skills by URI and decide exposure | **Agrees**, spec read in part | [Skills overview](https://modelcontextprotocol.io/extensions/skills/overview) | 2026-11-25 |
+| 3 | A nested skill needs fresh user consent. Reading its file does not activate it | **Agrees** | same page | 2026-11-25 |
+| 4 | References stay one level deep. `SKILL.md` under 500 lines | **Agrees** | [Anthropic](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [spec](https://agentskills.io/specification) | 2026-11-25 |
+| 5 | No vendor documents skill-to-skill routing | **Agrees** by absence, pages read in part | the pages above, [OpenAI](https://developers.openai.com/plugins/concepts/skills.md) | 2026-11-25 |
+| 6 | Router is a pattern, not a spec field | **Agrees** | [Lecture 2: 6](../Lecture_2_Context_Agents_md_Skills_Tools/6_router_skills.md) | 2026-11-25 |
+| 7 | Skills are often not invoked | **Agrees**, Vercel and LlamaIndex (note 03) | [Vercel](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) | 2026-11-25 |
+| 8 | Hosts may or may not hide children, and the hop and consent costs | **Unverified**, my reasoning, verify before presenting | | 2026-11-25 |
 
 ## Sources
 

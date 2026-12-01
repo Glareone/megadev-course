@@ -1,8 +1,8 @@
-# 3. The agent loop is the easy part: exits, limits and recovery make it safe
+# 03. The agent loop is the easy part: exits, limits and recovery make it safe
 
 > A loop that ends when the model returns no tool calls is correct but not production-safe: I add a routing function with more than one exit, a hard step cap, a budget, error recovery and a named result for every way a run ends, all as runtime code outside the model.
 
-Related: [18 The harness around the loop](18_Harness_Around_The_Loop.md) · [19 Pi, LangGraph and the DeepSeek paper](19_Pi_LangGraph_DeepSeek_Harnesses.md) · [20 Loop hooks declared](20_Loop_Hooks_Declared.md) · [21 AI SDK or official SDKs](21_AI_SDK_Or_Official_SDKs.md) · [17 Extend, adjust or leave the framework](17_Extend_Adjust_Or_Leave_The_Framework.md) · [04 HITL and execution isolation](04_HITL_And_Execution_Isolation.md) · [14 Tool approval, durable waits](14_Tool_Approval_Durable_Waits.md) · [15 Evals and traces](16_Evals_For_Agent_Changes.md) · [Lecture 2: 12 Subagents vs workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [W2L2 01 LLM vs classification](../Week2_Lecture_2_Building_an_Agent/01_LLM_vs_Classification.md) · [W2L2 07 Workflows on the fly](../Week2_Lecture_2_Building_an_Agent/07_Workflows_On_The_Fly_And_Todo_Lists.md)
+Related: [18 The harness around the loop](18_Harness_Around_The_Loop.md) · [19 Pi, LangGraph and the DeepSeek paper](19_Pi_LangGraph_DeepSeek_Harnesses.md) · [20 Loop hooks declared](20_Loop_Hooks_Declared.md) · [21 AI SDK or official SDKs](21_AI_SDK_Or_Official_SDKs.md) · [17 Extend, adjust or leave the framework](17_Extend_Adjust_Or_Leave_The_Framework.md) · [04 HITL and execution isolation](04_HITL_And_Execution_Isolation.md) · [14 Tool approval, durable waits](14_Tool_Approval_Durable_Waits.md) · [16 Evals for agent changes](16_Evals_For_Agent_Changes.md) · [Lecture 2: 12 Subagents vs workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [W2L2 01 LLM vs classification](../Week2_Lecture_2_Building_an_Agent/01_LLM_vs_Classification.md) · [W2L2 07 Workflows on the fly](../Week2_Lecture_2_Building_an_Agent/07_Workflows_On_The_Fly_And_Todo_Lists.md)
 
 Source: S02E01 article "Agentic Loop" (figures 2, 3, 5, 6) and the transcript demo (step limit, trace; worked example only). Primary docs read 2026-11-15, see [Fact-check](#fact-check).
 
@@ -95,6 +95,7 @@ Article figure 5: model call 2 gets an API error, "no path for the error", the t
 - **Pi:** tool failure becomes a result with `isError: true`; an `error` stop ends the run, retry lives below.
 - **LangGraph:** `RetryPolicy` per node (3 attempts, 0.5 s, factor 2.0, max 128 s, jitter) plus a checkpointer ([fault tolerance](https://docs.langchain.com/oss/python/langgraph/fault-tolerance)).
 - **Semantic Kernel:** no loop retry; use connector resilience and a filter.
+- **Codex:** retries are set per provider: `request_max_retries` (default 4) and `stream_max_retries` (default 5) ([config reference](https://learn.chatgpt.com/docs/config-file/config-reference)).
 
 My rule: **retry only what is idempotent.** A failed model call is safe to repeat, a completed tool call with a side effect is not.
 
@@ -119,15 +120,15 @@ The stop condition ends a correct run. A routing function with several exits, a 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
 | 1 | Pi's loop runs while tool calls exist | **Agrees**, with nuance | [agent-loop.ts](https://github.com/earendil-works/pi/blob/main/packages/agent/src/agent-loop.ts), full file read via fetch agent: `while (hasMoreToolCalls \|\| pendingMessages.length > 0)`; also `finishTurn`, `terminate`, error and abort exits | 2026-11-15 |
-| 2 | Goose uses the same loop | **Unverified** | Loop source not read. [Goose repo](https://github.com/aaif-goose/goose) | 2026-11-15 |
+| 2 | Goose uses the same loop | **Unverified** | Loop source not read. The [Goose README](https://github.com/aaif-goose/goose) does not describe the loop | 2026-12-01 |
 | 3 | The loop ends when the model returns no tool calls | **Agrees** | [Agent SDK loop](https://code.claude.com/docs/en/agent-sdk/agent-loop) | 2026-11-15 |
 | 4 | Claude Code recovers from API errors | **Agrees** | [errors](https://code.claude.com/docs/en/errors), first 100,000 characters read | 2026-11-15 |
-| 5 | Codex recovers the same way | **Unverified** | No Codex retry docs found | 2026-11-15 |
+| 5 | Codex recovers the same way | **Unverified** | [Codex config reference](https://learn.chatgpt.com/docs/config-file/config-reference), from a page summary: `model_providers.<id>.request_max_retries` default 4, `stream_max_retries` default 5. That the recovery layers match the three above is not documented | 2026-12-01 |
 | 6 | A step is one model call that may request several tools | **Agrees** (SDK), **Differs** (LangGraph) | Agent SDK loop page; LangGraph counts super-steps | 2026-11-15 |
 | 7 | `recursion_limit` default 10,007 since 1.1.4, `GraphRecursionError` | **Agrees** for Python, **Differs** in the JS docs | Source code `libs/langgraph/langgraph/_internal/_config.py`: `getenv("LANGGRAPH_DEFAULT_RECURSION_LIMIT", "10007")`, read in full. [Python graph API](https://docs.langchain.com/oss/python/langgraph/graph-api): 10,007 from 1.1.4, 10,000 for 1.0.6 to 1.1.3. [JS graph API](https://docs.langchain.com/oss/javascript/langgraph/graph-api): "The default is 25 super-steps", no version given. A default of 200 was not found in any source I read | 2026-11-15 |
 | 8 | Agent SDK has no default turn or budget cap | **Agrees** | Agent SDK loop page, table "Turns and budget" | 2026-11-15 |
-| 9 | Semantic Kernel default auto-invoke attempts is 128 | **Unverified** | Issue mirror only; [filters page](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/filters) confirms counters and `Terminate` | 2026-11-15 |
-| 10 | Goose `GOOSE_MAX_TURNS` 1000, subagent 25 | **Unverified** | [Goose env vars](https://block.github.io/goose/docs/guides/environment-variables), search summary | 2026-11-15 |
+| 9 | Semantic Kernel default auto-invoke attempts is 128 | **Unverified** | Not found on the [function choice behaviors page](https://learn.microsoft.com/en-us/semantic-kernel/concepts/ai-services/chat-completion/function-calling/function-choice-behaviors) (updated 2026-05-26) nor the [filters page](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/filters), which confirms counters and `Terminate` | 2026-12-01 |
+| 10 | Goose `GOOSE_MAX_TURNS` 1000, subagent 25 | **Unverified** | [Goose env vars](https://block.github.io/goose/docs/guides/environment-variables) returned HTTP 404; the [Goose README](https://github.com/aaif-goose/goose) does not mention `GOOSE_MAX_TURNS`, a default of 1000 or a subagent limit of 25 | 2026-12-01 |
 | 11 | Retry only before a tool call completed | **Agrees** | Claude Code errors page | 2026-11-15 |
 | 12 | A parent cap bounds a multi-agent run | **Differs** | Budget includes subagents; no per-subagent wall-clock ([hosting](https://code.claude.com/docs/en/agent-sdk/hosting)) | 2026-11-15 |
 | 13 | The loop is a yes-or-no check | **Differs**, simplification | [quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart), [graph API](https://docs.langchain.com/oss/python/langgraph/graph-api): routing returns a node, `END`, a list or `Send` | 2026-11-15 |

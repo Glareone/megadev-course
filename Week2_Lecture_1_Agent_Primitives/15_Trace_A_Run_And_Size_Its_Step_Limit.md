@@ -32,7 +32,7 @@ flowchart LR
     style T fill:#d44,stroke:#d44,color:#fff
 ```
 
-Each step input carries the instructions again plus recent history, so the instructions matter on every call. The tool entry shows what the function received and what it returned. Important: the tool entry separates "tool wrong" from "model wrong", and the ownership check lives in code, so a failed check appears as a tool output and not as model behaviour. Not important: the studio UI, because any trace viewer shows the same tree.
+Each step input carries the instructions again plus recent history, so the instructions matter on every call. The tool entry shows what the function received and what it returned. Important: the tool entry separates "tool wrong" from "model wrong", and the ownership check lives in code, so a failed check appears as a tool output and not as model behaviour. Not important: the Studio UI. LangGraph Studio is an agent IDE that integrates with tracing, and any trace viewer shows the same steps.
 
 ## 3. The debugging rule
 
@@ -87,7 +87,7 @@ A trace separates a wrong tool result from a wrong use of it, and it gives the s
 | 4 | Set the step limit by measuring steps on scenarios | **Lecture-specific** | Transcript. Anthropic docs say to base choices on evals ([choosing a model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)) but give no step method | 2026-11-15 |
 | 5 | OpenTelemetry GenAI conventions are an established standard | **Differs** | Still Development status per spec pages (search summary). Spec moved to [semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai). Verify status in that repo before presenting | 2026-11-15 |
 | 6 | Semantic Kernel emits OpenTelemetry traces for function loops and model calls | **Agrees**, search summary only | [Learn: SK observability](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/observability), not fetched. Content-recording defaults unverified | 2026-11-15 |
-| 7 | LangGraph Studio shows traces of runs | **Unverified** | Not checked. LangSmith tracing is the part I verified | 2026-11-15 |
+| 7 | LangGraph Studio shows traces of runs | **Differs** in part | [LangSmith Studio](https://docs.langchain.com/langsmith/studio) calls it an "agent IDE" for visualization, interaction and debugging that "integrates with tracing" and shows "the nodes traversed, intermediate states". It is not described as a trace viewer | 2026-12-01 |
 
 ## Sources
 

@@ -55,6 +55,25 @@ So the sources use explicit accept, reject, review and click, not opens.
 6. **Trust.** Events that come from outside, such as a feed or a mail body, are untrusted input ([17](17_Auto_Penetration_Testing_Of_My_Agent.md)).
 7. **Evaluate:** acceptance rate against ignore rate over a window, the ProactiveBench idea in small.
 
+The loop with the floor that stops the silence spiral:
+
+```mermaid
+flowchart LR
+    A["Events"] --> B["Aggregates: 1 of 4 digests clicked"]
+    B --> C["Agent adjusts between minimum and maximum"]
+    C --> D["Quieter agent sends less"]
+    D --> E["Fewer signals"]
+    E --> B
+    D --> F["Floor: minimum digest"]
+    F --> A
+    style E fill:#d44,stroke:#d44,color:#fff
+    style F fill:#2a7,stroke:#2a7,color:#fff
+    style A fill:#888,stroke:#888,color:#fff
+    style B fill:#888,stroke:#888,color:#fff
+    style C fill:#888,stroke:#888,color:#fff
+    style D fill:#888,stroke:#888,color:#fff
+```
+
 ## Summary
 
 Engagement events can steer the agent, but the sources that work on proactive agents rely on explicit accept or reject, and email opens are unreliable. I feed the agent aggregates of strong and medium signals, bound what it can change, keep a floor and log each adjustment.

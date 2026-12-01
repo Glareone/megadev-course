@@ -15,7 +15,7 @@ Source: my setup as I describe it (tenant id taken from the token and used in Re
 | Blast radius | What a compromised model or program can reach | Impact scope | Probability of compromise |
 | Tool bridge | Host-side code that lets the program call tools and adds identity | Programmatic tool calling bridge | The sandbox |
 | Egress | Traffic leaving the sandbox, DNS included | Outbound network | Ingress |
-| Lethal trifecta | Private data, untrusted content and external communication in one agent | Rule of Two (not read) | A vulnerability |
+| Lethal trifecta | Private data, untrusted content and external communication in one agent | Agents Rule of Two (Meta) | A vulnerability |
 
 ## 1. The problem
 
@@ -31,10 +31,10 @@ A jailbreak or an injection changes what the model does, and an escape changes w
 | Claude Code security docs | "No system is completely immune to all attacks" |
 | Simon Willison (blog) | "We still don't know how to 100% reliably prevent this." Avoid the lethal trifecta entirely |
 | CaMeL (paper, abstract) | Untrusted data "can never impact the program flow", with policies enforced at tool calls. 77% of AgentDojo tasks solved with provable security against 84% undefended |
-| Design patterns paper (abstract) | Agents with "provable resistance" by constraining what untrusted input can trigger. I did not read the patterns |
+| Design patterns paper (abstract) | The authors "propose a set of principled design patterns for building AI agents with provable resistance to prompt injection". I did not read the six patterns |
 | gVisor docs | "A sandbox is not a substitute for a secure architecture" |
 
-So I assume the model is already hijacked and ask what it can reach. CaMeL is research with a cost of about 7 points of task success.
+Meta's Agents Rule of Two (2025-10-31) is the lethal trifecta as a rule: a session satisfies at most two of [A] processes untrustworthy inputs, [B] has access to sensitive systems or private data, [C] can change state or communicate externally. An agent that needs all three "should not be permitted to operate autonomously" without supervision, unless it starts a new session. So I assume the model is already hijacked and ask what it can reach. CaMeL is research with a cost of about 7 points of task success.
 
 ## 3. The paths an attacker uses
 
@@ -115,7 +115,7 @@ For hostile multi-tenant code I would pick a microVM or gVisor per tenant (my re
 
 - Escapes and hardware side channels exist. gVisor and Firecracker both say they do not fully cover them.
 - A hosted provider sees my code and my tenants' data, so only an approved one is allowed. A hijacked program can still give a wrong answer inside its own tenant.
-- Meta's "Rule of Two" was not found, and the six patterns of the design-patterns paper were not read.
+- The six patterns of the design-patterns paper were not read.
 
 ## Summary
 
@@ -130,20 +130,20 @@ I cannot guarantee that injection fails. I can guarantee a smaller thing by desi
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | Prevention of prompt injection is not guaranteed | agrees | [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | 2026-11-23 |
-| 2 | "No system is completely immune" | agrees | [Claude Code security](https://code.claude.com/docs/en/security) | 2026-11-23 |
-| 3 | The lethal trifecta and the advice to avoid it | agrees, a blog | [Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) | 2026-11-23 |
-| 4 | CaMeL: provable security, 77% against 84% on AgentDojo | agrees, abstract only, research | [arXiv 2503.18813](https://arxiv.org/abs/2503.18813) | 2026-11-23 |
-| 5 | Design patterns give provable resistance | abstract only, patterns not read | [arXiv 2506.08837](https://arxiv.org/abs/2506.08837) | 2026-11-23 |
-| 6 | Both filesystem and network isolation are needed | agrees | [Anthropic sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing) | 2026-11-23 |
-| 7 | Complete mediation, least privilege, output handling | agrees | OWASP [LLM06](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/), [LLM05](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/) | 2026-11-23 |
-| 8 | Sandboxed containers, never root, working directory only. Task-scoped, time-bound permissions | agrees | OWASP [ASI05](https://genai.owasp.org/agentic-applications-2026/asi05-unexpected-code-execution-rce/), [ASI03](https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/) | 2026-11-23 |
-| 9 | Firecracker: one tenant per process, disable SMT, filter egress on the host | agrees | [Firecracker production setup](https://github.com/firecracker-microvm/firecracker/blob/main/docs/prod-host-setup.md) | 2026-11-23 |
-| 10 | gVisor: no host system calls directly, not a substitute for a secure architecture, no side-channel protection | agrees | [gVisor security model](https://gvisor.dev/docs/architecture_guide/security/) | 2026-11-23 |
-| 11 | Docker: incomplete isolation with kernel vulnerabilities | agrees. The page does not call containers unfit for hostile code | [Docker security](https://docs.docker.com/engine/security/) | 2026-11-23 |
-| 12 | Agent Sandbox: default network policy and no token, with listed gaps | agrees | [Threat model](https://github.com/kubernetes-sigs/agent-sandbox/blob/main/docs/security/threat_model.md) | 2026-11-23 |
-| 13 | Deep Agents: never put secrets in a sandbox | agrees, partly from a summary | [Deep Agents sandboxes](https://docs.langchain.com/oss/python/deepagents/sandboxes) | 2026-11-23 |
-| 14 | DNS is an exfiltration path, per-tenant egress policy | unverified: vendor blogs | search results, 2026-11-23 | 2026-11-23 |
+| 1 | Prevention of prompt injection is not guaranteed | **Agrees** | [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | 2026-11-23 |
+| 2 | "No system is completely immune" | **Agrees** | [Claude Code security](https://code.claude.com/docs/en/security) | 2026-11-23 |
+| 3 | The lethal trifecta and the advice to avoid it. Meta's Agents Rule of Two: no more than two of the three properties in a session, until robustness research allows reliably detecting and refusing prompt injection | **Agrees**, a blog and a vendor post | [Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/), [Meta, 2025-10-31](https://ai.meta.com/blog/practical-ai-agent-security/) | 2026-12-01 |
+| 4 | CaMeL: provable security, 77% against 84% on AgentDojo | **Agrees**, abstract only, research | [arXiv 2503.18813](https://arxiv.org/abs/2503.18813) | 2026-11-23 |
+| 5 | Design patterns give provable resistance | **Unverified**: the abstract (submitted 10 Jun 2025, v3 of 27 Jun 2025) claims it, the PDF fetch returned unreadable binary, so the patterns are not read | [arXiv 2506.08837](https://arxiv.org/abs/2506.08837) | 2026-12-01 |
+| 6 | Both filesystem and network isolation are needed | **Agrees** | [Anthropic sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing) | 2026-11-23 |
+| 7 | Complete mediation, least privilege, output handling | **Agrees** | OWASP [LLM06](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/), [LLM05](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/) | 2026-11-23 |
+| 8 | Sandboxed containers, never root, working directory only. Task-scoped, time-bound permissions | **Agrees** | OWASP [ASI05](https://genai.owasp.org/agentic-applications-2026/asi05-unexpected-code-execution-rce/), [ASI03](https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/) | 2026-11-23 |
+| 9 | Firecracker: one tenant per process, disable SMT, filter egress on the host | **Agrees** | [Firecracker production setup](https://github.com/firecracker-microvm/firecracker/blob/main/docs/prod-host-setup.md) | 2026-11-23 |
+| 10 | gVisor: no host system calls directly, not a substitute for a secure architecture, no side-channel protection | **Agrees** | [gVisor security model](https://gvisor.dev/docs/architecture_guide/security/) | 2026-11-23 |
+| 11 | Docker: incomplete isolation with kernel vulnerabilities | **Agrees**. The page does not call containers unfit for hostile code | [Docker security](https://docs.docker.com/engine/security/) | 2026-11-23 |
+| 12 | Agent Sandbox: default network policy and no token, with listed gaps | **Agrees** | [Threat model](https://github.com/kubernetes-sigs/agent-sandbox/blob/main/docs/security/threat_model.md) | 2026-11-23 |
+| 13 | Deep Agents: never put secrets in a sandbox | **Agrees**, partly from a summary | [Deep Agents sandboxes](https://docs.langchain.com/oss/python/deepagents/sandboxes) | 2026-11-23 |
+| 14 | DNS is an exfiltration path, per-tenant egress policy | **Unverified**: vendor blogs. Not found on the Claude Code sandboxing page ("Connections go through a proxy on your machine that checks each host against your allowed domains.") nor on Docker's sandbox security page ("outbound TCP traffic is proxied through the host and governed by a deny-by-default policy", "Outbound UDP is blocked unless you turn on the experimental UDP feature.", no word on DNS). Docker offers organization-level, not per-tenant, policy management | [Claude Code sandboxing](https://code.claude.com/docs/en/sandboxing), [Docker sandboxes security](https://docs.docker.com/ai/sandboxes/security/) | 2026-12-01 |
 
 ## Sources
 

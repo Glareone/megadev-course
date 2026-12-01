@@ -81,7 +81,7 @@ My SDKs are two dialects on three hosts. I keep one adapter per dialect behind a
 | 2 | Azure-hosted Claude lacks code execution, programmatic tool calling, Files API, Agent Skills, later web-search versions, Batch, rate-limit headers | **Agrees** | Same page | 2026-11-22 |
 | 3 | LiteLLM passes `cache_control` and reports cache hits in the OpenAI usage shape | **Agrees** | [LiteLLM prompt caching](https://docs.litellm.ai/docs/completion/prompt_caching), fetch summary | 2026-11-22 |
 | 4 | OpenRouter needs the cache markers, pins sessions, reports `cached_tokens` and `cache_write_tokens` | **Agrees** | [OpenRouter prompt caching](https://openrouter.ai/docs/guides/best-practices/prompt-caching), fetch summary | 2026-11-22 |
-| 5 | OpenAI models on Foundry use OpenAI-style APIs | **Unverified** | Not read. Verify before presenting | 2026-11-22 |
+| 5 | OpenAI models on Foundry use OpenAI-style APIs | **Agrees**: "Use the Azure OpenAI Responses API to generate stateful, multi-turn responses." and "For new applications, use the Responses API." Chat Completions is for "its message-based interface" or an existing application | [Responses](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses) (ms.date 2026-08-18), [supported languages](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/supported-languages) (ms.date 2026-07-20), pages read | 2026-12-01 |
 | 6 | A gateway and adapters let me add or drop a provider easily; avoid layers that block a move from Chat Completions to Responses | **Lecture-specific** | S02E02 article. The OpenAI migration page was not read | 2026-11-22 |
 
 ## Sources

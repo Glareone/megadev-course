@@ -42,6 +42,20 @@ For my Redis store I would use a version field and `WATCH` or a script, and a co
 
 So a wake-up two days later needs the last two columns. pi-until covers a watch inside a live session, and pi-durable is experimental. Sources: the [pi-until](https://github.com/joelhooks/pi-until) and [pi-durable](https://github.com/earendil-works/pi/tree/main/packages/durable) READMEs, [Temporal](https://docs.temporal.io/workflows), [Cloudflare schedule](https://developers.cloudflare.com/agents/api-reference/schedule-tasks/).
 
+```mermaid
+flowchart LR
+    W["Wake-up two days later"] --> U["pi-until: watch inside one live session"]
+    W --> D["pi-durable: experimental"]
+    W --> S["Platform scheduler: delay, date or cron, stored in SQLite"]
+    W --> T["Temporal: durable timers recorded as events"]
+    U --> UX["Not crashes, SIGKILL, or reboots"]
+    S --> OK["Survives restarts and evictions"]
+    T --> OK
+    style UX fill:#d44,stroke:#d44,color:#fff
+    style OK fill:#2a7,stroke:#2a7,color:#fff
+    style D fill:#888,stroke:#888,color:#fff
+```
+
 ## 4. What it means for my agent (my reasoning)
 
 - Every wake-up is idempotent and carries a key, so a repeated wake does not repeat its effect ([08](08_Mastra_Workflow_Mapped_To_LangGraph.md)).
@@ -65,10 +79,10 @@ For parallel updates I use a version check or one writer per entity. For waits a
 | 1 | Parallel updates can lose data; queues or versioning help | **Agrees** | [Redis transactions](https://redis.io/docs/latest/develop/using-commands/transactions/): the lost-update example and `WATCH`. S02E02 article | 2026-11-22 |
 | 2 | Durable Objects serialize access per object | **Agrees** | [Durable Objects](https://developers.cloudflare.com/durable-objects/what-are-durable-objects/), fetch summary | 2026-11-22 |
 | 3 | pi-durable recovers from crashes and can pause as long as needed | **Agrees**, experimental | [README](https://github.com/earendil-works/pi/tree/main/packages/durable), read to 100,000 of 112,893 characters | 2026-11-22 |
-| 4 | pi-until gives watchers and recurring wake-ups | **Differs** in scope: session-scoped, not durable | [README](https://github.com/joelhooks/pi-until): not crash-safe, "not another scheduler or daemon" | 2026-11-22 |
-| 5 | Temporal replays from the event history and records timers | **Agrees** | [Temporal workflows](https://docs.temporal.io/workflows). Signals and Continue-As-New not read | 2026-11-22 |
+| 4 | pi-until gives watchers and recurring wake-ups | **Agrees**, scoped to one live session: "Session-scoped shell-condition watches that wake Pi when work is ready"; recurring follow-ups wake the same agent every fixed interval with an immutable Markdown task packet; "It does not survive an unrelated crash, SIGKILL, or a machine reboot", and long-lived durable work goes to a durable workload scheduler | [pi-until README](https://github.com/joelhooks/pi-until), page read | 2026-12-01 |
+| 5 | Temporal replays from the event history and records timers | **Agrees**: the worker "starts the Workflow code from the beginning, replays the Event History step by step" (page last updated 2026-08-18); "Timers are persisted, so even if your Worker or Temporal Service is down when the time period completes" (page last updated 2026-10-28). Signals and Continue-As-New not read | [Temporal timers](https://docs.temporal.io/develop/python/timers), [Temporal workflows](https://docs.temporal.io/workflows), [Python timers](https://docs.temporal.io/develop/python/timers), pages read | 2026-12-01 |
 | 6 | Cloudflare schedules persist across restarts | **Agrees** | [Schedule tasks](https://developers.cloudflare.com/agents/api-reference/schedule-tasks/), fetch summary | 2026-11-22 |
-| 7 | LangGraph durable-execution rules (determinism, tasks) | **Unverified** | The docs page was not retrievable. See [W2L1 14](../Week2_Lecture_1_Agent_Primitives/14_Tool_Approval_Durable_Waits.md) | 2026-11-22 |
+| 7 | LangGraph durable-execution rules (determinism, tasks) | **Agrees**: "Resume does not continue from the exact line where execution stopped." and "Put side effects (writing a file, sending an email) in tasks so resume does not run them again." (functional API); "at-least-once semantics for node execution" and "Application code must make those effects idempotent." (fault tolerance). The durable-execution URL returns the persistence page, so these two pages are the sources | [Functional API](https://docs.langchain.com/oss/python/langgraph/functional-api), [fault tolerance](https://docs.langchain.com/oss/python/langgraph/fault-tolerance), pages read | 2026-12-01 |
 
 ## Sources
 

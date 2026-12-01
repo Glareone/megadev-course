@@ -41,20 +41,20 @@ This decides whether I can set a threshold at all.
 
 | Option | Per-class output | Documented as probability? |
 |---|---|---|
-| Comprehend | `Classes` with `Name`, `Score`, `Page` | The API page defines the score (zero to one, one is the highest confidence) only for prompt-safety classification. For custom classes `Score` is a number with no description. One example sums to about 0.94 |
+| Comprehend | `Classes` with `Name`, `Score`, `Page` | `Score` is "the confidence score that Amazon Comprehend has this class correctly attributed" (`DocumentClass`). No page says it is a calibrated probability or that it sums to 1. One example sums to about 0.94 |
 | Azure AI Language | `confidenceScore` per category | Not stated whether it sums to 1 or is calibrated |
 | Azure ML AutoML NLP | Multi-label mentions "predicted probabilities" and a threshold | Inference response format **not found** |
 | OpenAI | `logprobs`, `top_logprobs`; Responses API `message.output_text.logprobs` | Token log probabilities. No statement on use with `json_schema`. One forum report says the field is empty with `json_schema` on some models |
 | Anthropic | No `logprobs` parameter found in the part of the Messages API reference I read. Structured output via `output_config.format` | Not found in the part read (characters 0 to 39,939 and 139,939 to 179,878 of about 1.32 million); the rest of the page is unread |
 | Vertex AI | `responseLogprobs`, `logprobs` | Token log probabilities. Google's AutoML-to-Gemini page says Gemini "doesn't support confidence scores" |
 | Azure OpenAI | `logprobs` in the chat request body | No statement on use with structured outputs |
-| Decision model | `probabilities` per option and `confidence` | Normalized across the options, not calibrated per Telnyx and Ollama |
+| Decision model | `probabilities` per option and `confidence` | Normalized across the options. Calibration is not guaranteed: Telnyx says the scores are "not calibrated probabilities that a decision is correct", Ollama's confidence field is "Not calibrated correctness", and TypedBench measures calibration by model and question |
 
 ```mermaid
 flowchart LR
-    B["Managed classifier: I train, they host"] --> B2["Score per class, meaning not documented"]
-    C["LLM with enum schema: I prompt"] --> C2["Token log probabilities, not class scores"]
-    D["Decision model: I call"] --> D2["Probabilities per option, normalized, not calibrated"]
+    B["Managed classifier: I train, they host"] --> B2["Score per class: a confidence, not documented as a probability"]
+    C["LLM with enum schema: I prompt"] --> C2["Token log probabilities only if the API offers them and I request them, not class scores"]
+    D["Decision model: I call"] --> D2["Probabilities per option, normalized, calibration not guaranteed"]
     style B2 fill:#d44,stroke:#d44,color:#fff
     style C2 fill:#888,stroke:#888,color:#fff
     style D2 fill:#2a7,stroke:#2a7,color:#fff
@@ -75,7 +75,7 @@ flowchart LR
 
 ## Summary
 
-I can own the model, rent a trainable one, prompt an LLM or call a decision model. Only the decision model documents per-option probabilities, and even those are not calibrated. Managed classifiers return scores whose meaning is not documented. Either way I need my own test set.
+I can own the model, rent a trainable one, prompt an LLM or call a decision model. Only the decision model documents per-option probabilities, and their calibration is not guaranteed, so I measure it. Managed classifiers return confidence scores that are not documented as probabilities. Either way I need my own test set.
 
 ## Open questions
 
@@ -88,7 +88,7 @@ I can own the model, rent a trainable one, prompt an LLM or call a decision mode
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
 | 1 | Comprehend needs 50 documents per class (multi-class) and 10 (multi-label) | **Agrees** | [Quotas](https://docs.aws.amazon.com/comprehend/latest/dg/guidelines-and-limits.html), page read | 2026-11-18 |
-| 2 | Comprehend returns a score per class | **Unverified**: a score per class is returned. `Score` means confidence where the page defines it (prompt-safety classification, range zero to one); for custom classes the response lists `Score` as a number with no field description, and the custom-classification page does not mention it. Verify before presenting | [ClassifyDocument](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ClassifyDocument.html), page read | 2026-12-01 |
+| 2 | Comprehend returns a score per class | **Agrees** that `Score` is a confidence. **Unverified** that it is calibrated or sums to 1. Verify before presenting | [DocumentClass](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_DocumentClass.html): "The confidence score that Amazon Comprehend has this class correctly attributed." The custom-classification guide and the classifier metrics page say nothing on confidence or calibration | 2026-12-01 |
 | 3 | Azure recommends 50 tagged instances per class | **Agrees** | [FAQ](https://learn.microsoft.com/en-us/azure/ai-services/language-service/custom-text-classification/faq), page read | 2026-11-18 |
 | 4 | Azure returns `confidenceScore` per class | **Agrees** | [Quickstart](https://learn.microsoft.com/en-us/azure/ai-services/language-service/custom-text-classification/quickstart), page read | 2026-11-18 |
 | 5 | Vertex AutoML Text is deprecated | **Agrees**: AutoML Text (classification, entity extraction, sentiment) was deprecated on 2024-09-15 and shut down on 2025-06-15 | [Deprecations](https://docs.cloud.google.com/vertex-ai/docs/deprecations), page read | 2026-12-01 |

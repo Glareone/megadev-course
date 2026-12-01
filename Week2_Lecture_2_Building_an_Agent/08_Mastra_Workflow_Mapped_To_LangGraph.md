@@ -46,6 +46,7 @@ const confirm = createStep({ id: "confirm", resumeSchema: z.object({ approved: z
     if (resumeData?.approved === undefined) return await suspend({});
     return { approved: resumeData.approved };
   }});
+// only approved === true reaches execute; a denial ends the run with no effect
 createWorkflow({ id: "exchange" }).then(assess).then(confirm).then(execute).commit();
 ```
 
@@ -58,7 +59,8 @@ def confirm(state):
 def execute(state):
     key = f"exchange:{state['order_id']}:{state['item_id']}"   # from durable state
     ...
-builder.add_edge("assess", "confirm"); builder.add_edge("confirm", "execute")
+builder.add_edge("assess", "confirm")
+builder.add_conditional_edges("confirm", lambda s: "execute" if s["approved"] else END)  # a denial ends the run
 graph = builder.compile(checkpointer=checkpointer)
 ```
 
@@ -70,10 +72,13 @@ In LangGraph the paused node reruns from its start, so only the step after it ca
 flowchart LR
     A["assess"] --> B["confirm: suspend or interrupt"]
     B -->|"resume data"| C["confirm reruns from its start"]
-    C --> D["execute with key from durable state"]
+    C --> Q{"approved?"}
+    Q -->|"true"| D["execute with key from durable state"]
+    Q -->|"false"| X["stop, no effect"]
     style C fill:#d44,stroke:#d44,color:#fff
     style D fill:#2a7,stroke:#2a7,color:#fff
     style A fill:#888,stroke:#888,color:#fff
+    style X fill:#888,stroke:#888,color:#fff
     style B fill:#888,stroke:#888,color:#fff
 ```
 

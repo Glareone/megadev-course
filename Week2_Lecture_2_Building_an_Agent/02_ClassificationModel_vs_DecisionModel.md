@@ -79,7 +79,7 @@ A decision model is a contract that different bodies can fill, from a small enco
 
 - **Per-request categories:** the category list is data in the call, which suits tenants with their own categories ([note 01](01_LLM_vs_Classification.md) scenario table). A classification model needs a retrain.
 - **Cost:** input tokens only, and the shared state is counted again for each question (Telnyx, Ollama).
-- **Limits:** the options must be supplied, so a decision model cannot propose categories, and its probabilities are not calibrated per Telnyx, Ollama and TypedBench.
+- **Limits:** the options must be supplied, so a decision model cannot propose categories, and calibration of its probabilities is not guaranteed: Telnyx and Ollama disclaim it and TypedBench measures it by model.
 - **Names:** "classification model" for a trained, fixed-label model, "decision model" for the typed-answer contract. Jev answering a `choice` is classification through a decision interface.
 
 ## Cautions

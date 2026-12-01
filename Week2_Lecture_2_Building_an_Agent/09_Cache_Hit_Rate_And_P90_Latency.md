@@ -36,7 +36,7 @@ flowchart LR
 | Part of a step | Does a cache hit shorten it? | What does |
 |---|---|---|
 | Network and queue | No | Region, tier |
-| Prefill | Yes, in proportion to the uncached share (my reading of vLLM) | Cache hit rate, shorter input |
+| Prefill | Yes when the stored KV is reused, in proportion to the uncached share (my reading of vLLM). A cached-rate charge alone does not guarantee reuse or lower latency (OpenAI) | Cache hit rate, shorter input |
 | Reasoning before the first visible text | No | Reasoning effort |
 | Decode | No | Shorter output, faster model or tier |
 | Tool calls | No | Parallel calls, smaller results, closer servers |
@@ -131,7 +131,7 @@ A 95-99% hit rate cuts the uncached input to 1-5% and the input cost by about ha
 | 3 | TTFT is measured to the first non-empty text delta; a long, new input delays it | **Agrees** | [OpenAI latency optimization](https://developers.openai.com/api/docs/guides/latency-optimization), fetch summary | 2026-11-22 |
 | 4 | First visible text depends on reasoning or tool work before it | **Agrees** | Same page | 2026-11-22 |
 | 5 | Reasoning tokens are in `output_tokens_details.reasoning_tokens` and billed as output | **Agrees** | [OpenAI reasoning guide](https://developers.openai.com/api/docs/guides/reasoning), fetch summary. No latency figure given | 2026-11-22 |
-| 6 | A cache hit shortens prefill only | **Agrees** | [OpenAI pricing](https://developers.openai.com/api/docs/pricing) · [OpenTelemetry GenAI conventions](https://github.com/open-telemetry/semantic-conventions-genai) · [vLLM prefix caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/), read 2026-11-15, see note 24 | 2026-11-22 |
+| 6 | A cache hit shortens prefill only, and being billed the cached rate does not guarantee it | **Agrees** | [vLLM prefix caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/), read 2026-11-15, see note 24. [OpenAI prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching): "It does not guarantee that every request reuses stored KV tensors or has lower latency." So I keep measuring latency | 2026-12-01 |
 | 7 | Fast and Ultrafast modes carry a premium | **Agrees**, availability unverified | OpenAI latency guide. Not checked for GPT-6-luna | 2026-11-22 |
 | 8 | OpenTelemetry GenAI metrics define time-to-first-token and per-token time | **Unverified** | The [OpenTelemetry metrics page](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-metrics/) only says the GenAI conventions moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai), whose metrics were not read. Verify before presenting | 2026-12-01 |
 

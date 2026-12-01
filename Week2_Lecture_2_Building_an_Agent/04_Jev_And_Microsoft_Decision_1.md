@@ -1,4 +1,4 @@
-# 04. Jev and Microsoft-Decision-1 are hosted decision models with typed answers: I can try them cheaply, but their probabilities are not calibrated and both are young
+# 04. Jev and Microsoft-Decision-1 are hosted decision models with typed answers: I can try them cheaply, but calibration of their probabilities is not guaranteed and both are young
 
 > Jev (TypeSafe) and Microsoft-Decision-1 return typed answers with per-option probabilities for $0.042 per million input tokens; Decision-1 is a Qwen3.5-9B post-trained by Microsoft and in preview, Jev is closed and hosted, and an independent benchmark finds Jev wording-sensitive and underconfident.
 
@@ -87,7 +87,7 @@ A wording check means rewriting each option description two ways and seeing whet
 
 ## Summary
 
-Both are hosted typed-answer models at the same input price. Decision-1 is on Azure but in preview; Jev is hosted elsewhere and closed. Neither gives calibrated probabilities, so I try both on my own labeled cases first, with a wording check, and keep the provider swappable.
+Both are hosted typed-answer models at the same input price. Decision-1 is on Azure but in preview; Jev is hosted elsewhere and closed. Neither guarantees calibrated probabilities, so I measure both on my own labeled cases first, with a wording check, and keep the provider swappable.
 
 ## Open questions
 

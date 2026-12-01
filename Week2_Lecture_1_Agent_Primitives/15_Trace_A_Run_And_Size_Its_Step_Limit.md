@@ -32,7 +32,7 @@ flowchart LR
     style T fill:#d44,stroke:#d44,color:#fff
 ```
 
-Each step input carries the instructions again plus recent history, so the instructions matter on every call. The tool entry shows what the function received and what it returned. Important: the tool entry separates "tool wrong" from "model wrong", and the ownership check lives in code, so a failed check appears as a tool output and not as model behaviour. Not important: the Studio UI. LangGraph Studio is an agent IDE that integrates with tracing, and any trace viewer shows the same steps.
+Each step input carries the instructions again plus recent history, so the instructions matter on every call. The tool entry shows what the function received and what it returned. Important: the tool entry separates "tool wrong" from "model wrong", and the ownership check lives in code, so a failed check appears as a tool output and not as model behaviour. Not important: the Studio UI. LangGraph Studio is an agent IDE that integrates with tracing. A viewer shows only what was instrumented, sampled and exported: OpenTelemetry drops what is "not sampled", and head sampling alone "cannot ensure that all traces with an error within them are sampled" ([sampling](https://opentelemetry.io/docs/concepts/sampling/)), so I check that the run I debug was kept.
 
 ## 3. The debugging rule
 

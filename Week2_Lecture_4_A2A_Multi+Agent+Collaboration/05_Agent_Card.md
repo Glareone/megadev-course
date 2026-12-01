@@ -57,7 +57,7 @@ sequenceDiagram
 
 ## 4. Public card and extended card
 
-A public card may hold only what any caller may see. The spec warns that cards can include "URLs for internal or restricted agents" and "descriptions of sensitive skills", and recommends an authenticated extended card for detail. The public card signals it with `capabilities.extendedAgentCard: true`. The extended card is fetched with `GetExtendedAgentCard` and a bearer token, and the operation must require authentication (spec 13.3, from a summary).
+A public card may hold only what any caller may see. The spec warns that cards can include "URLs for internal or restricted agents" and "descriptions of sensitive skills", and recommends an authenticated extended card for detail. The public card signals it with `capabilities.extendedAgentCard: true`. The extended card is fetched with `GetExtendedAgentCard`. The caller authenticates with one of the schemes declared in the public card's `securitySchemes`, and the operation must require authentication (spec 3.1.11, 13.3). A bearer token appears only in the spec's example (6.9).
 
 **The lecture's example.** The lesson says the card "can be restricted to authorized users" and links `agent-card-boundary`. That example has one card, no authentication and no extended card. It shows a different boundary: the session is built with only the tools named by the card's skills. Same agent, same model, runs from its README (October 2026, the lecturer's own, 8 runs each):
 

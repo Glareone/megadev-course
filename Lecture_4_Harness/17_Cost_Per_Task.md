@@ -2,7 +2,7 @@
 
 > Token price tells me what one token costs. It does not tell me what one finished task costs, because models spend very different numbers of tokens on the same task. The number I want is **cost per task**, and its inverse, **tasks per dollar**. Better still is cost per **solved** task, which also counts the failures.
 
-Related: [08 Settings: routing, cost and privacy](08_Settings_Model_Routing_Cost.md) · [16 SOTA and reasoning effort](16_SOTA_And_Reasoning_Effort.md) · [12 Context language models](12_Context_Language_Models.md) · [14 What an agent fleet needs](14_What_Agent_Fleets_Need_Beyond_Spawning.md) · [02 Agent runner portability](02_Agent_Runner_Portability.md)
+Related: [08 Settings: routing, cost and privacy](08_Settings_Model_Routing_Cost.md) · [16 SOTA and reasoning effort](16_SOTA_And_Reasoning_Effort.md) · [12 Context language models](12_Context_Language_Models.md) · [14 What an agent fleet needs](14_What_Agent_Fleets_Need_Beyond_Spawning.md) · [02 Agent runner portability](02_Agent_Runner_Portability.md) · [W2L4 02 Worker and judge are two roles](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md)
 
 Source: S01E04 transcript (Settings section) and the lecture's cost figure (`img/token-price-vs-cost-per-task.png`). Billing facts come from search summaries of OpenAI and Anthropic docs, and cost-per-task practice from a search summary of Artificial Analysis's methodology. **I could not read slopalytics.com**, the site the lecture names. See [Fact-check](#fact-check).
 

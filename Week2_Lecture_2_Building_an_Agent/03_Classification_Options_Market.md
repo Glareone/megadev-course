@@ -75,7 +75,7 @@ flowchart LR
 
 ## Summary
 
-I can own the model, rent a trainable one, prompt an LLM or call a decision model. Only the decision model documents per-option probabilities, and their calibration is not guaranteed, so I measure it. Managed classifiers return confidence scores that are not documented as probabilities. Either way I need my own test set.
+I can own the model, rent a trainable one, prompt an LLM or call a decision model. The decision model and a logistic regression document per-option probabilities (`predict_proba`), and a linear SVM has none unless I add calibration. Documented is not calibrated, so I measure it. Managed classifiers return confidence scores that are not documented as probabilities. Either way I need my own test set.
 
 ## Open questions
 
@@ -96,6 +96,7 @@ I can own the model, rent a trainable one, prompt an LLM or call a decision mode
 | 7 | SetFit works with 8 to 16 examples per class | **Agrees** | [HF blog](https://huggingface.co/blog/setfit), page read | 2026-11-18 |
 | 8 | Anthropic has no logprobs | **Unverified**: no `logprobs` among the request parameters in the part read (characters 0 to 39,939 and 139,939 to 179,878 of about 1.32 million); the overview page has none either. Verify before presenting | [Messages API](https://platform.claude.com/docs/en/api/messages), partly read | 2026-12-01 |
 | 9 | Azure custom text classification is a long-term option | **Differs**: it retires on 2029-03-31 | [Overview](https://learn.microsoft.com/en-us/azure/ai-services/language-service/custom-text-classification/overview), page read | 2026-11-18 |
+| 10 | `LogisticRegression.predict_proba` returns per-class probability estimates, `LinearSVC` has no `predict_proba`, and probabilities need not be calibrated | **Agrees** | [LogisticRegression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html), [LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html), [calibration](https://scikit-learn.org/stable/modules/calibration.html) | 2026-12-02 |
 
 ## Sources
 

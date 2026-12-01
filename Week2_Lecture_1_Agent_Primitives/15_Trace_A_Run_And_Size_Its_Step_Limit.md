@@ -88,6 +88,7 @@ A trace separates a wrong tool result from a wrong use of it, and it gives the s
 | 5 | OpenTelemetry GenAI conventions are an established standard | **Differs** | Still Development status per spec pages (search summary). Spec moved to [semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai). Verify status in that repo before presenting | 2026-11-15 |
 | 6 | Semantic Kernel emits OpenTelemetry traces for function loops and model calls | **Agrees**, search summary only | [Learn: SK observability](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/observability), not fetched. Content-recording defaults unverified | 2026-11-15 |
 | 7 | LangGraph Studio shows traces of runs | **Differs** in part | [LangSmith Studio](https://docs.langchain.com/langsmith/studio) calls it an "agent IDE" for visualization, interaction and debugging that "integrates with tracing" and shows "the nodes traversed, intermediate states". It is not described as a trace viewer | 2026-12-01 |
+| 8 | Head sampling cannot ensure that every trace with an error is kept, and a trace that the sampler does not choose is "not sampled" | **Agrees** | [OpenTelemetry sampling](https://opentelemetry.io/docs/concepts/sampling/), page read in full | 2026-12-02 |
 
 ## Sources
 

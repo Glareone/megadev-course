@@ -1,8 +1,8 @@
-# 02. The worker and the judge are two roles, so I choose their models separately, and A2A is needed only when a role sits across an organization boundary
+# 02. The worker and the judge are two roles, so I choose their models separately, and A2A fits when a role needs an agreed contract, most often because someone else owns that role
 
-> A strong judge over cheap workers, a cheap judge over a strong writer and a cheap executor with a strong advisor are three different bets. Each has evidence and each fails in a known way. Picking models per role needs a subagent with a `model` setting, not A2A. A2A starts to matter only when a role belongs to someone else.
+> A strong judge over cheap workers, a cheap judge over a strong writer and a cheap executor with a strong advisor are three different bets. Each has evidence and each fails in a known way. Picking models per role needs a subagent with a `model` setting, not A2A. A2A fits when a role needs an agreed contract with another team or vendor, and it can also serve discovery and tenancy inside one organization.
 
-Related: [01 Five reasons a task earns a subagent](01_Five_Reasons_A_Task_Earns_A_Subagent.md) · [03 Fan-out, fan-in and judgement](03_Fan-Out_Fan-In_Judgement.md) · [Lecture 5: 02 Second pair of eyes](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md) · [Lecture 4: 08 Model routing and cost](../Lecture_4_Harness/08_Settings_Model_Routing_Cost.md) · [Lecture 4: 17 Cost per task](../Lecture_4_Harness/17_Cost_Per_Task.md) · [W2L2 11 Model routing in LangGraph](../Week2_Lecture_2_Building_an_Agent/11_Model_Routing_In_LangGraph.md) · [W2L3 16 Human confirmation across channels](../Week2_Lecture_3_MCP_MCP+Resources_Skills/16_Human_Confirmation_Across_AG-UI_A2A_And_MCP_Channels.md)
+Related: [01 Five reasons a task earns a subagent](01_Five_Reasons_A_Task_Earns_A_Subagent.md) · [03 Fan-out, fan-in and judgement](03_Fan-Out_Fan-In_Judgement.md) · [04 JSON-RPC envelope vs A2A contract](04_JSON-RPC_Envelope_Vs_A2A_Contract.md) · [Lecture 5: 02 Second pair of eyes](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md) · [Lecture 4: 08 Model routing and cost](../Lecture_4_Harness/08_Settings_Model_Routing_Cost.md) · [Lecture 4: 17 Cost per task](../Lecture_4_Harness/17_Cost_Per_Task.md) · [W2L2 11 Model routing in LangGraph](../Week2_Lecture_2_Building_an_Agent/11_Model_Routing_In_LangGraph.md) · [W2L3 16 Human confirmation across channels](../Week2_Lecture_3_MCP_MCP+Resources_Skills/16_Human_Confirmation_Across_AG-UI_A2A_And_MCP_Channels.md)
 
 Source: S02E04 transcript (the shoe-assessment subagent, the supplier's agent) and written lesson. My idea from the discussion: orchestrator and worker may differ in strength in either direction. Vendor posts, docs and paper abstracts read on 2026-12-01, listed in [Sources](#sources).
 
@@ -14,7 +14,7 @@ Source: S02E04 transcript (the shoe-assessment subagent, the supplier's agent) a
 | Judge | The agent, model or code that decides if the artifact is acceptable | Verifier, evaluator, reviewer | The orchestrator, which may also judge but need not |
 | Advisor | A stronger model the executor consults mid-task and that returns guidance only | Anthropic advisor tool | A reviewer of the finished result |
 | Self-preference | A judge scores its own family's output higher | Self-enhancement bias | A legitimate preference for better answers |
-| Independence | The judge shares neither the worker's context nor its blind spots | Fresh-context review | Model strength |
+| Independence | The judge has not seen the worker's reasoning, and its errors overlap less with the worker's, though not by zero | Fresh-context review | Model strength |
 
 ## 1. The problem
 
@@ -45,7 +45,7 @@ flowchart TB
 | Split | Who decides | Evidence | Fails when |
 |---|---|---|---|
 | A | The strong orchestrator reads all results | Anthropic: an Opus lead with Sonnet subagents beat single-agent Opus by 90.2% on its research eval | Tasks share context or have many dependencies |
-| B | The cheap judge, plus tests | Verification is easier than generation, and the judge's different context catches author blind spots | The strong writer's errors are subtle, so the judge cannot see them |
+| B | The cheap judge, plus tests | Verification is easier than generation, and a judge that has not seen the author's reasoning does not inherit its assumptions | The strong writer's errors are subtle, so the judge cannot see them |
 | C | The cheap executor, which calls the advisor | Haiku with an Opus advisor scored 41.2% on BrowseComp against 19.7% for Haiku alone | The task is single-turn, or every turn needs the strong model |
 
 Your two ideas are A and B. C is a third, and Anthropic ships it.
@@ -60,7 +60,7 @@ This is your SDLC idea. Evidence for it and against it:
 
 | Point | What the source says |
 |---|---|
-| For | A judge from another family and a clean context is independent. Self-preference is real: models rate outputs familiar to them higher (Wataoka 2024). A reviewer who "hasn't seen your reasoning" helps (Claude Code best practices) |
+| For | A judge from another family and a clean context has not seen the worker's reasoning, and its errors overlap less with the worker's. They still share some misses: [Lecture 5: 02](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md#4-what-the-evidence-says-about-a-second-reviewer) cites 41.2% error overlap and 56.5% of defects found by one model only, from small studies. Self-preference is real: models rate outputs familiar to them higher (Wataoka 2024). A reviewer who "hasn't seen your reasoning" helps (Claude Code best practices) |
 | For | In one study, strong verifiers gave "limited advantage over weak ones" in some cases (arXiv 2509.17995) |
 | Against | The same paper says weak generators' errors are easier to detect than strong generators' errors. A strong writer's errors are the hard ones |
 | Against | "Stronger models struggle more to recognize when they are wrong" (arXiv 2504.03846), so a strong judge is no cure either |
@@ -80,14 +80,15 @@ Anthropic's advisor tool (beta, 2026-04-09) inverts the orchestrator pattern. Th
 
 ## 6. Where A2A comes in
 
-Choosing a model per role needs none of A2A. A subagent's `model` field, the advisor tool or a router does it inside one system. A2A adds something only when a role lives outside.
+Choosing a model per role needs none of A2A. A subagent's `model` field, the advisor tool or a router does it inside one system. A2A adds something when a role needs an agreed contract: tasks, a question back, streams, discovery. Another team or vendor owning the role makes that likely. Inside one organization it also serves discovery and tenancy: the spec has a `tenant` field, role-based authorization and curated registries.
 
 | Need | Use | A2A? |
 |---|---|---|
 | Cheap workers, strong orchestrator, one codebase | Subagent with `model: haiku` | No |
 | Cheap writer, other-family reviewer, one harness | A second session or reviewer subagent | No |
-| A worker I do not own (the supplier's sourcing agent) | A2A, then my code and model judge the result | Yes |
+| A worker I do not own (the supplier's sourcing agent) | A2A, then my code and model judge the result | Yes, the contract is the point |
 | A judge I do not own (a vendor's audit or compliance agent) | A2A, with its verdict treated as input | Yes (my reasoning) |
+| Two agents of mine that need discovery, tasks or tenants | A2A, or plain calls if both sides share my SDK | Optional (my reasoning) |
 
 The A2A project says it "crosses the boundary between agents; MCP stays within one agent", keeps internals opaque and supports long-running work. Its examples are trip planning, a customer-service agent delegating to billing, and an auto shop talking to a parts supplier. The transcript shows the rule that matters here: the supplier's agent returned offers, and my code checked them, because "we don't know what checks it has".
 
@@ -106,7 +107,7 @@ The A2A project says it "crosses the boundary between agents; MCP stays within o
 
 ## Summary
 
-Worker and judge are separate roles with separate model choices. A strong judge fits breadth work, a cheap judge fits narrow, test-backed checks, and an advisor fits long tasks. Independence matters as much as strength. A2A matters only across an ownership boundary.
+Worker and judge are separate roles with separate model choices. A strong judge fits breadth work, a cheap judge fits narrow, test-backed checks, and an advisor fits long tasks. Independence matters as much as strength. A2A fits when a role needs an agreed contract, most often when someone else owns it.
 
 ## Open questions
 
@@ -129,6 +130,7 @@ Worker and judge are separate roles with separate model choices. A strong judge 
 | 10 | Clean context gives a better generator-verifier loop. Cognition's review figures are its own | Agrees | [Cognition](https://cognition.com/blog/multi-agents-working), 2026-04-22 | 2026-12-01 |
 | 11 | A separate evaluator works with clear evaluation criteria | Agrees | [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), 2024-12-19 | 2026-12-01 |
 | 12 | A2A crosses the agent boundary, MCP stays within one agent. Production use is broad | Unverified | [A2A and MCP](https://a2a-protocol.org/latest/topics/a2a-and-mcp/) agrees on the boundary. The [Linux Foundation release](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year) names no customers. Verify before presenting | 2026-12-01 |
+| 13 | A2A is meant only for agents of different organizations | Differs | [A2A spec](https://a2a-protocol.org/latest/specification/) 13.1 (roles, tenant boundaries), 4.4.6 (`tenant`), and the [discovery page](https://a2a-protocol.org/latest/topics/agent-discovery/) (enterprise registries, private discovery) | 2026-12-02 |
 | 13 | A weak judge reliably checks a strong writer's code | Unverified | One preprint from a search summary, not read. Verify before presenting | 2026-12-01 |
 
 ## Sources

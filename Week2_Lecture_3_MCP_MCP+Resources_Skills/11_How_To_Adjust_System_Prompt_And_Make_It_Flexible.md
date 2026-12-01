@@ -40,15 +40,15 @@ My three prompt pieces and my verbose skills hold lines that belong elsewhere. *
 
 ## 2. The relocation test
 
-I first ask whether anything fails without the line (question 10). If its ablation passes my evals, I delete it, except a code-enforced boundary or guard, which leaves only by my decision. A line that stays can answer yes to several questions, so I evaluate all of them and pick by precedence. What the line is beats how often it is needed: a deterministic step used by one task goes to a script, not to a skill body. Take the first match in the order below.
+I first ask whether the line states a must-hold boundary, such as a secret-disclosure rule or an approval guard (question 10). That belongs in code or a gate, and a prompt copy stays until the code exists, because an ablation that passes my evals does not prove the boundary is unneeded. For any other line I ask whether anything fails without it, and if its ablation passes my evals, I delete it. A line that stays can answer yes to several questions, so I evaluate all of them and pick by precedence. What the line is beats how often it is needed: a deterministic step used by one task goes to a script, not to a skill body. Take the first match in the order below.
 
 | # | Group | Question about the line | Destination | Basis |
 |---|---|---|---|---|
-| 10 | First check | Does nothing fail without it? | Delete, unless it is a code-enforced boundary or guard | Ablation (note 12) |
+| 10 | First check | Is it a must-hold boundary? If not, does anything fail without it? | A boundary goes to code and the prompt copy stays until then. Otherwise delete if the ablation passes | Ablation (note 12) |
 | 1 | Nature | Must it never be broken? | Code (hook, tool validation), plus one line in the prompt saying the boundary exists | OWASP LLM06, W2L1 05 |
 | 5 | Nature | Is the step deterministic? | A script or tool | Anthropic: low freedom means exact commands |
 | 6 | Nature | Is it how to call one tool? | That tool's description, linked to the skill | The lecturer's tool-skill links |
-| 9 | Nature | Is it reasoning depth or thoroughness? | The effort parameter, not prose. An explicit tone or length requirement stays one prose line in the layer that owns it, because effort does not set them | Anthropic effort docs: "changing effort does not reliably shorten responses, so prompt for length instead" |
+| 9 | Nature | Is it reasoning depth or thoroughness? | The effort parameter sets general depth. A task-specific method ("compare two approaches before deciding") and an explicit tone or length requirement stay as one prose line in the layer that owns them, because effort does not set them | [Anthropic effort docs](https://platform.claude.com/docs/en/build-with-claude/effort): "changing effort does not reliably shorten responses, so prompt for length instead" (Claude Opus 5 section) |
 | 8 | Nature | Does an older model's weakness explain it? | A model profile, tagged with the model and the weakness | Note 12's assumption register |
 | 2 | Scope | Is it needed on most turns? | The layer that owns its aspect | Anthropic: "minimal set of information" |
 | 3 | Scope | Is it needed only for one kind of task? | A skill body, with the trigger in the description | OpenAI: what the skill does and when to use it |

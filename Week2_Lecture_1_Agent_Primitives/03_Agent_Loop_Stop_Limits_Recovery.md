@@ -133,6 +133,7 @@ The stop condition ends a correct run. A routing function with several exits, a 
 | 12 | A parent cap bounds a multi-agent run | **Differs** | Budget includes subagents; no per-subagent wall-clock ([hosting](https://code.claude.com/docs/en/agent-sdk/hosting)) | 2026-11-15 |
 | 13 | The loop is a yes-or-no check | **Differs**, simplification | [quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart), [graph API](https://docs.langchain.com/oss/python/langgraph/graph-api): routing returns a node, `END`, a list or `Send` | 2026-11-15 |
 | 14 | Retry with backoff and a saved conversation lets a run finish after a fault | **Agrees** | [loop-error-recovery](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/loop-error-recovery): `MAX_ATTEMPTS = 3`, 25 ms then 50 ms, no jitter, resume skips step 1. Seeded faults, not real outages. No idempotency guard | 2026-11-15 |
+| 15 | Goose stops and asks the user when `GOOSE_MAX_TURNS` is reached | **Agrees** | [Goose smart context management](https://goose-docs.ai/docs/guides/sessions/smart-context-management): "When the limit is reached, goose stops and prompts" with "Would you like me to continue?" | 2026-12-02 |
 
 ## Sources
 

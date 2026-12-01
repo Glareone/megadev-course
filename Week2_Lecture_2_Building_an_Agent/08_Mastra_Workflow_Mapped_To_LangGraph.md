@@ -26,7 +26,7 @@ The lecture's exchange workflow is written in Mastra. I know LangGraph. **How do
 | Part of the exchange flow | Mastra | LangGraph |
 |---|---|---|
 | A step | `createStep({ id, inputSchema, outputSchema, resumeSchema, execute })` | A node function that returns a partial state update |
-| The flow | `createWorkflow(...).then(assess).then(confirm).commit()` | `StateGraph` with edges and `add_conditional_edges`, then `compile(checkpointer=…)` |
+| The flow | `createWorkflow(...).then(assess).then(confirm).branch([[cond, execute]]).commit()` | `StateGraph` with edges and `add_conditional_edges`, then `compile(checkpointer=…)` |
 | Shared data | `stateSchema`, `setState` (replaces), `updateState` (merges) | State as `TypedDict`, dataclass or Pydantic, reducers via `Annotated` |
 | Pause | `return await suspend({})` when `resumeData` is empty | `decision = interrupt(payload)` |
 | Continue | `run.resume({ step, resumeData })` | `graph.invoke(Command(resume=value), config)` |
@@ -46,8 +46,10 @@ const confirm = createStep({ id: "confirm", resumeSchema: z.object({ approved: z
     if (resumeData?.approved === undefined) return await suspend({});
     return { approved: resumeData.approved };
   }});
-// only approved === true reaches execute; a denial ends the run with no effect
-createWorkflow({ id: "exchange" }).then(assess).then(confirm).then(execute).commit();
+// the branch runs execute only when approved === true; a denial runs no effect
+createWorkflow({ id: "exchange" }).then(assess).then(confirm)
+  .branch([[async ({ inputData }) => inputData.approved === true, execute]])
+  .commit();
 ```
 
 ```python
@@ -131,6 +133,7 @@ The lecture's flow ports one to one: steps become nodes, `suspend` becomes `inte
 | 8 | A workflow is exposed to a Mastra agent as a tool | **Unverified**: not found on the suspend-and-resume, human-in-the-loop and agents-and-tools pages. Verify before presenting | [Agents and tools](https://mastra.ai/docs/workflows/agents-and-tools), page read | 2026-12-01 |
 | 9 | LangGraph graph as a tool is a `@tool` wrapper over `invoke`, no built-in | **Agrees** | [Subgraphs](https://docs.langchain.com/oss/python/langgraph/use-subgraphs), page read | 2026-11-18 |
 | 10 | LangGraph definitions can change without breaking resume, except the node a thread is about to enter | **Agrees** | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), page read | 2026-11-18 |
+| 11 | `.branch()` takes `[condition, step]` pairs and runs every step whose condition is true, so the gate is `approved === true`. What the run returns when no branch matches is not stated | **Agrees** | [Mastra control flow](https://mastra.ai/docs/workflows/control-flow). The approval gate is my composition; the docs show no example. Verify before presenting | 2026-12-02 |
 
 ## Sources
 

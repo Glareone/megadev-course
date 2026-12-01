@@ -36,7 +36,7 @@ flowchart LR
 | Part of a step | Does a cache hit shorten it? | What does |
 |---|---|---|
 | Network and queue | No | Region, tier |
-| Prefill | Yes when the stored KV is reused, in proportion to the uncached share (my reading of vLLM). A cached-rate charge alone does not guarantee reuse or lower latency (OpenAI) | Cache hit rate, shorter input |
+| Prefill | Fewer tokens are computed when the stored KV is reused. vLLM says prefix caching saves only the prefill phase and does not claim time in proportion to the uncached share, so I measure latency. A cached-rate charge alone does not guarantee reuse or lower latency (OpenAI) | Cache hit rate, shorter input |
 | Reasoning before the first visible text | No | Reasoning effort |
 | Decode | No | Shorter output, faster model or tier |
 | Tool calls | No | Parallel calls, smaller results, closer servers |

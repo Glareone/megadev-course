@@ -50,8 +50,8 @@ flowchart TB
 | Message framing, errors | Yes. Codes -32700 to -32603, notification, batch | Reuses it, adds -32001 to -32009 | Reuses it |
 | Method names and data model | No | 11 operations and a Protocol Buffers model | I define them |
 | Discovery | No | Agent Card, well-known URI, optional signed card | I define it |
-| Task state, input needed | No | Task states, `TASK_STATE_INPUT_REQUIRED`, `contextId` | I define it |
-| Streaming, async | No | SSE or gRPC streams, push webhooks, at-least-once | I define it |
+| Task state, input needed | No | Task states, `TASK_STATE_INPUT_REQUIRED`, optional `contextId` | I define it |
+| Streaming, async | No | SSE or gRPC streams, push webhooks, at least one delivery attempt | I define it |
 | Auth | No | Security schemes in the card, every request authenticated | I define it |
 | Versioning | No | `A2A-Version` header, `VersionNotSupportedError` | I define it |
 
@@ -62,8 +62,8 @@ The spec calls it "a stateless, light-weight remote procedure call (RPC) protoco
 ## 4. What A2A adds
 
 - **Operations.** `SendMessage`, `SendStreamingMessage`, `GetTask`, `ListTasks`, `CancelTask`, `SubscribeToTask`, four push-config methods and `GetExtendedAgentCard`. The names are identical in JSON-RPC and gRPC. REST uses paths such as `POST /message:send`.
-- **Tasks across turns.** A task has a state and a `contextId`. `INPUT_REQUIRED` pauses it, and the next message carries the same task ID. This is the shape in the lesson's Weather Agent example and the transcript's shipping agent.
-- **Streams and push.** A stream must start with the Task object. Events arrive in order. A reconnecting client "MAY not receive all status update messages". Push is an HTTP POST, delivered at least once, so the client must handle duplicates.
+- **Tasks across turns.** A task has a state and usually a `contextId`. The Task table marks `contextId` optional, yet a server must provide it on its messages and include one it generates (spec 4.1.1, 4.1.4, 3.4.1). `INPUT_REQUIRED` pauses it, and the next message carries the same task ID. This is the shape in the lesson's Weather Agent example and the transcript's shipping agent.
+- **Streams and push.** A stream that carries a task must start with the Task object, and events arrive in order. A stream for a plain reply is exactly one Message, then it closes (spec 3.1.2). A reconnecting client "MAY not receive all status update messages". Push is an HTTP POST. The agent must attempt delivery at least once. Retries are optional (MAY in 4.3.3, SHOULD in 13.2), so delivery is not guaranteed, and clients should handle duplicates.
 - **Cards.** Required fields: `name`, `description`, `supportedInterfaces`, `version`, `capabilities`, `defaultInputModes`, `defaultOutputModes`, `skills`. A card may be signed (JWS over a canonical form).
 
 **Not tied to JSON-RPC.** The lesson says A2A "often" follows JSON-RPC. The 1.0.0 spec says it has "three standard bindings (JSON-RPC, gRPC, and HTTP+JSON/REST)", and the card names each in `supportedInterfaces`. An agent need not offer more than one.
@@ -96,7 +96,7 @@ Forum posts (lower trust) say A2A is "REST APIs with extra steps", that a single
 
 ## Cautions
 
-- The spec text disagrees with itself in three places: section 9.1 says PascalCase method names while the 9.3 example shows `category/action`, the key-concepts page says JSON-RPC carries all requests, and `security` against `securityRequirements`. I check the live page and the SDK before I build.
+- The spec text disagrees with itself in several places: section 9.1 says PascalCase method names while the 9.3 example shows `category/action`, the key-concepts page says JSON-RPC carries all requests, `security` against `securityRequirements`, push retries (MAY in 4.3.3, SHOULD in 13.2), task-ID validation (MUST in 4.3.3, SHOULD in 13.2) and `contextId` (optional in 4.1.1, required on server messages in 4.1.4). I check the live page and the SDK before I build.
 - I did not read the SDK code. Which binding the SDK in the demo exposes is not stated.
 - The adoption figure and the criticisms are forum posts.
 
@@ -118,15 +118,16 @@ JSON-RPC is the envelope and A2A is the contract. A plain-RPC design with an SDK
 | 3 | The 11 operations carry the same names in JSON-RPC and gRPC | Agrees | A2A spec 3.1, 9.4, 10.3 | 2026-12-02 |
 | 4 | A2A errors use -32001 to -32099 (nine defined) | Agrees | A2A spec 5.4 | 2026-12-02 |
 | 5 | Cards sit at `/.well-known/agent-card.json` and may be signed | Agrees | A2A spec 4.4, 8.2, 8.4 | 2026-12-02 |
-| 6 | Push is at-least-once. A reconnecting stream client may miss events | Agrees | A2A spec 3.7, 4.3.3 | 2026-12-02 |
+| 6 | Push guarantees at least one delivery attempt, not delivery. Retries are optional or recommended, clients should handle duplicates. A reconnecting stream client may miss events | Agrees | A2A spec 3.7, 4.3.3, 13.2, read verbatim | 2026-12-02 |
 | 7 | Clients send an `A2A-Version` header, unsupported versions return `VersionNotSupportedError` | Agrees | A2A spec 3.6 | 2026-12-02 |
-| 8 | The spec text is inconsistent in three places | Agrees | A2A spec 9.1 against 9.3, 4.4.1 against 7.3. Re-check the live page before presenting | 2026-12-02 |
+| 8 | The spec text is inconsistent in several places | Agrees | A2A spec 9.1 against 9.3, 4.4.1 against 7.3, 4.3.3 against 13.2, 4.1.1 against 4.1.4. Re-check the live page before presenting | 2026-12-02 |
 | 9 | MCP messages are JSON-RPC 2.0 over stdio or Streamable HTTP | Agrees | [MCP basic](https://modelcontextprotocol.io/specification/2026-07-28/basic.md), [transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/index.md) | 2026-12-02 |
 | 10 | Agent Client Protocol uses JSON-RPC over stdio, modelled on LSP | Agrees | [agentclientprotocol.com](https://agentclientprotocol.com/). The page names no maintainer | 2026-12-02 |
 | 11 | IBM's Agent Communication Protocol merged into A2A in August 2025 | Unverified | Search summary of an LF post. Verify before presenting | 2026-12-02 |
 | 12 | A2A is "REST with extra steps". 10.9M against 257M downloads | Unverified | Forum posts. Verify before presenting | 2026-12-02 |
 | 13 | A2A is less popular than MCP and may not last | Lecture-specific | The lesson's opinion | 2026-12-02 |
 | 14 | The demo uses an official A2A SDK handler, JSON-RPC transport handler, task storage and executor | Lecture-specific | Transcript. The SDK code was not read | 2026-12-02 |
+| 15 | A reply stream may be a single Message, and `contextId` is optional on a Task | Agrees | A2A spec 3.1.2, 4.1.1, 4.1.4, 3.4.1, verbatim | 2026-12-02 |
 
 ## Sources
 

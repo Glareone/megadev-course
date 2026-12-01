@@ -15,8 +15,8 @@ flowchart LR
     subgraph AP["A2A protocol"]
         N4["04 JSON-RPC envelope vs A2A contract"] --> N5["05 Agent Card"]
     end
-    N1 -.->|"the same test across an ownership boundary"| N4
-    N2 -.->|"a worker or judge I do not own"| N4
+    N1 -.->|"the same test across a business boundary"| N4
+    N2 -.->|"a worker or judge that needs a contract"| N4
     style N2 fill:#d44,stroke:#d44,color:#fff
     style N5 fill:#d44,stroke:#d44,color:#fff
 ```
@@ -28,7 +28,7 @@ flowchart LR
 | File | Name | What it covers | Keywords |
 |---|---|---|---|
 | [01_Five_Reasons_A_Task_Earns_A_Subagent.md](01_Five_Reasons_A_Task_Earns_A_Subagent.md) | Five reasons a task earns a subagent | A task goes to a subagent when it is complete, has its own context, needs judgment, runs alone or in parallel and returns a clear result | subagent, handoff, judgment, parallel, structured result |
-| [02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md](02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) | Worker and judge are two roles | A strong judge over cheap workers, a cheap judge over a strong writer and an advisor are three bets, and A2A is needed only across an ownership boundary | judge, verifier, advisor, self-preference, model per role, a2a use cases |
+| [02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md](02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) | Worker and judge are two roles | A strong judge over cheap workers, a cheap judge over a strong writer and an advisor are three bets, and A2A fits when a role needs an agreed contract, most often because someone else owns it | judge, verifier, advisor, self-preference, model per role, a2a use cases |
 | [03_Fan-Out_Fan-In_Judgement.md](03_Fan-Out_Fan-In_Judgement.md) | Judgement in a fan-out | Code filters, each subagent judges one item in isolation and the parent compares, with risks at the seams: scores, order, failed branches, cost | fan-out, fan-in, pointwise, position bias, schema, map-reduce |
 
 ### A2A protocol

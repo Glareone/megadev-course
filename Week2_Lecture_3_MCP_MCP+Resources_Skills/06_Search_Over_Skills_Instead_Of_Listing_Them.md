@@ -124,12 +124,11 @@ Search over skills applies the tool-search pattern to skills. No vendor document
 | 2 | Spring AI: 20+ tools, 5K tokens, under 20 stay default | **Agrees** | [Spring AI](https://docs.spring.io/spring-ai/reference/guides/dynamic-tool-search.html) | 2026-11-25 |
 | 3 | Claude Code listing: 1% of the window, 1,536 characters, names kept | **Agrees** | [settings](https://code.claude.com/docs/en/settings-reference), via Context7 | 2026-11-25 |
 | 4 | Feature request numbers and closed unshipped | **Agrees**, read in full | [issue 43816](https://github.com/anthropics/claude-code/issues/43816) | 2026-11-25 |
-| 5 | The second request page I found did not resolve | **Unverified**, not read. Verify before presenting | | 2026-11-25 |
-| 6 | SkillBrowser, SkillSight, 2604.04323 findings | **Agrees** from abstracts, papers not read | [2610.23554](https://arxiv.org/abs/2610.23554), [2607.18785](https://arxiv.org/abs/2607.18785), [2604.04323](https://arxiv.org/abs/2604.04323) | 2026-11-25 |
-| 7 | About 100 tokens of metadata per skill | **Agrees** | [Agent Skills](https://agentskills.io/specification) | 2026-11-25 |
-| 8 | The extension has `skills/list` and `skills/get` and no search | **Agrees** by absence | [overview](https://modelcontextprotocol.io/extensions/skills/overview) | 2026-11-25 |
-| 9 | A server may return a partial listing, and hosts load unlisted skills by URI | **Agrees** | [overview](https://modelcontextprotocol.io/extensions/skills/overview) | 2026-11-25 |
-| 10 | The 20-skill point, search over skills as a tool, shared `search` | **Unverified**, my reasoning, verify before presenting | | 2026-11-25 |
+| 5 | SkillBrowser, SkillSight, 2604.04323 findings | **Agrees** from abstracts, papers not read | [2610.23554](https://arxiv.org/abs/2610.23554), [2607.18785](https://arxiv.org/abs/2607.18785), [2604.04323](https://arxiv.org/abs/2604.04323) | 2026-11-25 |
+| 6 | About 100 tokens of metadata per skill | **Agrees** | [Agent Skills](https://agentskills.io/specification) | 2026-11-25 |
+| 7 | The extension has `skills/list` and `skills/get` and no search | **Agrees** by absence | [overview](https://modelcontextprotocol.io/extensions/skills/overview) | 2026-11-25 |
+| 8 | A server may return a partial listing, and hosts load unlisted skills by URI | **Agrees** | [overview](https://modelcontextprotocol.io/extensions/skills/overview) | 2026-11-25 |
+| 9 | The 20-skill point, search over skills as a tool, shared `search` | **Unverified**, my reasoning, verify before presenting | | 2026-11-25 |
 
 ## Sources
 

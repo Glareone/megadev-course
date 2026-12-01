@@ -21,3 +21,11 @@ flowchart LR
 |---|---|---|---|
 | [01_Five_Reasons_A_Task_Earns_A_Subagent.md](01_Five_Reasons_A_Task_Earns_A_Subagent.md) | Five reasons a task earns a subagent | A task goes to a subagent when it is complete, has its own context, needs judgment, runs alone or in parallel and returns a clear result | subagent, handoff, judgment, parallel, structured result |
 | [02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md](02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) | Worker and judge are two roles | A strong judge over cheap workers, a cheap judge over a strong writer and an advisor are three bets, and A2A is needed only across an ownership boundary | judge, verifier, advisor, self-preference, model per role, a2a use cases |
+
+## Related review reminders
+
+All reminders for this episode, in note order. The index by episode is [notes_for_later_use/README.md](../notes_for_later_use/README.md).
+
+| File | Name | What to review | Keywords |
+|---|---|---|---|
+| [2026-12-01-test-a-cheap-judge-on-seeded-bugs-s02e04-note-02.md](../notes_for_later_use/2026-12-01-test-a-cheap-judge-on-seeded-bugs-s02e04-note-02.md) | Test a cheap judge on seeded bugs | Measure catch rate and cost of a cheap other-family judge over a strong writer before I trust it | judge, seeded bugs, catch rate |

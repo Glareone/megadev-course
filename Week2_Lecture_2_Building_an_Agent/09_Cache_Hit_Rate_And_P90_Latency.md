@@ -52,12 +52,14 @@ Source: S02E02 article, figure 2. For the cache, the red "loaded next run" path 
 
 Input cost per token against an uncached token is `hit × r + (1 − hit)`, with `r` the cached-read price ratio. I use `r = 0.1`: on the OpenAI pricing page GPT-6-luna lists input $0.10 and cached input $0.01. Other models differ: 0.05× on GPT-6.2 Astra and Sol and on GPT-6.1 Sol and Terra, per the [prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching). Cache-write premiums, output and reasoning tokens are not in the numbers.
 
-| Hit rate | Uncached share | Input cost vs uncached | Against my 89% | Against my 75% |
+| Hit rate | Uncached share | Input cost vs uncached, no cache-write charge | Against my 89% | Against my 75% |
 |---|---|---|---|---|
 | 75% | 25% | 0.325 | - | - |
 | 89% | 11% | 0.199 | - | -39% |
 | 95% | 5% | 0.145 | -27% | -55% |
 | 99% | 1% | 0.109 | -45% | -66% |
+
+This table is the no-write scenario. If every uncached token is written to the cache, the cost is `hit × r + (1 − hit) × w`, with `w` the write multiplier. At `w = 1.25` (30m) the four rows cost 0.388, 0.227, 0.158 and 0.112, so 95% against 89% saves 30%. At `w = 2.5` (12h) they cost 0.700, 0.364, 0.220 and 0.124, so it saves 40%. A write policy changes the level more than the hit rate does: 89% with 12h writes (0.364) costs more than 89% with none (0.199), and 95% with 12h writes (0.220) costs more than 89% with none, so I compare hit rates under the same write policy (OpenAI charges writes only on GPT-5.6 and later, [W2L1 24](../Week2_Lecture_1_Agent_Primitives/24_KV_Cache_And_Prompt_Caching.md)).
 
 The uncached share is what prefill has to compute: 25% to 5% is 5× fewer tokens, 11% to 1% is 11× fewer. Whether that shows in TTFT depends on how much of my TTFT is prefill, which I have not measured.
 

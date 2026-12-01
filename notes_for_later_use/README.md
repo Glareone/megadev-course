@@ -11,7 +11,8 @@ flowchart LR
     E1["S02E01 reminders (18)"] --> L1["Week 2, Lecture 1: Agent primitives"]
     E2["S02E02 reminders (17)"] --> L2["Week 2, Lecture 2: Building an agent"]
     E3["S02E03 reminders (14)"] --> L3["Week 2, Lecture 3: MCP, resources and skills"]
-    style E3 fill:#d44,stroke:#d44,color:#fff
+    E4["S02E04 reminders (1)"] --> L4["Week 2, Lecture 4: A2A and multi-agent collaboration"]
+    style E4 fill:#d44,stroke:#d44,color:#fff
 ```
 
 ## S02E01: agent primitives
@@ -83,3 +84,11 @@ Lecture README: [Week 2, Lecture 3](../Week2_Lecture_3_MCP_MCP+Resources_Skills/
 | [2026-11-23-my-cards-as-mcp-app-for-third-party-clients-s02e03-note-15.md](2026-11-23-my-cards-as-mcp-app-for-third-party-clients-s02e03-note-15.md) | My cards as an MCP App | Consider shipping my UI cards as an MCP App (ui:// resource) for third-party clients | mcp app, ui resource, cards | 15 |
 | [2026-11-24-human-confirmation-across-channels-s02e03-note-16.md](2026-11-24-human-confirmation-across-channels-s02e03-note-16.md) | One pending record for confirmations | A server-held pending record that any channel (AG-UI, A2A, MCP hosts) can resolve | pending record, hitl, channels | 16 |
 | [2026-11-23-review-sandbox-against-jailbreak-per-tenant-s02e03-note-20.md](2026-11-23-review-sandbox-against-jailbreak-per-tenant-s02e03-note-20.md) | Review sandbox against jailbreak | Review the ten rules and the wall choice so no tenant's data reaches another in code mode | sandbox, jailbreak, per-tenant | 20 |
+
+## S02E04: A2A and multi-agent collaboration
+
+Lecture README: [Week 2, Lecture 4](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/README.md)
+
+| File | Name | What to review | Keywords | Note |
+|---|---|---|---|---|
+| [2026-12-01-test-a-cheap-judge-on-seeded-bugs-s02e04-note-02.md](2026-12-01-test-a-cheap-judge-on-seeded-bugs-s02e04-note-02.md) | Test a cheap judge on seeded bugs | Measure catch rate and cost of a cheap other-family judge over a strong writer before I trust it | judge, seeded bugs, catch rate, cost per task | 02 |

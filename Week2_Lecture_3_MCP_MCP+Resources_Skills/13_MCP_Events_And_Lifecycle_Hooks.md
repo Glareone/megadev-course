@@ -64,10 +64,10 @@ Neither released SDK README mentions Events, and the repository lists no referen
 flowchart LR
     S["Sources: MCP events by poll, stream or webhook,<br/>schedules, my own webhooks"] --> E["Event layer:<br/>verify signature, dedupe by eventId,<br/>authorize principal,<br/>persist to an inbox, advance cursor"]
     E --> R{"Router hook: onEvent"}
-    R -->|"ignore"| X["Drop and log"]
-    R -->|"update memory"| M["Memory and journal"]
+    R -->|"ignore"| X["Drop and log"] --> H["Mark handled"]
+    R -->|"update memory"| M["Memory and journal"] --> H
     R -->|"wake"| L["Agent loop<br/>beforeModel, beforeTool, afterTool"]
-    L --> C["afterTurn: mark events handled"]
+    L --> C["afterTurn"] --> H
     S -. "heartbeat, empty poll,<br/>truncated: true" .-> E
 ```
 
@@ -78,7 +78,7 @@ flowchart LR
 | Can block | Yes | No, it can be ignored |
 
 - The sketch says "the client SDK chooses the mode and runs the loop. The model sees only the events that arrive", and leaves open how an event reaches the agent: as context, as a new turn or queued. My harness decides, and the router hook is that decision.
-- The cursor is the durable part, and the event layer owns it, not the turn. It persists each event to an inbox first, then advances the stored cursor, also on heartbeats and empty poll results, so a quiet period still moves it and a restart does not resume from a cursor the upstream already dropped. The turn only marks events handled, so unhandled ones replay (W2L2 22).
+- The cursor is the durable part, and the event layer owns it, not the turn. It persists each event to an inbox first and then advances the stored cursor, also on heartbeats and empty poll results. A poll response has one cursor for the whole `events[]` array, so I persist every event in the result in one write before I store that cursor, or a crash between two events would skip the rest. so a quiet period still moves it and a restart does not resume from a cursor the upstream already dropped. An event is marked handled when its route finishes: the agent turn for a wake, the write for a memory update, the log entry for an ignore. Only unhandled events replay (W2L2 22).
 - A fresh `notifications/events/active` with `truncated: true` is not an error: delivery started later than my cursor, so I store the new cursor and read current state through a tool if the gap matters (my reasoning). I use the Beta spec's granted `heartbeatMs`, not the sketch's "30 seconds". The event list feeds the journal (W2L2 16).
 - I found no hook for MCP events in Claude Code. The layer would be my own code.
 

@@ -130,7 +130,7 @@ Hints in a tool result are hypermedia controls for an agent. They pay when the n
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
 | 1 | The server has five batch tools and results with `_msg` and structured data. No `hints` or `api` found | **Agrees** in the files read | [Spotify MCP server](https://github.com/iceener/spotify-streamable-mcp-server) | 2026-11-25 |
-| 2 | Playback is verified by reading state back up to five times | **Agrees** | repository `docs/playback.md` | 2026-11-25 |
+| 2 | Playback is verified by reading state back up to five times | **Agrees** | [`docs/playback.md`](https://github.com/iceener/spotify-streamable-mcp-server/blob/main/docs/playback.md) in the repository | 2026-11-25 |
 | 3 | Fielding's rules on entry and transitions | **Agrees**, the post's first part verbatim | [Fielding, 2008](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven) | 2026-11-25 |
 | 4 | Level 3 hypermedia controls tell us what we can do next | **Agrees** | [Fowler, 2010](https://martinfowler.com/articles/richardsonMaturityModel.html) | 2026-11-25 |
 | 5 | Siren links and actions | **Agrees** | [Siren](https://github.com/kevinswiber/siren) | 2026-11-25 |

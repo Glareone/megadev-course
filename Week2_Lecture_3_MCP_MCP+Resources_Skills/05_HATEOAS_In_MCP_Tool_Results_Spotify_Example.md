@@ -100,7 +100,7 @@ The split: static text for what never changes, hints for what depends on this re
 ## 7. What others say
 
 - **Standards lineage:** Fielding, Fowler, Siren, OpenAPI Links and Arazzo describe the idea for humans and clients.
-- **Anthropic:** "If you choose to truncate responses, be sure to steer agents with helpful instructions", errors should be actionable, and consolidated tools beat many endpoint tools. Its guide on injection says "Don't put your own instructions in tool results", which is about the application's own commands, so hints stay options.
+- **Anthropic:** "If you choose to truncate responses, be sure to steer agents with helpful instructions", errors should be actionable, and consolidated tools beat many endpoint tools. Its guide on injection says "Don't put your own instructions in tool results" because they "might be ignored or flagged as a potential injection". That risk covers any instruction-like text, so hints are phrased as options ("you can call X") and I measure that they are followed.
 - **Commentary:** Nordic APIs (2025-09-25) argues HATEOAS suits agents and gives no data, and admits it adds complexity. A 2026-04-04 post tested state-guided tools with GPT-4o-mini over 10 runs: 0.0 against 3.5 errors on a 7-tool flow, 0.0 against 0.1 on a 15-tool flow, and the author found the links approach "clunky" and moved to filtering tools by state. A project, `hateoas-agent`, shows only valid actions per state, has no measurements, and says its transition checks are opt-in.
 - **Nothing rigorous found.** Two Medium posts were unreadable.
 
@@ -135,12 +135,12 @@ Hints in a tool result are hypermedia controls for an agent. They pay when the n
 | 4 | Level 3 hypermedia controls tell us what we can do next | agrees | [Fowler, 2010](https://martinfowler.com/articles/richardsonMaturityModel.html) | 2026-11-25 |
 | 5 | Siren links and actions | agrees | [Siren](https://github.com/kevinswiber/siren) | 2026-11-25 |
 | 6 | OpenAPI links are design-time. Arazzo describes call sequences | agrees, Arazzo detail from a summary | [OpenAPI](https://spec.openapis.org/oas/latest.html#link-object), [Arazzo](https://spec.openapis.org/arazzo/latest.html) | 2026-11-25 |
-| 7 | Steer with instructions on truncation, actionable errors, consolidated tools | agrees | [Anthropic, 2025-09-11](https://www.anthropic.com/engineering/writing-tools-for-agents) | 2026-11-25 |
+| 7 | Steer with instructions on truncation, actionable errors, consolidated tools. Instructions in tool results might be ignored or flagged as injection | agrees | [Anthropic, 2025-09-11](https://www.anthropic.com/engineering/writing-tools-for-agents), [mitigate jailbreaks](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) | 2026-11-25 |
 | 8 | 10-run test: 0.0 against 3.5 errors, 0.0 against 0.1 | agrees as reported, self-designed, one cheap model | [Ganz, 2026-04-04](https://thecout.com/blog/mcptooling/) | 2026-11-25 |
 | 9 | `hateoas-agent` shows only valid actions and has no benchmarks | agrees | [hateoas-agent](https://github.com/coloradored13/hateoas-agent) | 2026-11-25 |
 | 10 | HATEOAS gives allowed actions, not which makes sense | agrees as one commentator's argument | [DEV article](https://dev.to/sreeni5018/stop-sending-every-decision-to-an-llm-code-vs-jev-vs-claude-32e4) | 2026-11-25 |
-| 11 | The hype claim that HATEOAS solves tool selection | unverified, opinion only | [Nordic APIs](https://nordicapis.com/hateoas-the-api-design-style-that-was-waiting-for-ai/) | 2026-11-25 |
-| 12 | Two Medium posts on patterns and tool bloat | not read, HTTP 403 | | 2026-11-25 |
+| 11 | The hype claim that HATEOAS solves tool selection. Two Medium posts on patterns and tool bloat | unverified, opinion only. The Medium posts were not read (HTTP 403) | [Nordic APIs](https://nordicapis.com/hateoas-the-api-design-style-that-was-waiting-for-ai/) | 2026-11-25 |
+| 12 | MCP tool results can carry `resource_link` content, not guaranteed to be listed. List results page with `nextCursor`, and an empty string is a valid cursor | agrees | [Tools spec, Resource Links](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#resource-links), [Pagination](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/pagination) | 2026-11-25 |
 | 13 | The case table, the `actions` list and the layering | lecture-independent, my reasoning | | 2026-11-25 |
 
 ## Sources

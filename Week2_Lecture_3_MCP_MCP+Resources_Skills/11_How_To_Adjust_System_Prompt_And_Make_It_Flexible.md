@@ -40,20 +40,20 @@ My three prompt pieces and my verbose skills hold lines that belong elsewhere. *
 
 ## 2. The relocation test
 
-Ask in this order. The first yes decides the destination.
+A line can answer yes to several questions, so I evaluate all of them and pick by precedence. What the line is beats how often it is needed: a deterministic step used by one task goes to a script, not to a skill body. Take the first match in the order below, and delete a line only when no other question matched and nothing fails without it.
 
-| # | Question about the line | Destination | Basis |
-|---|---|---|---|
-| 1 | Must it never be broken? | Code (hook, tool validation), plus one line in the prompt saying the boundary exists | OWASP LLM06, W2L1 05 |
-| 2 | Is it needed on most turns? | The layer that owns its aspect | Anthropic: "minimal set of information" |
-| 3 | Is it needed only for one kind of task? | A skill body, with the trigger in the description | OpenAI: what the skill does and when to use it |
-| 4 | Only on one branch of a task? | A reference file with a pointer that says when | Anthropic: references one level deep |
-| 5 | Is the step deterministic? | A script or tool | Anthropic: low freedom means exact commands |
-| 6 | Is it how to call one tool? | That tool's description, linked to the skill | The lecturer's tool-skill links |
-| 7 | Does it change or is it large? | Retrieval: a file, resource or memory | Anthropic: lightweight identifiers, just-in-time |
-| 8 | Does an older model's weakness explain it? | A model profile, tagged with the model and the weakness | Note 12's assumption register |
-| 9 | Is it tone, length or thoroughness? | A parameter (effort), not prose | Vendor migration guides |
-| 10 | Does nothing fail without it? | Delete | Ablation (note 12) |
+| # | Group | Question about the line | Destination | Basis |
+|---|---|---|---|---|
+| 1 | Nature | Must it never be broken? | Code (hook, tool validation), plus one line in the prompt saying the boundary exists | OWASP LLM06, W2L1 05 |
+| 5 | Nature | Is the step deterministic? | A script or tool | Anthropic: low freedom means exact commands |
+| 6 | Nature | Is it how to call one tool? | That tool's description, linked to the skill | The lecturer's tool-skill links |
+| 9 | Nature | Is it tone, length or thoroughness? | A parameter (effort), not prose | Vendor migration guides |
+| 8 | Nature | Does an older model's weakness explain it? | A model profile, tagged with the model and the weakness | Note 12's assumption register |
+| 2 | Scope | Is it needed on most turns? | The layer that owns its aspect | Anthropic: "minimal set of information" |
+| 3 | Scope | Is it needed only for one kind of task? | A skill body, with the trigger in the description | OpenAI: what the skill does and when to use it |
+| 4 | Scope | Only on one branch of a task? | A reference file with a pointer that says when | Anthropic: references one level deep |
+| 7 | Scope | Does it change or is it large? | Retrieval: a file, resource or memory | Anthropic: lightweight identifiers, just-in-time |
+| 10 | Last check | Does nothing fail without it? | Delete | Ablation (note 12) |
 
 ## 3. What a move changes
 

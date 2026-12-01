@@ -73,22 +73,22 @@ flowchart LR
     R --> P["Proposes per rule: remove, keep, improve"]
     P --> A["One change per PR"]
     A --> E["Run evals on old and new model:<br/>capability and regression"]
-    E --> G{"Gate: regression passes,<br/>change is smaller or better"}
+    E --> G{"Gate: regression passes,<br/>change is smaller or better,<br/>not a security control"}
     G -->|"yes"| H["I merge, config versioned"]
     G -->|"no"| X["Reject, keep the rule"]
     H --> T
 ```
 
-- **Assumption register:** each rule, hook, skill step and threshold states the weakness it compensates for and its eval. A rule can be removed when an ablation on the new model shows no loss. This is the lecture's "reason behind the principle" turned into a record.
+- **Assumption register:** each rule, hook, skill step and threshold states the weakness it compensates for and its eval. A rule can be removed when an ablation on the new model shows no loss, except a code-enforced security or authorization control (permission, isolation, approval hook): a regression suite may not exercise it, so such a control leaves only by my decision with a reason. This is the lecture's "reason behind the principle" turned into a record.
 - **Review scope:** instructions, hooks, skills, tool descriptions, step limits, retry code, compaction thresholds and model routing.
-- **Guards:** the review agent cannot edit what guards it (W2L1 23). Evals are gates, not a score to maximize (Hermes' own rule). Size and purpose-drift limits, and a cost cap.
+- **Guards:** the review agent cannot edit what guards it (W2L1 23). Evals are gates, not a score to maximize (Hermes' own rule). Size and purpose-drift limits, and a cost cap. Security and authorization controls are out of scope for removal.
 - **Order:** read-only review first, then proposals, then automated PRs, with the merge staying mine.
 
 ## Cautions
 
 - Vendor posts describe their own systems. Results from ALFWorld or SWE-bench may not transfer to my agent.
 - A self-modifying loop widens the attack surface. DGM ran in a sandbox with oversight.
-- An eval set that is too small or stale lets a harmful removal pass.
+- An eval set that is too small or stale lets a harmful removal pass, and one that does not exercise a control cannot show the control is unneeded.
 
 ## Summary
 

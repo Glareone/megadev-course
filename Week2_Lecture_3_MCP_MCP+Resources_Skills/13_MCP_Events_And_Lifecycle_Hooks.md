@@ -10,7 +10,7 @@ Source: S02E03 lesson (the "Events (draft)" link in the MCP section). The design
 
 | Term | What it means here | Same thing elsewhere | Not to be confused with |
 |---|---|---|---|
-| Event | `{eventId, name, timestamp, data, cursor}` that happened in an upstream system | Webhook payload | A `notifications/*` message |
+| Event | `{eventId, name, timestamp, data}` that happened in an upstream system, with a cursor whose place depends on the mode | Webhook payload | A `notifications/*` message |
 | Subscription | `(name, arguments)` the client wants, with a server-granted lifetime | Webhook registration | A resource subscription |
 | Cursor | An opaque position the client stores to resume | Offset, watermark | A page token |
 | Channel | Claude Code's research-preview way for a server to push messages into a session | Push connector | MCP Events |
@@ -29,8 +29,9 @@ I thought of MCP as tools my agent calls. Events make a server something that te
 | Webhook | `events/subscribe` with a URL and secret | Remote servers | A 2xx means accepted. Retries are bounded |
 
 - `events/list` returns each event type with a name, description, delivery modes, an input schema and a payload schema. Replay is optional per type, `eventId` is for dedup, and webhook delivery can arrive out of order.
+- **Where the cursor sits:** poll returns it at the response level beside `hasMore` and `nextPollMs`, stream heartbeats carry it in `params`, and push and webhook occurrences carry one each.
 - A subscription has a server-granted lifetime: the client suggests `ttlMs`, the server answers `refreshBefore`.
-- Existing notifications "carry no parameters", "need a live connection" and "cannot be resumed". Events add parameters, cursors and replay.
+- Core notifications can carry parameters (`notifications/progress` has `progress`, `total` and `message`), but they are one-way messages. The sketch calls them tied to a live connection and not resumable, which I did not find stated on the basic spec page. Events add subscriptions, cursors and replay.
 
 ## 3. Status, in layers
 
@@ -61,12 +62,13 @@ Neither released SDK README mentions Events, and the repository lists no referen
 
 ```mermaid
 flowchart LR
-    S["Sources: MCP events by poll, stream or webhook,<br/>schedules, my own webhooks"] --> E["Event layer:<br/>verify signature, dedupe by eventId,<br/>authorize principal, save cursor"]
+    S["Sources: MCP events by poll, stream or webhook,<br/>schedules, my own webhooks"] --> E["Event layer:<br/>verify signature, dedupe by eventId,<br/>authorize principal,<br/>persist to an inbox, advance cursor"]
     E --> R{"Router hook: onEvent"}
     R -->|"ignore"| X["Drop and log"]
     R -->|"update memory"| M["Memory and journal"]
     R -->|"wake"| L["Agent loop<br/>beforeModel, beforeTool, afterTool"]
-    L --> C["afterTurn: commit the cursor"]
+    L --> C["afterTurn: mark events handled"]
+    S -. "heartbeat, empty poll,<br/>truncated: true" .-> E
 ```
 
 | | Lifecycle hook | Event |
@@ -76,7 +78,8 @@ flowchart LR
 | Can block | Yes | No, it can be ignored |
 
 - The sketch says "the client SDK chooses the mode and runs the loop. The model sees only the events that arrive", and leaves open how an event reaches the agent: as context, as a new turn or queued. My harness decides, and the router hook is that decision.
-- The cursor is the durable part: I save it after the turn, so a restart resumes (W2L2 22). The event list feeds the journal (W2L2 16).
+- The cursor is the durable part, and the event layer owns it, not the turn. It persists each event to an inbox first, then advances the stored cursor, also on heartbeats and empty poll results, so a quiet period still moves it and a restart does not resume from a cursor the upstream already dropped. The turn only marks events handled, so unhandled ones replay (W2L2 22).
+- A fresh `notifications/events/active` with `truncated: true` is not an error: delivery started later than my cursor, so I store the new cursor and read current state through a tool if the gap matters (my reasoning). I use the Beta spec's granted `heartbeatMs`, not the sketch's "30 seconds". The event list feeds the journal (W2L2 16).
 - I found no hook for MCP events in Claude Code. The layer would be my own code.
 
 ## 7. Is it worth building on now, and what follows
@@ -102,7 +105,7 @@ Real systems, the market and the failure modes are in [14 MCP events in real sys
 ## Cautions
 
 - The extension is Beta and the sketch is a draft. The last part of the sketch and parts of the SEP came through summaries.
-- ChatGPT's page names the callback error `-32015`, the spec text `-32027`, and the sketch calls its numbers provisional.
+- The Beta spec names `CallbackEndpointError` as `-32027`. ChatGPT's page uses `-32015`, which comes from the earlier draft sketch.
 
 ## Summary
 
@@ -118,17 +121,18 @@ Events turn an MCP server into a source that informs the agent, with three deliv
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | The extension is `io.modelcontextprotocol/events`, Beta, destination not yet stated | agrees | [Extensions overview](https://modelcontextprotocol.io/extensions/overview) | 2026-11-25 |
-| 2 | SEP-3415 is Final, Extensions Track, created 2026-10-05 | agrees, partly from a summary | [SEP-3415](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/seps/3415-events-extension.md) | 2026-11-25 |
-| 3 | The sketch is a draft proposal. The repository is experimental | agrees | [Design sketch](https://github.com/modelcontextprotocol/experimental-ext-triggers-events/blob/main/docs/design-sketch-proposal.md), [ext-events](https://github.com/modelcontextprotocol/ext-events) | 2026-11-25 |
-| 4 | Methods, delivery modes, cursors, ttl and the event shape | agrees. The last part of the sketch came from a summary | same pages, [events spec](https://github.com/modelcontextprotocol/ext-events/blob/main/specification/beta/events/events.mdx) | 2026-11-25 |
-| 5 | Signing, unauthenticated servers, untrusted payloads, receipt is not authorization | agrees, partly from a summary | design sketch | 2026-11-25 |
-| 6 | Events differ from notifications and Tasks | agrees. The Tasks part is from a summary | SEP-3415 | 2026-11-25 |
-| 7 | ChatGPT supports webhook delivery only | agrees | [ChatGPT MCP events](https://developers.openai.com/plugins/build/mcp-events) | 2026-11-25 |
-| 8 | Claude Code has channels, no Events found | agrees, MCP page partly summarized | [Channels](https://code.claude.com/docs/en/channels), [MCP docs](https://code.claude.com/docs/en/mcp) | 2026-11-25 |
-| 9 | Open SDK pull requests | agrees from titles. I did not open them | [typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk), [python-sdk](https://github.com/modelcontextprotocol/python-sdk) | 2026-11-25 |
-| 10 | Which error code number is current | unverified | rows 3 and 7 | 2026-11-25 |
-| 11 | The event layer, the router hook, the cursor commit, and the cases and consequences in section 7 | lecture-independent, my reasoning | | 2026-11-25 |
+| 1 | The extension is `io.modelcontextprotocol/events`, Beta, destination not yet stated | **Agrees** | [Extensions overview](https://modelcontextprotocol.io/extensions/overview) | 2026-11-25 |
+| 2 | SEP-3415 is Final, Extensions Track, created 2026-10-05 | **Agrees**, partly from a summary | [SEP-3415](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/seps/3415-events-extension.md) | 2026-11-25 |
+| 3 | The sketch is a draft proposal. The repository is experimental | **Agrees** | [Design sketch](https://github.com/modelcontextprotocol/experimental-ext-triggers-events/blob/main/docs/design-sketch-proposal.md), [ext-events](https://github.com/modelcontextprotocol/ext-events) | 2026-11-25 |
+| 4 | Methods, delivery modes, cursors, ttl and the event shape | **Agrees**. The last part of the sketch came from a summary | same pages, [events spec](https://github.com/modelcontextprotocol/ext-events/blob/main/specification/beta/events/events.mdx) | 2026-11-25 |
+| 5 | Signing, unauthenticated servers, untrusted payloads, receipt is not authorization | **Agrees**, partly from a summary | design sketch | 2026-11-25 |
+| 6 | Events differ from notifications and Tasks. Core notifications can carry parameters | **Agrees**. The Tasks part is from a summary | SEP-3415, [progress](https://modelcontextprotocol.io/specification/2026-07-28/basic/utilities/progress) | 2026-11-25 |
+| 7 | ChatGPT supports webhook delivery only | **Agrees** | [ChatGPT MCP events](https://developers.openai.com/plugins/build/mcp-events) | 2026-11-25 |
+| 8 | Claude Code has channels, no Events found | **Agrees**, MCP page partly summarized | [Channels](https://code.claude.com/docs/en/channels), [MCP docs](https://code.claude.com/docs/en/mcp) | 2026-11-25 |
+| 9 | Open SDK pull requests | **Agrees** from titles. I did not open them | [typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk), [python-sdk](https://github.com/modelcontextprotocol/python-sdk) | 2026-11-25 |
+| 10 | Which error code number is current | **Differs**: the Beta spec value is `-32027` ("A client-supplied callback endpoint failed verification or could not be reached (webhook mode only)"), read from a page summary. ChatGPT's page uses `-32015` (`CallbackEndpointError`) and cites the earlier draft sketch | [Beta spec](https://github.com/modelcontextprotocol/ext-events/blob/main/specification/beta/events/events.mdx), [ChatGPT MCP events](https://developers.openai.com/plugins/build/mcp-events), rows 3 and 7 | 2026-12-01 |
+| 11 | Cursor placement per mode. A heartbeat is a MUST, and `truncated: true` on a fresh `notifications/events/active` reports a gap that is not an error. The sketch and the Beta spec disagree on heartbeat timing | **Agrees**, Beta spec read verbatim to about 40k of 102k characters, the rest from a summary. Use the Beta spec | [events spec](https://github.com/modelcontextprotocol/ext-events/blob/main/specification/beta/events/events.mdx), [design sketch](https://github.com/modelcontextprotocol/experimental-ext-triggers-events/blob/main/docs/design-sketch-proposal.md) | 2026-11-25 |
+| 12 | The event layer, the router hook, the cursor commit, and the cases and consequences in section 7 | **Unverified**, my reasoning | | 2026-11-25 |
 
 ## Sources
 

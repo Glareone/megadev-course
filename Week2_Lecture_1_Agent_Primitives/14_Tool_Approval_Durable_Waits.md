@@ -2,7 +2,7 @@
 
 > The model only asks for an irreversible tool call. The harness stops, saves the run, asks a human, and executes the tool in code after the answer, even days later. That only works if the run state lives on disk and the action is idempotent.
 
-Related: [03 Agent loop, stop limits, recovery](03_Agent_Loop_Stop_Limits_Recovery.md) · [04 HITL and execution isolation](04_HITL_And_Execution_Isolation.md) · [05 Instructions, five parts and enforcement](05_Instructions_Five_Parts_And_Enforcement.md) · [07 Tools: awareness, discovery, gateway](07_Context_Tool_Awareness_Avoids_Compression.md) · [15 Evals and traces for agent changes](16_Evals_For_Agent_Changes.md) · [Lecture 1: 17 Ambient, durable agents](../Lecture_1_Mechanics_Behind_Generative_AI/17_ambient_durable_agents.md) · [Lecture 5: 05 Agents maintain the tools I review](../Lecture_5_Workflows_not_tool_sets/05_Agents_Maintain_The_Tools_I_Review.md) · [W2L2 01 LLM vs classification](../Week2_Lecture_2_Building_an_Agent/01_LLM_vs_Classification.md) · [W2L2 06 Workflow vs LangGraph](../Week2_Lecture_2_Building_an_Agent/06_Workflow_vs_LangGraph.md) · [W2L3 16 Human confirmation across AG-UI, A2A and MCP channels](../Week2_Lecture_3_MCP_MCP+Resources_Skills/16_Human_Confirmation_Across_AG-UI_A2A_And_MCP_Channels.md)
+Related: [03 Agent loop, stop limits, recovery](03_Agent_Loop_Stop_Limits_Recovery.md) · [04 HITL and execution isolation](04_HITL_And_Execution_Isolation.md) · [05 Instructions, five parts and enforcement](05_Instructions_Five_Parts_And_Enforcement.md) · [07 Tools: awareness, discovery, gateway](07_Context_Tool_Awareness_Avoids_Compression.md) · [16 Evals for agent changes](16_Evals_For_Agent_Changes.md) · [Lecture 1: 17 Ambient, durable agents](../Lecture_1_Mechanics_Behind_Generative_AI/17_ambient_durable_agents.md) · [Lecture 5: 05 Agents maintain the tools I review](../Lecture_5_Workflows_not_tool_sets/05_Agents_Maintain_The_Tools_I_Review.md) · [W2L2 01 LLM vs classification](../Week2_Lecture_2_Building_an_Agent/01_LLM_vs_Classification.md) · [W2L2 06 Workflow vs LangGraph](../Week2_Lecture_2_Building_an_Agent/06_Workflow_vs_LangGraph.md) · [W2L3 16 Human confirmation across AG-UI, A2A and MCP channels](../Week2_Lecture_3_MCP_MCP+Resources_Skills/16_Human_Confirmation_Across_AG-UI_A2A_And_MCP_Channels.md)
 
 Source: S02E01 article (the approvals paragraph and its sequence figure, with an email tool as the example; the permission and persistence parts), the lecture's `resumable-run` example read on 2026-11-15 as a fetched page summary (not the code), LangGraph, Semantic Kernel, Claude Code and MCP docs checked on 2026-11-15. See [Fact-check](#fact-check).
 
@@ -10,9 +10,9 @@ Source: S02E01 article (the approvals paragraph and its sequence figure, with an
 
 | Term | What it means here | Same thing elsewhere | Not to be confused with |
 |---|---|---|---|
-| Approval | A human decision on one concrete tool call (name plus arguments) | - | A prompt line "ask before sending", which is only a recommendation |
-| Permission grant | A standing rule the user gives ("this agent may call X") | - | Approval of a single call |
-| Run state | Everything needed to continue: thread, pending tool call with its full input, decision, intent record | - | The model's context window, which is rebuilt from the thread on each call |
+| Approval | A human decision on one concrete tool call (name plus arguments) | LangGraph `interrupt()` resumed with `Command(resume=...)`, Claude Code "ask" rule | A prompt line "ask before sending", which is only a recommendation |
+| Permission grant | A standing rule the user gives ("this agent may call X") | Claude Code allow rules | Approval of a single call |
+| Run state | Everything needed to continue: thread, pending tool call with its full input, decision, intent record | LangGraph checkpointer state, keyed by `thread_id` | The model's context window, which is rebuilt from the thread on each call |
 | Idempotency key | A caller-chosen ID that lets the target service recognise a repeated request and return the first result | - | A retry counter in my harness |
 
 ## 1. The problem
@@ -46,11 +46,8 @@ sequenceDiagram
 Lecture figure, as described in its alt text: "The model asks for mail.send. The harness does not run it, but asks the user for approval. The user may answer days later. After approval, the harness runs the tool and sends the result back to the model." The tool name, address and text are example values.
 
 Important:
-- The harness does not run the tool at the first request.
-- The wait sits between "save" and "load". Nothing holds a process open.
+- The harness does not run the tool at the first request, and the wait sits between "save" and "load", so nothing holds a process open.
 - A denial is also a result. It goes back to the model as the tool result so the loop can end cleanly.
-
-Not important: the email example. Any irreversible tool fits.
 
 ## 3. Why a naive in-memory loop cannot wait
 
@@ -97,9 +94,9 @@ A line in the system prompt such as "never send mail without asking" is a recomm
 | Policy gate in the harness | Rule table: tool X needs approval, tool Y is denied | Yes |
 | Tool implementation | Ownership and scope checks inside `execute` | Yes, runs on every call |
 
-Config-gated tools are the strongest and cheapest control. In the transcript demo a setting turns the `getOrder` tool on or off. With it off, the model is only sent the tool list without it, so it cannot call it. That demo is also where the lecturer enforces access in code: the query needs both order ID and customer ID, so another customer's order returns "not found". I cover that case in [15](16_Evals_For_Agent_Changes.md).
+Config-gated tools are the strongest and cheapest control. In the transcript demo a setting turns the `getOrder` tool on or off. With it off, the model is only sent the tool list without it, so it cannot call it. That demo is also where the lecturer enforces access in code: the query needs both order ID and customer ID, so another customer's order returns "not found". I cover that case in [16](16_Evals_For_Agent_Changes.md).
 
-Permission grants are the standing counterpart. The agent asks for a capability, the user grants it, and the grant is stored as a rule the gate reads. The lecture mentions permissions in the persistence part but gives no mechanism, so the storage and expiry of grants is my design question, not a lecture fact.
+Permission grants are the standing counterpart. The agent asks for a capability, the user grants it, and the grant is stored as a rule the gate reads. The lecture mentions permissions in the persistence part but gives no mechanism. In Claude Code, "Yes, and don't ask again" saves the rule to `.claude/settings.local.json` at the git repository root under `permissions.allow` (Bash per repository and command, WebFetch per repository and domain), and a file-modification approval "until session end" is not saved ([permissions](https://code.claude.com/docs/en/permissions)). Expiry and widening of grants is my design question.
 
 ## 6. How the same shape appears in other stacks
 
@@ -141,18 +138,13 @@ The LangGraph row is the closest match to the lecture. Its re-run-from-the-top r
 | 1 | The harness is responsible for approvals before irreversible actions, and the wait can take days | **Agrees** | LangGraph interrupts docs: graph "waits indefinitely until you resume" ([docs](https://docs.langchain.com/oss/python/langgraph/interrupts), fetched page). Lecture claim itself is [S02E01](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/resumable-run) | 2026-11-15 |
 | 2 | After approval the harness, not the model, runs the tool and returns the result | **Agrees** | LangGraph docs: `Command(resume=...)` value returns from `interrupt()` and the tool code then runs in the graph. Claude Code docs: rules are enforced by Claude Code, not the model ([permissions](https://code.claude.com/docs/en/permissions)) | 2026-11-15 |
 | 3 | A durable wait needs persisted state | **Agrees** | LangGraph requires a checkpointer and `thread_id` for `interrupt`. `InMemorySaver` loses state on restart ([persistence](https://docs.langchain.com/oss/python/langgraph/persistence), search-tool summary of the page) | 2026-11-15 |
-| 4 | Resuming reruns code, so the action must be idempotent | **Agrees** | LangGraph: "the runtime restarts the entire node from the beginning"; side effects before `interrupt` "should (ideally) be idempotent" ([interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)). Lecture example: three recovery modes ([resumable-run](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/resumable-run), page summary only) | 2026-11-15 |
+| 4 | Resuming reruns code, so the action must be idempotent, and an exactly-once effect needs the target service to honour the key (my reading of the example, not a lecture rule) | **Agrees** | LangGraph: "the runtime restarts the entire node from the beginning"; side effects before `interrupt` "should (ideally) be idempotent" ([interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)). Lecture example: three recovery modes ([resumable-run](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/resumable-run), page summary only) | 2026-11-15 |
 | 5 | Semantic Kernel filter can block a call | **Agrees** | "Without calling `next`, the operation will not be executed" ([filters](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/filters)). It offers no durable suspension | 2026-11-15 |
 | 6 | Claude Code evaluates deny, ask, allow in order and a PreToolUse hook cannot override deny or ask | **Agrees** | [permissions](https://code.claude.com/docs/en/permissions), read from the saved page | 2026-11-15 |
 | 7 | MCP elicitation lets a server request user input mid-call | **Agrees**, with maturity caveat | [MCP spec 2025-11-25, elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation.md) via search summary. Draft spec changes the flow, verify before presenting | 2026-11-15 |
-| 8 | Exactly-once effect needs the target service to honour the key | **Agrees** | resumable-run page summary. Lecture does not state it as a rule, this is my reading of the example | 2026-11-15 |
-| 9 | Permission grants (agent asks, user grants) are part of the harness | **Unverified** | Article mentions permissions only in passing. No mechanism cited. Verify before presenting | 2026-11-15 |
+| 8 | Permission grants (agent asks, user grants) are part of the harness | **Agrees** for Claude Code | [Claude Code permissions](https://code.claude.com/docs/en/permissions): "Claude Code saves the rule to `.claude/settings.local.json` at the root of the git repository"; allow rules live under `permissions.allow`. The lecture's own mention names no mechanism | 2026-12-01 |
 
 ## Sources
 
-- Lecture: [S02E01 article](https://hq.mega.dev/figures/s02e01/artifacts/lesson/figure-14/frame.html), figure 14; example [resumable-run](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/resumable-run).
-- [LangGraph interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) and [persistence](https://docs.langchain.com/oss/python/langgraph/persistence).
-- [Semantic Kernel filters](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/filters).
-- [Claude Code permissions](https://code.claude.com/docs/en/permissions).
-- [MCP elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation.md).
+- Lecture: [S02E01 article](https://hq.mega.dev/figures/s02e01/artifacts/lesson/figure-14/frame.html), figure 14; example [resumable-run](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/resumable-run). Docs: [LangGraph interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts), [persistence](https://docs.langchain.com/oss/python/langgraph/persistence), [Semantic Kernel filters](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/filters), [Claude Code permissions](https://code.claude.com/docs/en/permissions), [MCP elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation.md).
 - My own reasoning: the comparison table, the idempotency framing, the open questions.

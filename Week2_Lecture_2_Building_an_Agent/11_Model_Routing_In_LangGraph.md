@@ -61,7 +61,7 @@ flowchart LR
 | [Claude Code](https://code.claude.com/docs/en/model-config) | `opusplan`: Opus in plan mode, Sonnet for execution. Subagents take a `model` field or an environment variable | Role |
 | [Aider](https://aider.chat/docs/usage/modes.html) | Architect mode: the main model proposes, an editor model writes the edits. "This uses two LLM requests, which can take longer and increase costs" | Role |
 | [Deep Agents](https://docs.langchain.com/oss/python/deepagents/subagents) | Examples give a Gemini subagent for large context and a GPT subagent for numbers | Subagent |
-| Foundry model router | A small ML model picks the underlying model per prompt, with Balanced, Quality and Cost modes. It charges for its own input. Microsoft cites early customers with up to 50% lower latency, a community test found equal latency (search summary, pages not read) | Per prompt |
+| Foundry model router | A routing model trained by Microsoft judges how demanding each prompt is and picks the underlying model, with Balanced (default), Quality and Cost modes. It charges a routing fee per 1 million input tokens. Microsoft cites early customers with up to 50% lower latency, a community test found equal latency (search summary, not read on the Learn page) | Per prompt |
 
 So routing is used, but by role, by subagent or by a router in front, not by generating the graph. I found no adoption numbers, so "widely used" stays unmeasured. What I did not find is graph composition on the fly as a routing method ([07](07_Workflows_On_The_Fly_And_Todo_Lists.md) covers its resume cost).
 
@@ -85,16 +85,17 @@ LangGraph is prepared well enough: the graph stays fixed and the model is chosen
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | After compile I cannot adjust the graph | **Unverified** as a rule | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api): "You must compile the graph before you invoke or stream it"; no statement on editing after compile; resumed runs use the graph compiled now | 2026-11-22 |
+| 1 | After compile I cannot adjust the graph | **Unverified** as a rule: the page says nothing on immutability after compile | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api): "You must compile the graph before you invoke or stream it"; no statement on editing after compile; resumed runs use the graph compiled now | 2026-12-01 |
 | 2 | The model can be replaced per call | **Differs** from my assumption | [Custom middleware](https://docs.langchain.com/oss/python/langchain/middleware/custom), [models](https://docs.langchain.com/oss/python/langchain/models): `wrap_model_call` with `request.override(model=...)`; configurable models | 2026-11-22 |
 | 3 | Runtime context can carry a model name | **Agrees** | Graph API page, `context_schema` | 2026-11-22 |
 | 4 | Deep Agents subagents can use their own model | **Agrees** | [Subagents](https://docs.langchain.com/oss/python/deepagents/subagents), last 8,000 characters unread. No `model` field on compiled subagents is my inference | 2026-11-22 |
 | 5 | Claude Code uses Opus for planning and Sonnet for execution | **Agrees** | [Model config](https://code.claude.com/docs/en/model-config), `opusplan`; page read to 100,000 of 134,711 characters | 2026-11-22 |
 | 6 | Aider's architect and editor split costs two requests | **Agrees** | [Aider modes](https://aider.chat/docs/usage/modes.html) | 2026-11-22 |
-| 7 | Foundry's model router: ML router, three modes, charges router input, up to 50% lower latency | **Unverified** | Search summary of Microsoft Learn and blog pages, none read. Verify before presenting | 2026-11-22 |
-| 8 | Routing is not widely used | **Unverified** | No adoption data found. Role-level use is documented (rows 5 to 7) | 2026-11-22 |
-| 9 | A primary and secondary model gives a noticeable efficiency gain; Arena "Max" is a router | **Lecture-specific** | S02E02 article. Arena Max not checked | 2026-11-22 |
-| 10 | Compiling a graph per task is cheap | **Unverified** | Not documented | 2026-11-22 |
+| 7 | Foundry's model router: ML router, three modes, charges router input | **Agrees**: "a routing model, trained by Microsoft on billions of interactions, that judges how demanding each request is"; modes Balanced (default), Quality, Cost; "You pay a model router routing fee for each 1 million input tokens" | [Model router](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router) (ms.date 2026-11-18, updated 2026-11-19), page read | 2026-12-01 |
+| 8 | Foundry's model router gives up to 50% lower latency | **Unverified**: the figure was not checked on the page. Verify before presenting | [Model router](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router) | 2026-12-01 |
+| 9 | Routing is not widely used | **Unverified** | No adoption data found. Role-level use is documented (rows 5 to 7) | 2026-11-22 |
+| 10 | A primary and secondary model gives a noticeable efficiency gain; Arena "Max" is a router | **Lecture-specific** | S02E02 article. Arena Max not checked | 2026-11-22 |
+| 11 | Compiling a graph per task is cheap | **Unverified**: the graph-api page only says a graph must be compiled before invoke or stream, and says nothing on compile cost | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), page read | 2026-12-01 |
 
 ## Sources
 

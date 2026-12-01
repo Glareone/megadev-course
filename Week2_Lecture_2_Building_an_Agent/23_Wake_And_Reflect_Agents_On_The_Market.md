@@ -47,6 +47,19 @@ Source: S02E02 article, figure 14. Caption: "Each run logs its actions in the Jo
 
 The last row is the caution: Reflexion has task feedback, and Pulse has thumbs. My loop reads its own journal, which is internal. The paper is on reasoning tasks, so its transfer to memory reflection is untested.
 
+```mermaid
+flowchart LR
+    S["Schedule"] --> A["Agent run"]
+    A --> J["Journal: past runs"]
+    A --> D["Documents: insights"]
+    J --> R["Reflection"]
+    D --> R
+    R -->|"sets next wake-up"| S
+    F["Outside signal: thumbs, test result, click"] --> R
+    style J fill:#d44,stroke:#d44,color:#fff
+    style F fill:#2a7,stroke:#2a7,color:#fff
+```
+
 ## 4. Design checks (my reasoning)
 
 | Risk | Guard |

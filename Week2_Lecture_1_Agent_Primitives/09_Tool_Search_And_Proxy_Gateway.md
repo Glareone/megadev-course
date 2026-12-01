@@ -1,4 +1,4 @@
-# 9. A proxy gateway puts tool search, authorization and one door in front of thousands of tools
+# 09. A proxy gateway puts tool search, authorization and one door in front of thousands of tools
 
 > When tools number in the thousands the problem moves from context to ownership, authorization and rollout, and Uber's MCP gateway answers with a control plane (a crawler and a registry that starts every tool disabled) and a data plane (tool search, then a proxy that authorizes, redacts, trims the reply and translates MCP to each backend's protocol); Treg is a hosted catalog with the same shape of one door, so the idea I take is a registry that starts everything off, approval of description changes, and one policy point for every call.
 

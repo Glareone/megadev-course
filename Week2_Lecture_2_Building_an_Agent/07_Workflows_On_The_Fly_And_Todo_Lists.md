@@ -1,4 +1,4 @@
-# 7. A model can write and edit a plan as data on the fly, but changing a workflow's structure at runtime costs resumability, so a fixed executor over a plan is the safe shape
+# 07. A model can write and edit a plan as data on the fly, but changing a workflow's structure at runtime costs resumability, so a fixed executor over a plan is the safe shape
 
 > Deep Agents' todo list is a plan the model rewrites through a tool, stored in agent state and not enforced, and it is one of several principles (subagents with isolated context, files as memory, context management) inside a fixed loop graph; real workflow structure is fixed when the graph is built in LangGraph, Mastra and Microsoft Agent Framework, and only code-driven forms decide steps at runtime, trading away stable resume.
 
@@ -62,8 +62,9 @@ flowchart TD
 - LangGraph restarts the node on resume and needs deterministic code before an `interrupt`.
 - Microsoft Agent Framework requires the topology and executor identities to match the checkpoint.
 - ADK skips sub-nodes that already succeeded when it resumes.
+- LangGraph documents that I can add or remove nodes and edges without breaking resume for existing threads, because a resumed run uses the saved state and the graph I compile now.
 
-So a structure that changes under a saved run is risky. My reasoning: let the model change the plan (level 1) and keep the executor, the step types and the checkpoints fixed (red node). A resumed run then reads the saved plan and continues.
+So a structure that changes under a saved run is risky in Microsoft Agent Framework and ADK, and LangGraph tolerates node and edge changes. My reasoning: let the model change the plan (level 1) and keep the executor, the step types and the checkpoints fixed (red node). A resumed run then reads the saved plan and continues.
 
 ## 5. Which level for which need
 
@@ -113,7 +114,7 @@ A model can write a plan as data on the fly, like Deep Agents' todo list. The st
 
 ## Open questions
 
-- Does compiling a LangGraph graph per request keep a paused run resumable? The docs say `thread_id` is the cursor and a resume restarts the node. They do not address per-request compilation, or renaming and removing nodes.
+- Does compiling a LangGraph graph per request keep a paused run resumable? The docs say `thread_id` is the cursor and a resume restarts the node. The graph-api page documents adding or removing nodes and edges without breaking resume. It does not state the cost of compiling per request.
 - After `after_model` rejects parallel `write_todos` calls, does the tools node still run them? Not checked.
 
 ## Fact-check
@@ -128,7 +129,7 @@ A model can write a plan as data on the fly, like Deep Agents' todo list. The st
 | 6 | ADK dynamic workflows call child nodes in code and skip successful ones on resume | **Agrees**, page partly read | [ADK dynamic](https://adk.dev/graphs/dynamic/) | 2026-11-18 |
 | 7 | Microsoft resume needs the same topology | **Agrees** | [MAF checkpoints](https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints) | 2026-11-18 |
 | 8 | Orchestrator-workers decides subtasks at runtime | **Agrees** | [Anthropic](https://www.anthropic.com/research/building-effective-agents) | 2026-11-18 |
-| 9 | A graph can be compiled per request and stay resumable | **Unverified**: the persistence, interrupts and checkpointer pages do not address it | [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts), [persistence](https://docs.langchain.com/oss/python/langgraph/persistence) | 2026-11-23 |
+| 9 | A graph can be compiled per request and stay resumable | **Agrees** for resume with a changed graph: "You can add or remove nodes and edges without breaking resume for existing threads" and "Resumed runs use saved state and the graph you compile now"; the page also says "You must compile the graph before you invoke or stream it". **Unverified**: compile cost, and that a graph cannot be adjusted after compile (the page says nothing on either) | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), page read | 2026-12-01 |
 | 10 | Manus recites objectives through a todo list and treats the file system as the ultimate context | **Agrees**, a blog | [Manus, 2025-07-18](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) | 2026-11-23 |
 | 11 | Deep agents add a planning tool, subagents, a file system and a prompt to the same loop | **Agrees** | [Deep Agents blog, 2025-07-30](https://www.langchain.com/blog/deep-agents) | 2026-11-23 |
 | 12 | A lead with subagents beat a single agent by 90.2%, at about 15 times a chat's tokens | **Agrees** as Anthropic's claim from its own eval | [Anthropic, 2025-06-13](https://www.anthropic.com/engineering/multi-agent-research-system) | 2026-11-23 |

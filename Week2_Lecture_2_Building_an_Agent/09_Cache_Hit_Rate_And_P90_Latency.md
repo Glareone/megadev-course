@@ -50,7 +50,7 @@ Source: S02E02 article, figure 2. For the cache, the red "loaded next run" path 
 
 ## 3. What 95-99% buys: arithmetic
 
-Input cost per token against an uncached token is `hit × r + (1 − hit)`, with `r` the cached-read price ratio. I use `r = 0.1` from note 24 (OpenAI: read 0.1×, some models 0.05×). I have not checked GPT-6-luna's ratio. Cache-write premiums, output and reasoning tokens are not in the numbers.
+Input cost per token against an uncached token is `hit × r + (1 − hit)`, with `r` the cached-read price ratio. I use `r = 0.1`: on the OpenAI pricing page GPT-6-luna lists input $0.10 and cached input $0.01. Other models differ: 0.05× on GPT-6.2 Astra and Sol and on GPT-6.1 Sol and Terra, per the [prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching). Cache-write premiums, output and reasoning tokens are not in the numbers.
 
 | Hit rate | Uncached share | Input cost vs uncached | Against my 89% | Against my 75% |
 |---|---|---|---|---|
@@ -117,7 +117,7 @@ A 95-99% hit rate cuts the uncached input to 1-5% and the input cost by about ha
 
 ## Open questions
 
-- What is GPT-6-luna's cached-read price ratio, TTL options and minimum prefix?
+- What are GPT-6-luna's cache TTL options and minimum prefix?
 - How much of my TTFT is prefill, and how much is reasoning?
 - How many steps does a golden-set run take, and how long is the longest MCP to REST path?
 - Which tracing do I use to record these fields?
@@ -127,13 +127,13 @@ A 95-99% hit rate cuts the uncached input to 1-5% and the input cost by about ha
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
 | 1 | A 99% cache hit rate is critical | **Lecture-specific** | S02E02 article. I found no vendor target | 2026-11-22 |
-| 2 | Cached input reads cost 0.1× | **Unverified** for GPT-6-luna | Note 24 (OpenAI pricing page, 2026-11-15). Model-specific ratios not re-read | 2026-11-22 |
+| 2 | Cached input reads cost 0.1× for GPT-6-luna | **Agrees**: input $0.10, cached input $0.01. Other models differ (0.05× on GPT-6.2 Astra and Sol, GPT-6.1 Sol and Terra) | [OpenAI pricing](https://developers.openai.com/api/docs/pricing), [prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching), pages read | 2026-12-01 |
 | 3 | TTFT is measured to the first non-empty text delta; a long, new input delays it | **Agrees** | [OpenAI latency optimization](https://developers.openai.com/api/docs/guides/latency-optimization), fetch summary | 2026-11-22 |
 | 4 | First visible text depends on reasoning or tool work before it | **Agrees** | Same page | 2026-11-22 |
 | 5 | Reasoning tokens are in `output_tokens_details.reasoning_tokens` and billed as output | **Agrees** | [OpenAI reasoning guide](https://developers.openai.com/api/docs/guides/reasoning), fetch summary. No latency figure given | 2026-11-22 |
-| 6 | A cache hit shortens prefill only | **Agrees** | [vLLM prefix caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/), read 2026-11-15, see note 24 | 2026-11-22 |
+| 6 | A cache hit shortens prefill only | **Agrees** | [OpenAI pricing](https://developers.openai.com/api/docs/pricing) · [OpenTelemetry GenAI conventions](https://github.com/open-telemetry/semantic-conventions-genai) · [vLLM prefix caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/), read 2026-11-15, see note 24 | 2026-11-22 |
 | 7 | Fast and Ultrafast modes carry a premium | **Agrees**, availability unverified | OpenAI latency guide. Not checked for GPT-6-luna | 2026-11-22 |
-| 8 | OpenTelemetry GenAI metrics define time-to-first-token and per-token time | **Unverified** | The page moved to a [separate repository](https://github.com/open-telemetry/semantic-conventions-genai) and its metrics file was not read. Verify before presenting | 2026-11-22 |
+| 8 | OpenTelemetry GenAI metrics define time-to-first-token and per-token time | **Unverified** | The [OpenTelemetry metrics page](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-metrics/) only says the GenAI conventions moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai), whose metrics were not read. Verify before presenting | 2026-12-01 |
 
 ## Sources
 

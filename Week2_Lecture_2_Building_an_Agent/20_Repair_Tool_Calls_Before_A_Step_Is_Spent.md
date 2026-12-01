@@ -41,7 +41,7 @@ flowchart TB
 | 2 Side repair | [AI SDK](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling) `repairToolCall` fixes invalid calls "without adding extra steps that clutter the message history", by a structured-output model, a stronger model or targeted instructions. Its example does not repair a wrong tool name. [arXiv 2510.17874](https://arxiv.org/abs/2510.17874) repairs kubectl calls after execution with reflection and RAG: 36% more likely on average to answer the query correctly | One small model call |
 | 3 Re-ask | MCP: validation errors are execution errors the model uses to self-correct. Pydantic AI: an error goes back automatically, a counter per tool, default 1, then the run raises. [Instructor](https://python.useinstructor.com/concepts/retrying/): `max_retries`, `token_budget`, and "retries multiply token spend and latency". LangChain `ToolRetryMiddleware`: 2 retries with backoff, `on_failure` returns a `ToolMessage`. Its page does not say that invalid arguments are retried | A full step |
 
-A third paper family trains or adds a separate refiner (Structured Reflection, arXiv 2509.18847; Invocation Refiner, ACL Findings 2026). I read only search summaries of them, so I do not rely on them.
+A third paper family trains or adds a separate refiner (Structured Reflection, [arXiv 2509.18847](https://arxiv.org/abs/2509.18847), abstract read: the agent diagnoses a failed call and proposes a corrected follow-up call, trained with DAPO and GSPO; Invocation Refiner, ACL Findings 2026). I did not find the Invocation Refiner paper, so I do not rely on it.
 
 ## 3. What I may repair (my reasoning)
 
@@ -100,9 +100,10 @@ Normalize in code, repair once with a small model, re-ask last, and cap every le
 | 5 | Instructor retries on validation errors with `max_retries` and `token_budget`; retries multiply cost | **Agrees** | [Instructor retrying](https://python.useinstructor.com/concepts/retrying/), fetch summary | 2026-11-22 |
 | 6 | LangChain `ToolRetryMiddleware` retries failed tool calls (default 2) | **Agrees**; for invalid arguments **Unverified** | [Built-in middleware](https://docs.langchain.com/oss/python/langchain/middleware/built-in) | 2026-11-22 |
 | 7 | Post-execution reflection with RAG repairs kubectl calls, 36% more likely to answer correctly on average | **Agrees**, for kubectl only | [arXiv 2510.17874](https://arxiv.org/abs/2510.17874), abstract | 2026-11-22 |
-| 8 | Structured Reflection (2509.18847) and Invocation Refiner (ACL Findings 2026) | **Unverified** | Search summary only | 2026-11-22 |
-| 9 | Which classes are safe to repair | **Unverified** | My reasoning | 2026-11-22 |
-| 10 | My error rate is about 1 to 1.5% with the skill and 3 to 5% without | **Own measurement** | My taxonomy, reported by me; method and sample size not recorded in this note | 2026-11-22 |
+| 8 | Structured Reflection (2509.18847) trains an agent to diagnose a failed tool call and propose a corrected call | **Agrees** from the abstract: "Failure Makes the Agent Stronger: Enhancing Accuracy through Structured Reflection for Reliable Tool Interactions" (Su et al., submitted 23 Sep 2025, v3 15 Apr 2026) turns "the path from error to repair into an explicit, controllable, and trainable action"; it reports large gains on BFCL v3 and Tool-Reflection-Bench with no numbers in the abstract | [arXiv 2509.18847](https://arxiv.org/abs/2509.18847), abstract read | 2026-12-01 |
+| 9 | Invocation Refiner (ACL Findings 2026) | **Unverified**: not found (the ACL Anthology front page was read in part, no match) | [ACL Anthology](https://aclanthology.org/) | 2026-12-01 |
+| 10 | Which classes are safe to repair | **Unverified** | My reasoning | 2026-11-22 |
+| 11 | My error rate is about 1 to 1.5% with the skill and 3 to 5% without | **Own measurement** | My taxonomy, reported by me; method and sample size not recorded in this note | 2026-11-22 |
 
 ## Sources
 

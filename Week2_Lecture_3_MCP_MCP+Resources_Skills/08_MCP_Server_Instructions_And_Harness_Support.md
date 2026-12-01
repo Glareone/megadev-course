@@ -39,10 +39,12 @@ flowchart LR
     S["Server instructions<br/>in the initialize or discover result"] --> C["MCP client in the host"]
     C --> CC["Claude Code: system prompt,<br/>cut at 4,096 characters"]
     C --> PI["Pi: one line per deferred server,<br/>configured description or first line"]
-    C --> CX["Codex: server-wide guidance<br/>(docs summary)"]
+    C --> CX["Codex: reads the field at<br/>initialization (page summary)"]
+    C --> GC["Gemini CLI: appended to<br/>the system instructions"]
     C --> NS["Claude API connector, OpenAI MCP tool, VS Code:<br/>not stated"]
     style CC fill:#2a7,stroke:#2a7,color:#fff
     style PI fill:#2a7,stroke:#2a7,color:#fff
+    style GC fill:#2a7,stroke:#2a7,color:#fff
     style NS fill:#888,stroke:#888,color:#fff
 ```
 
@@ -51,7 +53,8 @@ flowchart LR
 | Claude Code | Documented. Cut at 4,096 characters (2,048 before v2.1.296), adjustable with `CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH` (v2.1.280 or later). Under tool search only tool names and server instructions load at start, and they "help Claude understand when to search for your tools". "Put critical details near the start" |
 | Claude API MCP connector | Supports only tool calls. Whether it passes instructions to the model is not stated (unverified) |
 | OpenAI Responses MCP tool | The prose is silent. `server_description` is a client-side field |
-| Codex | Reads the field at initialization as server-wide guidance, and advises keeping "the first 512 characters self-contained" (docs summary) |
+| Codex | From a page summary: "Codex reads the MCP `instructions` field returned during initialization." and "Keep the first 512 characters self-contained so the most important guidance is available." |
+| Gemini CLI | From a page summary: "Gemini CLI supports MCP server instructions, which will be appended to the system instructions." The page says Gemini CLI was replaced by Antigravity CLI on June 18th, 2026 |
 | VS Code Copilot | Not stated |
 | Pi | The client reads and stores it. Servers whose tools are deferred or in code mode get one line in the system prompt: the configured description, or the first line of the instructions. Codemode scripts read the full text. Direct servers: not stated |
 | DeepSeek | The API docs mention no MCP. DeepSeek Harness (developer preview) has unverified MCP coverage. The community Codewhale (formerly DeepSeek TUI) supports MCP and does not document instructions |
@@ -89,7 +92,7 @@ My reading of the asymmetry: a good short instruction costs little and may help,
 
 ## Cautions
 
-- The Codex facts come from a docs summary. I read Pi's client source and docs, not its coding-agent source. Gemini CLI and Cursor were not checked.
+- The Codex and Gemini CLI facts come from page summaries. I read Pi's client source and docs, not its coding-agent source. Cursor was not checked: its MCP docs URL redirected to another host.
 - The Claude Code behavior without tool search is not stated.
 
 ## Summary
@@ -105,19 +108,20 @@ Server instructions are a small, optional hint that hosts treat differently. I a
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | The field's purpose and content rules, no length limit, no client MUST | agrees | [Schema 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/schema) | 2026-11-25 |
-| 2 | Blog guidance on writing it | agrees | [MCP blog, 2025-11-03](https://blog.modelcontextprotocol.io/posts/2025-11-03-using-server-instructions/) | 2026-11-25 |
-| 3 | TypeScript `instructions` option and `getInstructions()`, with the example "Call list-trips before book-trip. Dates are ISO 8601." | agrees, through Context7 | [typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk) | 2026-11-25 |
-| 4 | Python v2 keyword and the positional trap | agrees, through Context7 | [Python SDK migration](https://py.sdk.modelcontextprotocol.io/migration/) | 2026-11-25 |
-| 5 | Claude Code limit, variable, tool search interplay | agrees, verbatim | [Claude Code MCP docs](https://code.claude.com/docs/en/mcp) | 2026-11-25 |
-| 6 | The Claude API connector supports only tool calls | agrees ("only tool calls are currently supported"). Whether it passes instructions is not stated: unverified | [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) | 2026-11-25 |
-| 7 | OpenAI docs are silent. Samples set `instructions` server-side | agrees | [OpenAI MCP](https://developers.openai.com/api/docs/mcp) | 2026-11-25 |
-| 8 | Codex reads the field, advises 512 characters | unverified, docs summary | [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) | 2026-11-25 |
-| 9 | VS Code states nothing on instructions | agrees, by absence | [MCP developer guide](https://code.visualstudio.com/docs/copilot/guides/mcp-developer-guide) | 2026-11-25 |
-| 10 | Pi reads the field and uses the first line for deferred servers | agrees, client source and docs | [pi-mcp client](https://github.com/earendil-works/pi/blob/main/packages/mcp/src/client.ts), [mcp.md](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md) | 2026-11-25 |
-| 11 | DeepSeek: no MCP in the API docs. Harness MCP unverified. Codewhale supports MCP | agrees, by absence | [DeepSeek API docs](https://api-docs.deepseek.com), [Codewhale](https://github.com/codewhale-hq/Codewhale) | 2026-11-25 |
-| 12 | The lesson: most harnesses ignore or trim | agrees in part | rows 5 to 11 | 2026-11-25 |
-| 13 | The cases in section 5, the consequences in section 6 and the placement reading | lecture-independent, my reasoning | | 2026-11-25 |
+| 1 | The field's purpose and content rules, no length limit, no client MUST | **Agrees** | [Schema 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/schema) | 2026-11-25 |
+| 2 | Blog guidance on writing it | **Agrees** | [MCP blog, 2025-11-03](https://blog.modelcontextprotocol.io/posts/2025-11-03-using-server-instructions/) | 2026-11-25 |
+| 3 | TypeScript `instructions` option and `getInstructions()`, with the example "Call list-trips before book-trip. Dates are ISO 8601." | **Agrees**, through Context7 | [typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk) | 2026-11-25 |
+| 4 | Python v2 keyword and the positional trap | **Agrees**, through Context7 | [Python SDK migration](https://py.sdk.modelcontextprotocol.io/migration/) | 2026-11-25 |
+| 5 | Claude Code limit, variable, tool search interplay | **Agrees**, verbatim | [Claude Code MCP docs](https://code.claude.com/docs/en/mcp) | 2026-11-25 |
+| 6 | The Claude API connector supports only tool calls | **Agrees** ("only tool calls are currently supported"). Whether it passes instructions is not stated: unverified | [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) | 2026-11-25 |
+| 7 | OpenAI docs are silent. Samples set `instructions` server-side | **Agrees** | [OpenAI MCP](https://developers.openai.com/api/docs/mcp) | 2026-11-25 |
+| 8 | Codex reads the field, advises 512 characters | **Unverified**, from a page summary that quotes: "Codex reads the MCP `instructions` field returned during initialization." and "Keep the first 512 characters self-contained so the most important guidance is available." | [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) | 2026-12-01 |
+| 9 | Gemini CLI appends server instructions to the system instructions | **Unverified**, from a page summary (page 'Last updated: Oct 6, 2026'). Cursor not checked: its docs URL redirected to another host | [Gemini CLI MCP servers](https://geminicli.com/docs/tools/mcp-server/) | 2026-12-01 |
+| 10 | VS Code states nothing on instructions | **Agrees**, by absence | [MCP developer guide](https://code.visualstudio.com/docs/copilot/guides/mcp-developer-guide) | 2026-11-25 |
+| 11 | Pi reads the field and uses the first line for deferred servers | **Agrees**, client source and docs | [pi-mcp client](https://github.com/earendil-works/pi/blob/main/packages/mcp/src/client.ts), [mcp.md](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md) | 2026-11-25 |
+| 12 | DeepSeek: no MCP in the API docs. Harness MCP unverified. Codewhale supports MCP | **Agrees**, by absence | [DeepSeek API docs](https://api-docs.deepseek.com), [Codewhale](https://github.com/codewhale-hq/Codewhale) | 2026-11-25 |
+| 13 | The lesson: most harnesses ignore or trim | **Agrees** in part | rows 5 to 12 | 2026-11-25 |
+| 14 | The cases in section 5, the consequences in section 6 and the placement reading | **Unverified**, my reasoning | | 2026-11-25 |
 
 ## Sources
 

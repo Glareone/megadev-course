@@ -73,7 +73,7 @@ My Ledger and the article's Journal are the same kind of thing: append-only stor
 | [Cloudflare Agents](https://developers.cloudflare.com/agents/api-reference/schedule-tasks/) | `this.schedule(when, callback)` with a delay, a date or a cron string, stored in SQLite, "survive restarts and evictions". An agent method can schedule itself | Limits are on another page I did not read |
 | [Claude Code `/loop`](https://code.claude.com/docs/en/scheduled-tasks) | With no interval Claude picks a delay between 1 minute and 1 hour from what it observed and prints the reason. It can stop the loop itself | Session-scoped, 7-day expiry, 50 tasks per session. Events are handled by Channels, not by polling |
 | [Letta](https://docs.letta.com/guides/agents/architectures/sleeptime) | Background "dreaming" subagents consolidate lessons into git-backed memory | Triggered after N steps or at compaction, optional review before applying |
-| The lecturer's `pi-until` | Watchers and recurring wake-ups | Repository not read |
+| The lecturer's `pi-until` | Session-scoped shell-condition watches and fixed-interval recurring wake-ups of the same agent | Does not survive a crash, SIGKILL or reboot; long-lived durable work needs a durable workload scheduler |
 
 A self-scheduling agent can run away, so I would bound it: a minimum and a maximum interval, a wake-up budget per day, an expiry, and a journal entry for every schedule change (my reasoning, after the Claude Code limits).
 
@@ -104,7 +104,7 @@ Memory changes emit events, events wake the agent, and the agent reflects on its
 | 3 | Cloudflare Agents schedule by delay, date or cron, persisted in SQLite | **Agrees** | [Schedule tasks](https://developers.cloudflare.com/agents/api-reference/schedule-tasks/), fetch summary | 2026-11-22 |
 | 4 | Claude Code self-paced loops pick 1 min to 1 h, expire after 7 days, 50 tasks | **Agrees** | [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), fetch summary | 2026-11-22 |
 | 5 | Letta runs background memory consolidation | **Agrees** | [Letta docs](https://docs.letta.com/guides/agents/architectures/sleeptime): the page calls it "Dreaming" | 2026-11-22 |
-| 6 | `pi-until` gives watchers and recurring wake-ups | **Unverified** | [Repository](https://github.com/joelhooks/pi-until) not read. Verify before presenting | 2026-11-22 |
+| 6 | `pi-until` gives watchers and recurring wake-ups | **Agrees**: "Session-scoped shell-condition watches that wake Pi when work is ready"; recurring follow-ups every fixed interval (`intervalSeconds`, plus or minus 10% jitter, `timeoutSeconds` required); "It does not survive an unrelated crash, SIGKILL, or a machine reboot." pi-durable's docs and internals not read | [pi-until README](https://github.com/joelhooks/pi-until), page read | 2026-12-01 |
 | 7 | The journal is read-only for the agent (figure 11) and has `journal.write` (figure 5) | **Differs** within the article | S02E02 article, figures 5 and 11 | 2026-11-22 |
 | 8 | Figures 5 and 6 name different six primitives (Memory, Messages, Tools against Document, Channel, Skill) | **Differs** within the article | S02E02 article. The mapping is mine | 2026-11-22 |
 

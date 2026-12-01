@@ -93,17 +93,17 @@ The resource explains and the check decides, and both read one rule source. This
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | The demo builds the policy text from the rules the eligibility checks use | lecture-specific, transcript quote | S02E03 transcript | 2026-11-23 |
-| 2 | Resources hold docs and schemas as context | agrees | [MCP server concepts](https://modelcontextprotocol.io/docs/learn/server-concepts) | 2026-11-23 |
-| 3 | OPA decouples policy decisions from enforcement | agrees | [OPA philosophy](https://openpolicyagent.org/docs/philosophy) | 2026-11-23 |
-| 4 | OPA output can be structured data, with violation messages | agrees. Messages are policy-author text | [OPA intro](https://www.openpolicyagent.org/docs/latest/) | 2026-11-23 |
-| 5 | OPA can return an evaluation trace through `explain` | agrees. POST support unclear in the docs | [OPA REST API](https://www.openpolicyagent.org/docs/rest-api) | 2026-11-23 |
-| 6 | OPA rule annotations feed both documentation tools and the decision message | agrees. No page calls it a documentation generator | [OPA policy language](https://www.openpolicyagent.org/docs/policy-language), [style guide](https://www.openpolicyagent.org/docs/style-guide), through Context7 | 2026-11-23 |
-| 7 | A Claude Code hook deny feeds the reason back to the model | agrees. The `continueOnBlock` and bypass-mode details came from a summary | [Hooks guide](https://code.claude.com/docs/en/hooks-guide) | 2026-11-23 |
-| 8 | OpenAI tool guardrails run before the tool and can reject | agrees. The page does not state where the rejection message goes | [Guardrails](https://openai.github.io/openai-agents-python/guardrails/) | 2026-11-23 |
-| 9 | Anthropic advises actionable error messages | agrees. The article does not cover enforcement or permissions | [Writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) | 2026-11-23 |
-| 10 | Single-source rule repositories and doc generators exist | unverified, vendor pages and blogs | [Enterprise Architect DMN](https://sparxsystems.com/enterprise_architect_user_guide/17.2/guide_books/guide_dmn_truth_singlesource.html) | 2026-11-23 |
-| 11 | Prompt policy text and the check come from one rule source in published practice | unverified, no source found | search, 2026-11-23 | 2026-11-23 |
+| 1 | The demo builds the policy text from the rules the eligibility checks use | **Lecture-specific**, transcript quote | S02E03 transcript | 2026-11-23 |
+| 2 | Resources hold docs and schemas as context | **Agrees** | [MCP server concepts](https://modelcontextprotocol.io/docs/learn/server-concepts) | 2026-11-23 |
+| 3 | OPA decouples policy decisions from enforcement | **Agrees** | [OPA philosophy](https://openpolicyagent.org/docs/philosophy) | 2026-11-23 |
+| 4 | OPA output can be structured data, with violation messages | **Agrees**. Messages are policy-author text | [OPA intro](https://www.openpolicyagent.org/docs/latest/) | 2026-11-23 |
+| 5 | OPA can return an evaluation trace through `explain` | **Agrees**. POST support unclear in the docs | [OPA REST API](https://www.openpolicyagent.org/docs/rest-api) | 2026-11-23 |
+| 6 | OPA rule annotations feed both documentation tools and the decision message | **Agrees**. No page calls it a documentation generator | [OPA policy language](https://www.openpolicyagent.org/docs/policy-language), [style guide](https://www.openpolicyagent.org/docs/style-guide), through Context7 | 2026-11-23 |
+| 7 | A Claude Code hook deny feeds the reason back to the model | **Agrees**. The `continueOnBlock` and bypass-mode details came from a summary | [Hooks guide](https://code.claude.com/docs/en/hooks-guide) | 2026-11-23 |
+| 8 | OpenAI tool guardrails run before the tool and can reject | **Agrees**. The page does not state where the rejection message goes | [Guardrails](https://openai.github.io/openai-agents-python/guardrails/) | 2026-11-23 |
+| 9 | Anthropic advises actionable error messages | **Agrees**. The article does not cover enforcement or permissions | [Writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) | 2026-11-23 |
+| 10 | Single-source rule repositories and doc generators exist | **Unverified**, vendor pages and blogs | [Enterprise Architect DMN](https://sparxsystems.com/enterprise_architect_user_guide/17.2/guide_books/guide_dmn_truth_singlesource.html) | 2026-11-23 |
+| 11 | Prompt policy text and the check come from one rule source in published practice | **Unverified**, no source found | search, 2026-11-23 | 2026-11-23 |
 
 ## Sources
 

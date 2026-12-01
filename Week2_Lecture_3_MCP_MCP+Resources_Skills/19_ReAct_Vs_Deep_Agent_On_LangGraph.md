@@ -102,7 +102,7 @@ flowchart LR
 - I compare the libraries as documented. My own graphs may add or remove parts.
 - Versions matter: todo opt-in and the `delete` tool came with v0.7, and `fork` subagents with v0.7.13.
 - Some pages were read in part, and a few lines came from summaries.
-- Whether `create_agent` replaces `create_react_agent` is not stated on the pages I read, so I do not claim it.
+- `create_agent` is the recommended function in LangChain v1, in place of `create_react_agent`, and the function was renamed.
 
 ## Summary
 
@@ -119,17 +119,17 @@ ReAct is the loop. A Deep Agent is that loop with middleware that adds planning,
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | ReAct interleaves reasoning traces and actions, ALFWorld +34 and WebShop +10 | agrees, abstract read | [arXiv 2210.03629](https://arxiv.org/abs/2210.03629) | 2026-11-23 |
-| 2 | An agent is a model calling tools in a loop, a harness is everything around it | agrees | [LangChain agents](https://docs.langchain.com/oss/python/langchain/agents) | 2026-11-23 |
-| 3 | The loop is a model node, a tool node and a conditional edge | agrees | [LangGraph workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents) | 2026-11-23 |
-| 4 | A deep agent's core algorithm is the same loop, plus four additions | agrees | [Deep Agents blog](https://www.langchain.com/blog/deep-agents) | 2026-11-23 |
-| 5 | `create_deep_agent` builds a middleware stack on `create_agent` and returns a compiled graph | agrees. Last 6,458 characters of the page not read | [Customization](https://docs.langchain.com/oss/python/deepagents/customization) | 2026-11-23 |
-| 6 | `write_todos` comes from `TodoListMiddleware`, opt-in since v0.7, state with statuses | agrees | [Deep Agents overview](https://docs.langchain.com/oss/python/deepagents/overview) | 2026-11-23 |
-| 7 | The todo list is a tool and state, plus an `after_model` node that checks parallel calls | agrees in the source. The docs pages do not describe the node | [todo.py](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/todo.py) | 2026-11-23 |
-| 8 | The default backend is `StateBackend`, `execute` only with a sandbox backend | agrees | [Overview](https://docs.langchain.com/oss/python/deepagents/overview), [backends](https://docs.langchain.com/oss/python/deepagents/backends) | 2026-11-23 |
-| 9 | Subagents are isolated by default and return one report | agrees, partly from a summary | [Subagents](https://docs.langchain.com/oss/python/deepagents/subagents) | 2026-11-23 |
-| 10 | Deep Agents give better results than a plain loop | unverified: no benchmark numbers found | blog, overview | 2026-11-23 |
-| 11 | `create_agent` supersedes `create_react_agent` | unverified, not stated on the pages read | [LangChain v1 migration guide](https://docs.langchain.com/oss/python/migrate/langchain-v1.md), not fetched | 2026-11-23 |
+| 1 | ReAct interleaves reasoning traces and actions, ALFWorld +34 and WebShop +10 | **Agrees**, abstract read | [arXiv 2210.03629](https://arxiv.org/abs/2210.03629) | 2026-11-23 |
+| 2 | An agent is a model calling tools in a loop, a harness is everything around it | **Agrees** | [LangChain agents](https://docs.langchain.com/oss/python/langchain/agents) | 2026-11-23 |
+| 3 | The loop is a model node, a tool node and a conditional edge | **Agrees** | [LangGraph workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents) | 2026-11-23 |
+| 4 | A deep agent's core algorithm is the same loop, plus four additions | **Agrees** | [Deep Agents blog](https://www.langchain.com/blog/deep-agents) | 2026-11-23 |
+| 5 | `create_deep_agent` builds a middleware stack on `create_agent` and returns a compiled graph | **Agrees**. Last 6,458 characters of the page not read | [Customization](https://docs.langchain.com/oss/python/deepagents/customization) | 2026-11-23 |
+| 6 | `write_todos` comes from `TodoListMiddleware`, opt-in since v0.7, state with statuses | **Agrees** | [Deep Agents overview](https://docs.langchain.com/oss/python/deepagents/overview) | 2026-11-23 |
+| 7 | The todo list is a tool and state, plus an `after_model` node that checks parallel calls | **Agrees** in the source. The docs pages do not describe the node | [todo.py](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/todo.py) | 2026-11-23 |
+| 8 | The default backend is `StateBackend`, `execute` only with a sandbox backend | **Agrees** | [Overview](https://docs.langchain.com/oss/python/deepagents/overview), [backends](https://docs.langchain.com/oss/python/deepagents/backends) | 2026-11-23 |
+| 9 | Subagents are isolated by default and return one report | **Agrees**, partly from a summary | [Subagents](https://docs.langchain.com/oss/python/deepagents/subagents) | 2026-11-23 |
+| 10 | Deep Agents give better results than a plain loop | **Unverified**: no benchmark numbers found | blog, overview | 2026-11-23 |
+| 11 | `create_agent` is the recommended function in place of `create_react_agent` | **Agrees**: "Prior to v1.0, we recommended using" `create_react_agent`, "Now, we recommend you use" `create_agent`, and "The name of the function has changed from" the old one. The word 'supersedes' is not used | [LangChain v1 migration guide](https://docs.langchain.com/oss/python/migrate/langchain-v1) | 2026-12-01 |
 
 ## Sources
 

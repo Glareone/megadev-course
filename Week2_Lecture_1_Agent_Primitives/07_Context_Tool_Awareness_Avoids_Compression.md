@@ -1,4 +1,4 @@
-# 7. Tools: be aware of everything, load almost nothing, find tools by search or files
+# 07. Tools: be aware of everything, load almost nothing, find tools by search or files
 
 > An agent stays aware of its capabilities through a short list plus a way to load details on demand, finds tools by a search tool or by files and bash, and a gateway adds ownership and authorization at scale. Chaining tools in code is in [25](25_Tool_Execution_Instead_Of_Tool_Calls.md).
 

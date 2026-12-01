@@ -4,7 +4,7 @@ Date: 2026-11-23
 Topic: a host plugin packs an MCP server with skills, hooks and files, but each host names the manifest and the server file differently; I want to decide which format I would ship, and what I would give up
 Lecture: S02E03 Agentic Capabilities, part "Skills & Tools" (tools augmented with skills)
 
-I want to come back to this once I know which hosts I really use. The shared core is skills plus MCP servers, and VS Code reads the Claude and OpenPlugin layouts besides its own. I have not read the Cursor MCP keys, the Codex manifest or the Agent Plugins schema.
+I want to come back to this once I know which hosts I really use. The shared core is skills plus MCP servers, and VS Code reads the Claude and OpenPlugin layouts besides its own. I have not read the Cursor MCP keys or the Agent Plugins schema.
 
 Where the topic already appears:
 

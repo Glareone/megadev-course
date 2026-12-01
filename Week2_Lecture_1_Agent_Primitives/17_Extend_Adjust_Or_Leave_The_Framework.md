@@ -2,7 +2,7 @@
 
 > When I understand the loop and the parts around it, an improvement to an agent is one of three moves (add a tool, adjust the harness at an extension point, or leave the framework's paradigm for the part it fights), and I pick the smallest move that works for that one part.
 
-Related: [03 Agent loop, stop, limits, recovery](03_Agent_Loop_Stop_Limits_Recovery.md) · [05 Instructions](05_Instructions_Five_Parts_And_Enforcement.md) · [06 Context window and compaction](06_Context_Window_And_Compaction.md) · [07 Tools: awareness, discovery, gateway](07_Context_Tool_Awareness_Avoids_Compression.md) · [14 Tool approval and durable waits](14_Tool_Approval_Durable_Waits.md) · [15 Evals and traces](16_Evals_For_Agent_Changes.md) · [Lecture 4: 01 Harness lock-in](../Lecture_4_Harness/01_Harness_Lock-in_Keep_Doors_Open.md) · [Lecture 4: 02 Agent runner portability](../Lecture_4_Harness/02_Agent_Runner_Portability.md) · [Lecture 2: 3 Lifecycle hooks](../Lecture_2_Context_Agents_md_Skills_Tools/3_lifecycle_hooks.md) · [W2L2 01 LLM vs classification](../Week2_Lecture_2_Building_an_Agent/01_LLM_vs_Classification.md) · [W2L2 06 Workflow vs LangGraph](../Week2_Lecture_2_Building_an_Agent/06_Workflow_vs_LangGraph.md)
+Related: [03 Agent loop, stop, limits, recovery](03_Agent_Loop_Stop_Limits_Recovery.md) · [05 Instructions](05_Instructions_Five_Parts_And_Enforcement.md) · [06 Context window and compaction](06_Context_Window_And_Compaction.md) · [07 Tools: awareness, discovery, gateway](07_Context_Tool_Awareness_Avoids_Compression.md) · [14 Tool approval and durable waits](14_Tool_Approval_Durable_Waits.md) · [16 Evals for agent changes](16_Evals_For_Agent_Changes.md) · [Lecture 4: 01 Harness lock-in](../Lecture_4_Harness/01_Harness_Lock-in_Keep_Doors_Open.md) · [Lecture 4: 02 Agent runner portability](../Lecture_4_Harness/02_Agent_Runner_Portability.md) · [Lecture 2: 3 Lifecycle hooks](../Lecture_2_Context_Agents_md_Skills_Tools/3_lifecycle_hooks.md) · [W2L2 01 LLM vs classification](../Week2_Lecture_2_Building_an_Agent/01_LLM_vs_Classification.md) · [W2L2 06 Workflow vs LangGraph](../Week2_Lecture_2_Building_an_Agent/06_Workflow_vs_LangGraph.md)
 
 Source: S02E01 article, intro and figure 4 ("knowledge of agentic logic" and its four uses). LangChain, LangGraph, Pi and Anthropic documents checked on 2026-11-15, see [Fact-check](#fact-check). The three-move ladder and the decision flow are my own reasoning.
 
@@ -13,7 +13,7 @@ Source: S02E01 article, intro and figure 4 ("knowledge of agentic logic" and its
 | Framework | A library that gives me agent abstractions (graphs, nodes, middleware). LangGraph, Semantic Kernel | - | A harness |
 | Harness | Everything around the loop: wake, context, limits, hooks, history, memory, observability (see [03](03_Agent_Loop_Stop_Limits_Recovery.md)) | - | The loop alone |
 | Agentic tool | An agent used for myself or shipped as a product feature | - | A tool the model calls |
-| Extension point | A place the framework or harness lets me add behaviour without forking it (a hook, middleware, a plugin) | - | A fork or a patch |
+| Extension point | A place the framework or harness lets me add behaviour without forking it (a hook, middleware, a plugin) | LangChain middleware hooks, Claude Code hooks, Semantic Kernel filters, Pi extensions | A fork or a patch |
 | Paradigm | The way the framework wants control flow expressed, such as a graph of nodes | Graph of nodes in LangGraph | The model or the prompt |
 | Middleware | Code wrapped around the model call, the tool call or the whole agent run | LangChain `create_agent` middleware, Semantic Kernel filters, Claude Code hooks | - |
 | Extension | A module loaded into a harness to add tools and subscribe to events | Pi extensions | - |
@@ -84,7 +84,7 @@ Each move needs a different part of the harness to be clear in my head. The earl
 | Add a hook | Which points exist and what a hook may do | [18](18_Harness_Around_The_Loop.md) |
 | Change context or prompts | What is cached and what compaction drops | [06](06_Context_Window_And_Compaction.md) |
 | Add an approval step | How the run waits and resumes | [14](14_Tool_Approval_Durable_Waits.md) |
-| Leave the paradigm | What state the framework stored for me, and how I would see a regression | [04](04_HITL_And_Execution_Isolation.md), [15](16_Evals_For_Agent_Changes.md) |
+| Leave the paradigm | What state the framework stored for me, and how I would see a regression | [04](04_HITL_And_Execution_Isolation.md), [16](16_Evals_For_Agent_Changes.md) |
 
 ## Summary
 

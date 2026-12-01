@@ -52,7 +52,7 @@ An eviction rewrites earlier content, so the next call misses once and caches th
 | 80% | about 3 |
 | 90% | about 1 |
 
-So I evict big results, in batches, and many at once. Small results are not worth a miss. This fits Deep Agents' 20,000-token threshold. If the window forces me to cut anyway, the miss is unavoidable. The ratios are from note 24 and unchecked for GPT-6-luna.
+So I evict big results, in batches, and many at once. Small results are not worth a miss. This fits Deep Agents' 20,000-token threshold. If the window forces me to cut anyway, the miss is unavoidable. The ratios are from note 24; GPT-6-luna's cached input is 0.1× of input ([09](09_Cache_Hit_Rate_And_P90_Latency.md)).
 
 ## 5. Design for my store (my reasoning)
 
@@ -65,6 +65,21 @@ So I evict big results, in batches, and many at once. Small results are not wort
 7. **Keep the 75% summary** as a fallback for the reasoning text.
 8. **Deterministic placeholder text**, so the rewritten prefix is stable afterwards.
 
+The flow of one eviction batch and a later read-back:
+
+```mermaid
+flowchart LR
+    A["Evictable tokens pass the threshold"] --> B["Write full result to Redis under an ID"]
+    B --> C["Replace with placeholder: ID, size, preview"]
+    C --> D["One cache miss, new prefix cached"]
+    C -.-> E["read_ref appends a fragment"]
+    style D fill:#d44,stroke:#d44,color:#fff
+    style B fill:#2a7,stroke:#2a7,color:#fff
+    style E fill:#2a7,stroke:#2a7,color:#fff
+    style A fill:#888,stroke:#888,color:#fff
+    style C fill:#888,stroke:#888,color:#fff
+```
+
 ## Summary
 
 Evicting old tool results to a store with a reference is used by Manus, Anthropic and Deep Agents, and a masking study matches it with summarization at lower cost. For me it means a threshold-based batch eviction below 75%, calls and decisions kept, a read-back tool, tenant checks and a journal entry, measured on the golden set against summarization alone.
@@ -74,7 +89,7 @@ Evicting old tool results to a store with a reference is used by Manus, Anthropi
 - How much of my context is tool results, and how many are over 20,000 tokens?
 - How often does the agent need an old result again, and what does a read-back cost in steps?
 - Does masking hurt answer quality on my golden set against summarization?
-- What is GPT-6-luna's write and read price ratio?
+- What is GPT-6-luna's cache write price ratio?
 
 ## Fact-check
 

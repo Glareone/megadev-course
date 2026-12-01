@@ -66,7 +66,7 @@ For my HITL confirmations (confirm or decline) the rule points to elicitation fi
 
 - The spec: "If host does not support MCP Apps, tool behaves as standard tool (text-only fallback)." Servers SHOULD provide a text fallback for every UI tool, and the tool MUST return a meaningful `content` array.
 - The host advertises support in `capabilities.extensions` under `io.modelcontextprotocol/ui` with `mimeTypes`. Servers SHOULD check it before registering UI tools.
-- The MCP Apps overview lists as clients: Claude, Claude Desktop, VS Code GitHub Copilot, Microsoft 365 Copilot, Goose, Postman, MCPJam and Archestra.AI. In the docs of my three hosts: ChatGPT renders apps inline, fullscreen and picture-in-picture, Copilot in VS Code renders them as Experimental and inline only, and Claude Code's docs mention `ui://` entries and app visibility but no rendering, so its text fallback is the real experience there.
+- The MCP Apps overview lists as clients: Claude, Claude Desktop, VS Code GitHub Copilot, Microsoft 365 Copilot, Goose, Postman, MCPJam and Archestra.AI. In the docs of my three hosts: ChatGPT renders apps inline, fullscreen and picture-in-picture, Copilot in VS Code renders them as Experimental and inline only, and Claude Code's docs call UI resources "pages for a host application to render rather than content for Claude to read", leave them out of `@` suggestions and the resource list, and still allow reading them by URI. They do not say Claude Code renders MCP Apps, so the text fallback is the documented experience there.
 
 ## 5. Security of the View
 
@@ -120,28 +120,28 @@ flowchart LR
 
 - Can my React card renderer be bundled into one HTML file with no external calls?
 - Does Claude Code render an app, or does it use the text fallback?
-- Which of my three hosts matter most for cards: ChatGPT and VS Code can render, and Claude Code probably cannot?
+- Which of my three hosts matter most for cards: ChatGPT and VS Code can render, and Claude Code is not documented to render?
 
 ## Fact-check
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | "Preview" is a tool name in the lecture. MCP has no Preview Mode | agrees, by absence in the spec and docs read | S02E03 transcript, [MCP Apps overview](https://modelcontextprotocol.io/extensions/apps/overview) | 2026-11-23 |
-| 2 | A tool links to a `ui://` resource with `_meta.ui.resourceUri`, MIME `text/html;profile=mcp-app` | agrees | [MCP Apps spec](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx) | 2026-11-23 |
-| 3 | The View runs in a sandboxed iframe and calls tools through the host | agrees | same spec | 2026-11-23 |
-| 4 | `visibility: ["app"]` hides a tool from the model | agrees | same spec | 2026-11-23 |
-| 5 | `content` for the model, `structuredContent` for the UI | agrees | same spec | 2026-11-23 |
-| 6 | Text-only fallback when a host has no support. Servers should check `io.modelcontextprotocol/ui` | agrees | same spec | 2026-11-23 |
-| 7 | Default CSP blocks network. Declared domains only | agrees | same spec | 2026-11-23 |
-| 8 | MCP Apps is Stable | agrees | same spec header | 2026-11-23 |
-| 9 | Clients: Claude, Claude Desktop, VS Code Copilot, Microsoft 365 Copilot, Goose, Postman, MCPJam, Archestra.AI | agrees as the overview's list. No per-version evidence | [Overview](https://modelcontextprotocol.io/extensions/apps/overview) | 2026-11-23 |
-| 10 | ChatGPT implements MCP Apps, `window.openai` is extra | agrees | [ChatGPT UI docs](https://developers.openai.com/plugins/build/chatgpt-ui.md) | 2026-11-23 |
-| 11 | MCP-UI is standardized into MCP Apps | agrees | [MCP-UI](https://mcpui.dev/) | 2026-11-23 |
-| 12 | A2UI is declarative JSON, native rendering, MCP Apps embedding on its roadmap | agrees, repository README | [A2UI](https://github.com/google/A2UI) | 2026-11-23 |
-| 13 | AG-UI is not a generative UI specification | agrees | [AG-UI](https://docs.ag-ui.com/concepts/generative-ui-specs.md) | 2026-11-23 |
-| 14 | Microsoft 365 Copilot renders MCP Apps | unverified: the overview lists it, the Microsoft pages read do not mention it | [Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-declarative-agent) | 2026-11-23 |
-| 15 | Claude Code renders MCP Apps | unverified | [Claude Code MCP docs](https://code.claude.com/docs/en/mcp) | 2026-11-23 |
-| 16 | The options in section 7 | lecture-independent, my reasoning | | 2026-11-23 |
+| 1 | "Preview" is a tool name in the lecture. MCP has no Preview Mode | **Agrees**, by absence in the spec and docs read | S02E03 transcript, [MCP Apps overview](https://modelcontextprotocol.io/extensions/apps/overview) | 2026-11-23 |
+| 2 | A tool links to a `ui://` resource with `_meta.ui.resourceUri`, MIME `text/html;profile=mcp-app` | **Agrees** | [MCP Apps spec](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx) | 2026-11-23 |
+| 3 | The View runs in a sandboxed iframe and calls tools through the host | **Agrees** | same spec | 2026-11-23 |
+| 4 | `visibility: ["app"]` hides a tool from the model | **Agrees** | same spec | 2026-11-23 |
+| 5 | `content` for the model, `structuredContent` for the UI | **Agrees** | same spec | 2026-11-23 |
+| 6 | Text-only fallback when a host has no support. Servers should check `io.modelcontextprotocol/ui` | **Agrees** | same spec | 2026-11-23 |
+| 7 | Default CSP blocks network. Declared domains only | **Agrees** | same spec | 2026-11-23 |
+| 8 | MCP Apps is Stable | **Agrees** | same spec header | 2026-11-23 |
+| 9 | Clients: Claude, Claude Desktop, VS Code Copilot, Microsoft 365 Copilot, Goose, Postman, MCPJam, Archestra.AI | **Agrees** as the overview's list. No per-version evidence | [Overview](https://modelcontextprotocol.io/extensions/apps/overview) | 2026-11-23 |
+| 10 | ChatGPT implements MCP Apps, `window.openai` is extra | **Agrees** | [ChatGPT UI docs](https://developers.openai.com/plugins/build/chatgpt-ui.md) | 2026-11-23 |
+| 11 | MCP-UI is standardized into MCP Apps | **Agrees** | [MCP-UI](https://mcpui.dev/) | 2026-11-23 |
+| 12 | A2UI is declarative JSON, native rendering, MCP Apps embedding on its roadmap | **Agrees**, repository README | [A2UI](https://github.com/google/A2UI) | 2026-11-23 |
+| 13 | AG-UI is not a generative UI specification | **Agrees** | [AG-UI](https://docs.ag-ui.com/concepts/generative-ui-specs.md) | 2026-11-23 |
+| 14 | Microsoft 365 Copilot renders MCP Apps | **Unverified**: the overview lists it. The Microsoft extensibility landing page (ms.date 2026-11-11, updated 2026-11-30) does not mention MCP Apps, and every support cell of its row in the MCP client matrix is empty in the fetched markdown | [Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/), [client matrix](https://modelcontextprotocol.io/extensions/client-matrix.md) | 2026-12-01 |
+| 15 | Claude Code renders MCP Apps | **Unverified**: the docs call UI resources "pages for a host application to render rather than content for Claude to read", leave them out of `@` suggestions and the resource list, and allow reading by URI. They do not say Claude Code renders them | [Claude Code MCP docs](https://code.claude.com/docs/en/mcp) | 2026-12-01 |
+| 16 | The options in section 7 | **Unverified**, my reasoning | | 2026-11-23 |
 
 ## Sources
 

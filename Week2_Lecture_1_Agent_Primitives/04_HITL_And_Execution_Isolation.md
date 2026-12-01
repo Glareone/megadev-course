@@ -1,4 +1,4 @@
-# 4. What a harness stores, who may touch it, and how users are kept apart
+# 04. What a harness stores, who may touch it, and how users are kept apart
 
 > A harness persists threads, artifacts, permissions and more, and each kind needs its own access rule (agent reads, agent writes, user grants); once more than one user shares the runtime, the filesystem is not a boundary, so isolation has to be enforced by the sandbox and the host, not by the agent.
 
@@ -30,7 +30,7 @@ How the real systems store it:
 
 | System | Thread unit | Where it lives | Subagent thread |
 |---|---|---|---|
-| Claude Code / Agent SDK | Session, resumable by ID, forkable | JSONL transcripts under `~/.claude/projects/` (or `CLAUDE_CONFIG_DIR`), one process per session | Separate transcript file per subagent. Community docs describe `subagents/agent-<id>.jsonl`, verify before presenting |
+| Claude Code / Agent SDK | Session, resumable by ID, forkable | JSONL transcripts under `~/.claude/projects/` (or `CLAUDE_CONFIG_DIR`), one process per session | Separate transcript file per subagent: `agent-{agentId}.jsonl` in a `subagents/` folder of the session |
 | Pi | Session file, tree of entries linked by `id` and `parentId` | JSONL under `~/.pi/agent/sessions/`, grouped by working directory ([session format](https://docs.pi.dev/latest/session-format)) | Not described in the docs I read |
 | LangGraph | `thread_id` in `config["configurable"]`, primary key for checkpoints | Checkpointer backend (SQLite, Postgres, Redis) | Subgraph checkpointer mode: per-invocation (default), per-thread or stateless |
 | Semantic Kernel | `ChatHistory` object or an agent thread abstraction | In memory unless I persist it | My own design |
@@ -123,7 +123,7 @@ A harness persists threads (often as text files), artifacts and scripts the agen
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
 | 1 | History is stored as text files agents can read with bash (Claude Code) | **Agrees** | [Hosting the Agent SDK](https://code.claude.com/docs/en/agent-sdk/hosting): "JSONL session transcripts on local disk", `~/.claude/projects/` | 2026-11-15 |
-| 2 | Subagent transcripts are separate files named `agent-<id>.jsonl` in a `subagents/` folder | **Unverified** | Community docs only (search summary, for example [claude-dev.tools](https://claude-dev.tools/docs/transcripts)). Not in the official pages I read. Verify before presenting | 2026-11-15 |
+| 2 | Subagent transcripts are separate files named `agent-<id>.jsonl` in a `subagents/` folder | **Agrees** | [Claude Code sub-agents](https://code.claude.com/docs/en/sub-agents), from a page summary: "Each transcript is stored as `agent-{agentId}.jsonl`" under `~/.claude/projects/{project}/{sessionId}/subagents/`, with `agent-{agentId}.meta.json` files and cleanup after `cleanupPeriodDays`. The Agent SDK sessions page does not mention subagent transcripts | 2026-12-01 |
 | 3 | Pi stores sessions as JSONL trees under `~/.pi/agent/sessions/` | **Agrees** | [Session format](https://docs.pi.dev/latest/session-format), read: JSONL, entries form a tree via `id` and `parentId`, grouped by working directory. Crash resume is not described | 2026-11-15 |
 | 4 | Not every harness supports subagents and easy thread access | **Lecture-specific** | Lecture states it without naming harnesses. Consistent with LangGraph and SK, which store state in backends and need a tool to expose it | 2026-11-15 |
 | 5 | Local state does not survive restarts, so transcripts need external storage | **Agrees** | [Hosting the Agent SDK](https://code.claude.com/docs/en/agent-sdk/hosting), `SessionStore`, "transcripts only" | 2026-11-15 |

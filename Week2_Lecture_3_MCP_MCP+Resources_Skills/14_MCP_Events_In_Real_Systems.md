@@ -6,6 +6,17 @@ Related: [13 MCP events and lifecycle hooks](13_MCP_Events_And_Lifecycle_Hooks.m
 
 Source: first-party docs and posts read on 2026-11-25: LangChain's ambient agents post (2025-01-14), Google ADK's ambient agents page, Cloudflare Agents, Inngest, Claude Code channels and GitHub Actions, ChatGPT's MCP events page, Microsoft Copilot Studio's overview, Stripe, GitHub and Standard Webhooks, CloudEvents. Not covered: Codex automations and GitHub's Copilot coding agent (the fetch was denied), Bedrock AgentCore, Gemini Enterprise, LangGraph's cron and webhook docs. See [Fact-check](#fact-check).
 
+## Glossary
+
+| Term | What it means here | Same thing elsewhere | Not to be confused with |
+|---|---|---|---|
+| Event layer | My code that verifies, persists, dedupes and routes events before they wake the agent | Ingress, trigger router | The MCP server |
+| Webhook | An HTTP callback a sender posts to my endpoint when something happens | Standard Webhooks, Stripe webhook | A poll |
+| Dedupe | Dropping an event whose `eventId` I already saw | Idempotency key | Ordering |
+| Coalescing | Merging several events into one wake-up | Debounce, batching | Deduping |
+| Cursor | An opaque position the layer stores to resume | Offset, watermark | A page token |
+| Loop guard | A tag on my own actions so the events they cause are dropped | Bot-actor filter | A rate limit |
+
 ## 1. The problem
 
 Note 13 explains MCP Events. **Where does an event source pay in a real system, what does the market already do, and what must I build regardless?**
@@ -47,12 +58,12 @@ sequenceDiagram
     S->>C: verification challenge, 2xx echo
     S->>C: signed POST with eventId, name, data, cursor
     C->>C: check signature and timestamp
-    C-->>S: 2xx at once
-    C->>Q: enqueue
+    C->>Q: persist the event (one durable write)
+    C-->>S: 2xx after the write
     Q->>Q: seen eventId? drop duplicate
     Q->>A: wake with the coalesced events
     A-->>Q: turn done
-    Q->>Q: commit the cursor
+    Q->>Q: advance the cursor, also on heartbeats
 ```
 
 ## 5. What goes wrong, and what I do
@@ -61,7 +72,7 @@ sequenceDiagram
 |---|---|---|
 | Duplicates | Stripe: the same event "more than once". Standard Webhooks: use `webhook-id` as an idempotency key, "save the IDs in redis for 5 minutes". MCP: `eventId` for dedup | A seen-ids set per subscription with a TTL longer than the retry window |
 | Disorder | Stripe: no ordering guarantee. MCP: webhook deliveries may arrive out of order | Never trust arrival order. Read current state with a tool before acting |
-| Slow handler | GitHub: respond in 10 seconds. Standard Webhooks senders time out in 15 to 30 seconds | Acknowledge at once, then queue |
+| Slow handler | GitHub: respond in 10 seconds. Standard Webhooks senders time out in 15 to 30 seconds | Persist the event first (one write), then acknowledge. If the write fails, return a non-2xx so the sender retries |
 | Downtime | Stripe retries for up to three days. Replay is optional per MCP event type. ChatGPT cannot recover missed events of non-replay types | Persist the cursor, reconcile by polling or a tool call |
 | Loops | Claude Code Actions reject bot actors unless allowed. GitHub's page says nothing on loops | Tag my own actions and drop the events they cause |
 | Floods and cost | Claude Code channels deliver together on the next turn. ChatGPT may batch events into one run | Coalesce, rate limit per tenant, cap turns per hour |
@@ -86,7 +97,7 @@ None of these pages describes event-type discovery, per-principal subscriptions,
 
 ## 7. What I would build, in order (my reasoning)
 
-1. The event layer: verify, acknowledge fast, queue, dedupe, save the cursor.
+1. The event layer: verify, persist, acknowledge, dedupe, save the cursor.
 2. The router: coalescing, per-tenant rate limits, a loop guard.
 3. The confirmation path for risky actions (note 16), and sender gating for anything a person can write to.
 4. A polling reconciliation job, even where webhooks exist.
@@ -100,7 +111,7 @@ None of these pages describes event-type discovery, per-principal subscriptions,
 
 ## Summary
 
-Agents woken by events are already normal, and the work is the same everywhere: verify, acknowledge fast, dedupe, coalesce, guard loops, treat payloads as untrusted and keep a cursor. MCP Events standardizes discovery and subscription, so I build the layer once in its shape.
+Agents woken by events are already normal, and the work is the same everywhere: verify, persist, acknowledge, dedupe, coalesce, guard loops, treat payloads as untrusted and keep a cursor. MCP Events standardizes discovery and subscription, so I build the layer once in its shape.
 
 ## Open questions
 
@@ -112,21 +123,22 @@ Agents woken by events are already normal, and the work is the same everywhere: 
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | Ambient agents listen to an event stream. LangGraph Platform has cron. Patterns: notify, question, review | agrees, 2025-01-14 | [LangChain](https://www.langchain.com/blog/introducing-ambient-agents) | 2026-11-25 |
-| 2 | ADK triggers: Pub/Sub, Eventarc, off by default, new session per event, 200 and 500, 10-minute deadline | agrees, page undated | [ADK ambient agents](https://adk.dev/runtime/ambient-agents/) | 2026-11-25 |
-| 3 | Cloudflare schedules, webhooks, email routing | agrees | [Cloudflare Agents](https://developers.cloudflare.com/agents/) | 2026-11-25 |
-| 4 | `waitForEvent` sees only later events. Delivery semantics not stated | agrees | [Inngest](https://www.inngest.com/docs/features/inngest-functions/steps-workflows/wait-for-event) | 2026-11-25 |
-| 5 | Channels: capability, batching, sender gating, injection warning, permission relay warning, research preview | agrees | [Channels](https://code.claude.com/docs/en/channels), [reference](https://code.claude.com/docs/en/channels-reference) | 2026-11-25 |
-| 6 | GitHub Actions triggers and guards | agrees | [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions) | 2026-11-25 |
-| 7 | ChatGPT takes webhook events, may batch | agrees | [ChatGPT MCP events](https://developers.openai.com/plugins/build/mcp-events) | 2026-11-25 |
-| 8 | Copilot Studio has triggers (preview) and lifecycle Hooks | agrees in part, overview only | [Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview) | 2026-11-25 |
-| 9 | Stripe: retries up to three days, duplicates, no ordering, respond fast, queue | agrees, partly from a summary | [Stripe](https://docs.stripe.com/webhooks) | 2026-11-25 |
-| 10 | GitHub: 10 seconds, redelivery, delivery id. Loops not covered | agrees | [GitHub](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks) | 2026-11-25 |
-| 11 | Standard Webhooks: signing, `webhook-id` as idempotency key, retry schedule, 15 to 30 second timeout. At-least-once not stated | agrees | [Standard Webhooks](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md) | 2026-11-25 |
-| 12 | CloudEvents describes the envelope only | agrees | [CloudEvents](https://cloudevents.io) | 2026-11-25 |
-| 13 | None of the pages read has discovery, per-principal subscriptions, replay or three modes | agrees, by absence | rows 1 to 12 | 2026-11-25 |
-| 14 | Codex automations, the Copilot coding agent, AgentCore, Gemini Enterprise, LangGraph cron docs | not covered | | 2026-11-25 |
-| 15 | The use cases, the architecture and the build order | lecture-independent, my reasoning | | 2026-11-25 |
+| 1 | Ambient agents listen to an event stream. LangGraph Platform has cron. Patterns: notify, question, review | **Agrees**, 2025-01-14 | [LangChain](https://www.langchain.com/blog/introducing-ambient-agents) | 2026-11-25 |
+| 2 | ADK triggers: Pub/Sub, Eventarc, off by default, new session per event, 200 and 500, 10-minute deadline | **Agrees**, page undated | [ADK ambient agents](https://adk.dev/runtime/ambient-agents/) | 2026-11-25 |
+| 3 | Cloudflare schedules, webhooks, email routing | **Agrees** | [Cloudflare Agents](https://developers.cloudflare.com/agents/) | 2026-11-25 |
+| 4 | `waitForEvent` sees only later events. Delivery semantics not stated | **Agrees** | [Inngest](https://www.inngest.com/docs/features/inngest-functions/steps-workflows/wait-for-event) | 2026-11-25 |
+| 5 | Channels: capability, batching, sender gating, injection warning, permission relay warning, research preview | **Agrees** | [Channels](https://code.claude.com/docs/en/channels), [reference](https://code.claude.com/docs/en/channels-reference) | 2026-11-25 |
+| 6 | GitHub Actions triggers and guards | **Agrees** | [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions) | 2026-11-25 |
+| 7 | ChatGPT takes webhook events, may batch | **Agrees** | [ChatGPT MCP events](https://developers.openai.com/plugins/build/mcp-events) | 2026-11-25 |
+| 8 | Copilot Studio has triggers (preview) and lifecycle Hooks | **Agrees** in part, overview only | [Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview) | 2026-11-25 |
+| 9 | Stripe: retries up to three days, duplicates, no ordering, respond fast, queue | **Agrees**, partly from a summary | [Stripe](https://docs.stripe.com/webhooks) | 2026-11-25 |
+| 10 | GitHub: 10 seconds, redelivery, delivery id. Loops not covered | **Agrees** | [GitHub](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks) | 2026-11-25 |
+| 11 | Standard Webhooks: signing, `webhook-id` as idempotency key, retry schedule, 15 to 30 second timeout. At-least-once not stated | **Agrees** | [Standard Webhooks](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md) | 2026-11-25 |
+| 12 | CloudEvents describes the envelope only | **Agrees** | [CloudEvents](https://cloudevents.io) | 2026-11-25 |
+| 13 | None of the pages read has discovery, per-principal subscriptions, replay or three modes | **Agrees**, by absence | rows 1 to 12 | 2026-11-25 |
+| 14 | Codex automations, the Copilot coding agent, AgentCore, Gemini Enterprise, LangGraph cron docs | **Unverified**, not covered | | 2026-11-25 |
+| 15 | A webhook endpoint should not return 2xx until the event is durably persisted or forwarded. A 2xx means the sender need not retry, and non-2xx is retried with backoff | **Agrees** from the Beta spec summary and the sketch, verify before presenting | [events spec](https://github.com/modelcontextprotocol/ext-events/blob/main/specification/beta/events/events.mdx), [design sketch](https://github.com/modelcontextprotocol/experimental-ext-triggers-events/blob/main/docs/design-sketch-proposal.md) | 2026-11-25 |
+| 16 | The use cases, the architecture and the build order | **Unverified**, my reasoning | | 2026-11-25 |
 
 ## Sources
 

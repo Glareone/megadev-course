@@ -1,4 +1,4 @@
-# 4. Jev and Microsoft-Decision-1 are hosted decision models with typed answers: I can try them cheaply, but their probabilities are not calibrated and both are young
+# 04. Jev and Microsoft-Decision-1 are hosted decision models with typed answers: I can try them cheaply, but their probabilities are not calibrated and both are young
 
 > Jev (TypeSafe) and Microsoft-Decision-1 return typed answers with per-option probabilities for $0.042 per million input tokens; Decision-1 is a Qwen3.5-9B post-trained by Microsoft and in preview, Jev is closed and hosted, and an independent benchmark finds Jev wording-sensitive and underconfident.
 

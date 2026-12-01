@@ -21,6 +21,8 @@ flowchart LR
 |---|---|---|---|
 | [01_Five_Reasons_A_Task_Earns_A_Subagent.md](01_Five_Reasons_A_Task_Earns_A_Subagent.md) | Five reasons a task earns a subagent | A task goes to a subagent when it is complete, has its own context, needs judgment, runs alone or in parallel and returns a clear result | subagent, handoff, judgment, parallel, structured result |
 | [02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md](02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) | Worker and judge are two roles | A strong judge over cheap workers, a cheap judge over a strong writer and an advisor are three bets, and A2A is needed only across an ownership boundary | judge, verifier, advisor, self-preference, model per role, a2a use cases |
+| [03_Fan-Out_Fan-In_Judgement.md](03_Fan-Out_Fan-In_Judgement.md) | Judgement in a fan-out | Code filters, each subagent judges one item in isolation and the parent compares, with risks at the seams: scores, order, failed branches, cost | fan-out, fan-in, pointwise, position bias, schema, map-reduce |
+| [04_JSON-RPC_Envelope_Vs_A2A_Contract.md](04_JSON-RPC_Envelope_Vs_A2A_Contract.md) | JSON-RPC envelope vs A2A contract | JSON-RPC only frames a call, A2A defines the agent contract on top with three bindings, and an SDK can hide a plain-RPC contract | json-rpc, a2a, binding, agent card, sdk, acp |
 
 ## Related review reminders
 
@@ -29,3 +31,4 @@ All reminders for this episode, in note order. The index by episode is [notes_fo
 | File | Name | What to review | Keywords |
 |---|---|---|---|
 | [2026-12-01-test-a-cheap-judge-on-seeded-bugs-s02e04-note-02.md](../notes_for_later_use/2026-12-01-test-a-cheap-judge-on-seeded-bugs-s02e04-note-02.md) | Test a cheap judge on seeded bugs | Measure catch rate and cost of a cheap other-family judge over a strong writer before I trust it | judge, seeded bugs, catch rate |
+| [2026-12-02-json-rpc-or-a2a-for-my-agent-links-s02e04-note-04.md](../notes_for_later_use/2026-12-02-json-rpc-or-a2a-for-my-agent-links-s02e04-note-04.md) | Which agent links need A2A | List my agent links and mark each A2A, plain call or MCP, and re-check the spec inconsistencies | json-rpc, a2a, binding |

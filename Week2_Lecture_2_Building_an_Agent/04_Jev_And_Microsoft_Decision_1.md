@@ -103,7 +103,7 @@ Both are hosted typed-answer models at the same input price. Decision-1 is on Az
 | 2 | Both cost $0.042 per million input tokens | **Agrees** for Decision-1; Jev's price is relayed by integrators, not read from TypeSafe | [Blog](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-decision-1-in-microsoft-foundry-for-decision-and-classific/4562742), [Microsoft Jev post](https://techcommunity.microsoft.com/blog/azuredevcommunityblog/using-jev-with-agents-in-microsoft-foundry-for-model-evaluation/4559851) | 2026-11-18 |
 | 3 | Jev's probabilities are calibrated | **Differs**: Telnyx and Ollama disclaim it, TypedBench finds underconfidence | [TypedBench](https://arxiv.org/abs/2610.11392v2) abstract and HTML start read | 2026-11-18 |
 | 4 | Jev is available in the Azure catalog | **Differs**: not found; Microsoft would not comment on roadmap | Microsoft Jev post, comments | 2026-11-18 |
-| 5 | Decision-1 is 80 to 100 times faster than GPT-5 at similar quality | **Unverified**: vendor claim, methodology page not read | Decision-1 blog | 2026-11-18 |
+| 5 | Decision-1 is 80 to 100 times faster than GPT-5 at similar quality | **Unverified**: vendor claim, methodology page not read. Verify before presenting | Decision-1 blog | 2026-11-18 |
 | 6 | Jev is open-weight | **Differs**: TypedBench calls it closed-source | TypedBench | 2026-11-18 |
 
 ## Sources

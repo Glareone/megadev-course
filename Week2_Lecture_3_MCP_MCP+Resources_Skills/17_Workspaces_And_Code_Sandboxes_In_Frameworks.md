@@ -142,7 +142,7 @@ A workspace bundles files, a sandbox and often skills, search and per-user scope
 | 13 | Pydantic AI has no built-in sandbox | **Agrees**, overview page only | [Pydantic AI](https://pydantic.dev/docs/ai/overview/) | 2026-11-23 |
 | 14 | Vercel Sandbox is a Firecracker microVM, separate from the AI SDK | **Agrees**, page updated 2026-09-22 | [Vercel Sandbox](https://vercel.com/docs/vercel-sandbox) | 2026-11-23 |
 | 15 | Claude Code's sandbox is off by default and skips file tools, MCP servers, hooks | **Agrees**, partly from a summary | [Sandboxing](https://code.claude.com/docs/en/sandboxing) | 2026-11-23 |
-| 16 | The strength order in section 5 | **Unverified**, my reading | | 2026-11-23 |
+| 16 | The strength order in section 5 | **Unverified**, my reading. Verify before presenting | | 2026-11-23 |
 
 ## Sources
 

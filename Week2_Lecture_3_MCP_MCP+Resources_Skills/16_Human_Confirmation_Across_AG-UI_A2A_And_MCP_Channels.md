@@ -134,7 +134,7 @@ Third-party hosts can ask a human in several ways and cannot always prove it. I 
 | 12 | ChatGPT renders MCP Apps. Hints only frame approval. Elicitation not stated | **Agrees** | [ChatGPT UI](https://developers.openai.com/plugins/build/chatgpt-ui.md), [reference](https://developers.openai.com/plugins/reference.md) | 2026-11-24 |
 | 13 | OWASP: authorization downstream, human approval for high impact | **Agrees** | [LLM06](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) | 2026-11-24 |
 | 14 | The lecturer's elicitation keeps the run id in the form's message and resumes the saved workflow, and the workflow and database hold the state | **Lecture-specific**, transcript quote | S02E03 transcript | 2026-11-24 |
-| 15 | The pending-record design | **Unverified**, my reasoning | | 2026-11-24 |
+| 15 | The pending-record design | **Unverified**, my reasoning. Verify before presenting | | 2026-11-24 |
 
 ## Sources
 

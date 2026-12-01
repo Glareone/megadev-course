@@ -136,8 +136,8 @@ The review is a loop of relocations: test where each line should live, move it v
 | 8 | Actionable error messages | **Agrees** | [Writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) | 2026-11-25 |
 | 9 | Rule with reason: 24 of 24 against 0 of 24 | **Agrees** as the lecturer's README, not run | [rule-with-reason](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/rule-with-reason) | 2026-11-25 |
 | 10 | My `<loaded_skill>` cap, one skill per conversation, a fixed prefix | **Lecture-specific**, my platform, from my notes | W2L1 05, W2L2 10, W2L2 14 | 2026-11-25 |
-| 11 | "Curse of Instructions" paper | **Unverified**, not found on arXiv, not cited | searched 2026-11-25 | 2026-11-25 |
-| 12 | The test order, promote and demote rules, the loop | **Unverified**, my reasoning | | 2026-11-25 |
+| 11 | "Curse of Instructions" paper | **Unverified**, not found on arXiv, not cited. Verify before presenting | searched 2026-11-25 | 2026-11-25 |
+| 12 | The test order, promote and demote rules, the loop | **Unverified**, my reasoning. Verify before presenting | | 2026-11-25 |
 
 ## Sources
 

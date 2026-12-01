@@ -106,7 +106,7 @@ Search, update and insert cover read and write. Systems add a synthesize call (r
 | 3 | A mental model is a saved reflect response refreshed on a trigger | **Agrees** | [Mental models](https://hindsight.vectorize.io/developer/api/mental-models), first 40k of 74k characters verbatim | 2026-11-15 |
 | 4 | lamarck gates, lifecycle, 90-day decay, 200-line budget | **Agrees** | [lamarck README](https://github.com/johnlindquist/lamarck). Source files not read. Only one date in it (2026-02-10) | 2026-11-15 |
 | 5 | Joel Hooks' pipeline is observe, reflect, promote into `MEMORY.md` | **Outdated** | The [skill](https://raw.githubusercontent.com/joelhooks/joelclaw/main/skills/memory-system/SKILL.md) says that stack was retired 2026-07-17. The article was not read | 2026-11-15 |
-| 6 | Reflect is worth adding to my store | **Unverified**, my reasoning | No test | 2026-11-15 |
+| 6 | Reflect is worth adding to my store | **Unverified**, my reasoning. Verify before presenting | No test | 2026-11-15 |
 
 ## Sources
 

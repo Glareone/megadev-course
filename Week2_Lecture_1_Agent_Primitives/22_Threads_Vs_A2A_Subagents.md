@@ -113,7 +113,7 @@ In-process subagents give a fresh context and one returned message inside my pro
 | 6 | Multi-agent costs about 15× the tokens of chat | **Agrees** for Anthropic's system | [Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system), vendor figure for its research system, not general | 2026-11-15 |
 | 7 | Not every harness supports subagents and easy thread access | **Lecture-specific** | Article states it without naming harnesses | 2026-11-15 |
 | 8 | A subagent is a sub-thread in the parent's process | **Differs** in my design | The lecture draws a subagent thread. I run A2A processes | 2026-11-15 |
-| 9 | Process per agent is easier to manage in the cloud | **Unverified**, my reasoning | No source compares the two directly | 2026-11-15 |
+| 9 | Process per agent is easier to manage in the cloud | **Unverified**, my reasoning. Verify before presenting | No source compares the two directly | 2026-11-15 |
 | 10 | A task in a terminal state cannot restart, so disposal after completion fits A2A | **Agrees** | [Life of a task](https://a2a-protocol.org/latest/topics/life-of-a-task/): "Once a task reaches a terminal state ... it cannot restart" | 2026-11-15 |
 | 11 | My A2A server supports task cancel | **No**, my setup | LangGraph Agent Server also lists `tasks/cancel` as not supported ([docs](https://docs.langchain.com/langsmith/agent-server-api/a2a/a2a-json-rpc.md)). The spec defines a cancel operation, section not read in full | 2026-11-15 |
 | 12 | Disposable peers with an owning orchestrator is the right design | **Lecture-specific**, my principle | Consistent with Claude Code's fresh-context subagents and Cognition's single-owner argument. No source tests it | 2026-11-15 |

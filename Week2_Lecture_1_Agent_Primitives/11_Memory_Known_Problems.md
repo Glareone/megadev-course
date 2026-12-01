@@ -46,7 +46,7 @@ Each mode starts empty and replays the same six dated chats. The model never see
 |---|---|---|
 | Profile, background extraction | One request per chat | Always appends. Uses the chat's identity and ignores which Alex the model named |
 | Memory tools, in session | The agent calls `memory_save` or `memory_update`, then one confirm request | Save appends, update replaces the old value for that person and key. A tool call that does not match the known speaker is refused |
-| One document per person, background extraction | One request per chat | Replaces on the same person and key. Holds a note when the speaker is unknown or differs |
+| One document per person, background extraction | One request per chat | Replaces on the same person and key, adds a new key when the person has none for that fact, and holds a note when the speaker is unknown or differs |
 
 ```mermaid
 flowchart LR
@@ -55,9 +55,11 @@ flowchart LR
     M --> D["One document per person"]
     D --> K{"Same person and key?"}
     K -->|"yes"| R["Replace the old value"]
+    K -->|"same person, no such key yet"| N["Add a new key"]
     K -->|"speaker unknown or differs"| H["Hold a note"]
     style S fill:#d44,stroke:#d44,color:#fff
     style R fill:#2a7,stroke:#2a7,color:#fff
+    style N fill:#2a7,stroke:#2a7,color:#fff
     style H fill:#2a7,stroke:#2a7,color:#fff
 ```
 
@@ -115,7 +117,7 @@ Contradiction, duplication and ambiguity can each be counted on a labelled set o
 | 4 | The example's numbers show how models behave | **Differs** | `memory.test.ts` uses a mock model with scripted outputs. No live results in the README | 2026-11-15 |
 | 5 | Zep invalidates contradicted edges, Mem0 deletes them | **Agrees** for Zep, **Outdated** for Mem0 | [Zep](https://arxiv.org/abs/2501.13956). Mem0's paper and OSS v2 decided UPDATE or DELETE, current OSS v3 is ADD-only, see [10](10_Memory.md) section 7 | 2026-11-15 |
 | 6 | Hindsight merges near-duplicates at 0.97 | **Agrees**, vendor | [Hindsight observations](https://hindsight.vectorize.io/developer/observations) | 2026-11-15 |
-| 7 | Confidence thresholds beat the problems | **Unverified**, my proposal | No source or test | 2026-11-15 |
+| 7 | Confidence thresholds beat the problems | **Unverified**, my proposal. Verify before presenting | No source or test | 2026-11-15 |
 
 ## Sources
 

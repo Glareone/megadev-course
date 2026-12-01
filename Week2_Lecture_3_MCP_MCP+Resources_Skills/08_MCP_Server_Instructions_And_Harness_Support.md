@@ -115,13 +115,13 @@ Server instructions are a small, optional hint that hosts treat differently. I a
 | 5 | Claude Code limit, variable, tool search interplay | **Agrees**, verbatim | [Claude Code MCP docs](https://code.claude.com/docs/en/mcp) | 2026-11-25 |
 | 6 | The Claude API connector supports only tool calls | **Agrees** ("only tool calls are currently supported"). Whether it passes instructions is not stated: unverified | [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) | 2026-11-25 |
 | 7 | OpenAI docs are silent. Samples set `instructions` server-side | **Agrees** | [OpenAI MCP](https://developers.openai.com/api/docs/mcp) | 2026-11-25 |
-| 8 | Codex reads the field, advises 512 characters | **Unverified**, from a page summary that quotes: "Codex reads the MCP `instructions` field returned during initialization." and "Keep the first 512 characters self-contained so the most important guidance is available." | [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) | 2026-12-01 |
-| 9 | Gemini CLI appends server instructions to the system instructions | **Unverified**, from a page summary (page 'Last updated: Oct 6, 2026'). Cursor not checked: its docs URL redirected to another host | [Gemini CLI MCP servers](https://geminicli.com/docs/tools/mcp-server/) | 2026-12-01 |
+| 8 | Codex reads the field, advises 512 characters | **Unverified**, from a page summary that quotes: "Codex reads the MCP `instructions` field returned during initialization." and "Keep the first 512 characters self-contained so the most important guidance is available.". Verify before presenting | [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) | 2026-12-01 |
+| 9 | Gemini CLI appends server instructions to the system instructions | **Unverified**, from a page summary (page 'Last updated: Oct 6, 2026'). Cursor not checked: its docs URL redirected to another host. Verify before presenting | [Gemini CLI MCP servers](https://geminicli.com/docs/tools/mcp-server/) | 2026-12-01 |
 | 10 | VS Code states nothing on instructions | **Agrees**, by absence | [MCP developer guide](https://code.visualstudio.com/docs/copilot/guides/mcp-developer-guide) | 2026-11-25 |
 | 11 | Pi reads the field and uses the first line for deferred servers | **Agrees**, client source and docs | [pi-mcp client](https://github.com/earendil-works/pi/blob/main/packages/mcp/src/client.ts), [mcp.md](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md) | 2026-11-25 |
 | 12 | DeepSeek: no MCP in the API docs. Harness MCP unverified. Codewhale supports MCP | **Agrees**, by absence | [DeepSeek API docs](https://api-docs.deepseek.com), [Codewhale](https://github.com/codewhale-hq/Codewhale) | 2026-11-25 |
 | 13 | The lesson: most harnesses ignore or trim | **Agrees** in part | rows 5 to 12 | 2026-11-25 |
-| 14 | The cases in section 5, the consequences in section 6 and the placement reading | **Unverified**, my reasoning | | 2026-11-25 |
+| 14 | The cases in section 5, the consequences in section 6 and the placement reading | **Unverified**, my reasoning. Verify before presenting | | 2026-11-25 |
 
 ## Sources
 

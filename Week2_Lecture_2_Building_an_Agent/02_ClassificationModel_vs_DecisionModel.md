@@ -106,7 +106,7 @@ A classification model binds its labels at training and returns per-label scores
 | 4 | Zero-shot NLI takes labels at call time | **Agrees**. Scores sum to 1 unless `multi_label=True` | [HF pipelines](https://huggingface.co/docs/transformers/main_classes/pipelines), page read | 2026-11-18 |
 | 5 | `predict_proba` is a confidence only if calibrated | **Agrees** | [scikit-learn](https://scikit-learn.org/stable/modules/calibration.html), page read | 2026-11-18 |
 | 6 | Decision-1 supports abstention and five question types | **Agrees** | Catalog, page read | 2026-11-18 |
-| 7 | How Decision-1 and Jev produce their probabilities | **Unverified** | Not documented in the pages read | 2026-11-18 |
+| 7 | How Decision-1 and Jev produce their probabilities | **Unverified**. Verify before presenting | Not documented in the pages read | 2026-11-18 |
 
 ## Sources
 

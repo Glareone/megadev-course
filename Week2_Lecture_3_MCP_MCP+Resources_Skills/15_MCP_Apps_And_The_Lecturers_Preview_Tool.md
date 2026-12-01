@@ -139,9 +139,9 @@ flowchart LR
 | 11 | MCP-UI is standardized into MCP Apps | **Agrees** | [MCP-UI](https://mcpui.dev/) | 2026-11-23 |
 | 12 | A2UI is declarative JSON, native rendering, MCP Apps embedding on its roadmap | **Agrees**, repository README | [A2UI](https://github.com/google/A2UI) | 2026-11-23 |
 | 13 | AG-UI is not a generative UI specification | **Agrees** | [AG-UI](https://docs.ag-ui.com/concepts/generative-ui-specs.md) | 2026-11-23 |
-| 14 | Microsoft 365 Copilot renders MCP Apps | **Unverified**: the overview lists it. The Microsoft extensibility landing page (ms.date 2026-11-11, updated 2026-11-30) does not mention MCP Apps, and every support cell of its row in the MCP client matrix is empty in the fetched markdown | [Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/), [client matrix](https://modelcontextprotocol.io/extensions/client-matrix.md) | 2026-12-01 |
-| 15 | Claude Code renders MCP Apps | **Unverified**: the docs call UI resources "pages for a host application to render rather than content for Claude to read", leave them out of `@` suggestions and the resource list, and allow reading by URI. They do not say Claude Code renders them | [Claude Code MCP docs](https://code.claude.com/docs/en/mcp) | 2026-12-01 |
-| 16 | The options in section 7 | **Unverified**, my reasoning | | 2026-11-23 |
+| 14 | Microsoft 365 Copilot renders MCP Apps | **Unverified**: the overview lists it. The Microsoft extensibility landing page (ms.date 2026-11-11, updated 2026-11-30) does not mention MCP Apps, and every support cell of its row in the MCP client matrix is empty in the fetched markdown. Verify before presenting | [Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/), [client matrix](https://modelcontextprotocol.io/extensions/client-matrix.md) | 2026-12-01 |
+| 15 | Claude Code renders MCP Apps | **Unverified**: the docs call UI resources "pages for a host application to render rather than content for Claude to read", leave them out of `@` suggestions and the resource list, and allow reading by URI. They do not say Claude Code renders them. Verify before presenting | [Claude Code MCP docs](https://code.claude.com/docs/en/mcp) | 2026-12-01 |
+| 16 | The options in section 7 | **Unverified**, my reasoning. Verify before presenting | | 2026-11-23 |
 
 ## Sources
 

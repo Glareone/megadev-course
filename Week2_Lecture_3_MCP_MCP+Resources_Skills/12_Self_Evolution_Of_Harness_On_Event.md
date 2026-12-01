@@ -118,7 +118,7 @@ Every rule bets on a model weakness, and a new model can make the bet stale. The
 | 11 | LangChain trace, change, eval loop | **Agrees**, blog | [LangChain, 2026-11-03](https://www.langchain.com/blog/how-we-optimized-browser-use-for-deep-agents) | 2026-11-25 |
 | 12 | Hermes guardrails and phases | **Agrees** as the README's claim, code not read | [Hermes self-evolution](https://github.com/NousResearch/hermes-agent-self-evolution) | 2026-11-25 |
 | 13 | Letta Mods have no review gate. Manus rebuilt four times | **Agrees**, blogs | [Letta](https://www.letta.com/blog/introducing-mods/), [Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) | 2026-11-25 |
-| 14 | A Claude Code team statement on removing scaffolding. LangChain and Letta posts I was told of | **Unverified**, not found, not cited | searched 2026-11-25 | 2026-11-25 |
+| 14 | A Claude Code team statement on removing scaffolding. LangChain and Letta posts I was told of | **Unverified**, not found, not cited. Verify before presenting | searched 2026-11-25 | 2026-11-25 |
 
 ## Sources
 

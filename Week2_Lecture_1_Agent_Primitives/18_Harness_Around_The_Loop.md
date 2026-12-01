@@ -90,7 +90,7 @@ External events start a run, six hook points let code watch, change, block or qu
 |---|---|---|---|---|
 | 1 | A run can be woken by a user, schedule, event or parent agent | **Lecture-specific** | Figure 1. Triggers differ per harness: verify for the one I use | 2026-11-15 |
 | 2 | A hook can watch, change, block or queue work at each dot | **Agrees** for watch, change and block; queueing not found | [Claude Code hooks](https://code.claude.com/docs/en/hooks): hooks can block (exit code 2), change (`updatedInput`, `updatedToolOutput`) and watch (`watchPaths` on `SessionStart` feeding `FileChanged`). Queueing is not documented; a `defer` `permissionDecision` exists (page summary), which is not queuing | 2026-12-01 |
-| 3 | History records intent before its effect and the result after | **Unverified** | Figure 1 only. Compare LangGraph checkpointing, [14](14_Tool_Approval_Durable_Waits.md) | 2026-11-15 |
+| 3 | History records intent before its effect and the result after | **Unverified**. Verify before presenting | Figure 1 only. Compare LangGraph checkpointing, [14](14_Tool_Approval_Durable_Waits.md) | 2026-11-15 |
 | 4 | Subagents run the same loop with their own budget | **Differs** in part | Agent SDK budget includes subagents; no per-subagent wall-clock ([hosting](https://code.claude.com/docs/en/agent-sdk/hosting)) | 2026-11-15 |
 
 ## Sources

@@ -85,7 +85,7 @@ LangGraph is prepared well enough: the graph stays fixed and the model is chosen
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | After compile I cannot adjust the graph | **Unverified** as a rule: the page says nothing on immutability after compile | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api): "You must compile the graph before you invoke or stream it"; no statement on editing after compile; resumed runs use the graph compiled now | 2026-12-01 |
+| 1 | After compile I cannot adjust the graph | **Unverified** as a rule: the page says nothing on immutability after compile. Verify before presenting | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api): "You must compile the graph before you invoke or stream it"; no statement on editing after compile; resumed runs use the graph compiled now | 2026-12-01 |
 | 2 | The model can be replaced per call | **Differs** from my assumption | [Custom middleware](https://docs.langchain.com/oss/python/langchain/middleware/custom), [models](https://docs.langchain.com/oss/python/langchain/models): `wrap_model_call` with `request.override(model=...)`; configurable models | 2026-11-22 |
 | 3 | Runtime context can carry a model name | **Agrees** | Graph API page, `context_schema` | 2026-11-22 |
 | 4 | Deep Agents subagents can use their own model | **Agrees** | [Subagents](https://docs.langchain.com/oss/python/deepagents/subagents), last 8,000 characters unread. No `model` field on compiled subagents is my inference | 2026-11-22 |
@@ -93,9 +93,9 @@ LangGraph is prepared well enough: the graph stays fixed and the model is chosen
 | 6 | Aider's architect and editor split costs two requests | **Agrees** | [Aider modes](https://aider.chat/docs/usage/modes.html) | 2026-11-22 |
 | 7 | Foundry's model router: ML router, three modes, charges router input | **Agrees**: "a routing model, trained by Microsoft on billions of interactions, that judges how demanding each request is"; modes Balanced (default), Quality, Cost; "You pay a model router routing fee for each 1 million input tokens" | [Model router](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router) (ms.date 2026-11-18, updated 2026-11-19), page read | 2026-12-01 |
 | 8 | Foundry's model router gives up to 50% lower latency | **Unverified**: the figure was not checked on the page. Verify before presenting | [Model router](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router) | 2026-12-01 |
-| 9 | Routing is not widely used | **Unverified** | No adoption data found. Role-level use is documented (rows 5 to 7) | 2026-11-22 |
+| 9 | Routing is not widely used | **Unverified**. Verify before presenting | No adoption data found. Role-level use is documented (rows 5 to 7) | 2026-11-22 |
 | 10 | A primary and secondary model gives a noticeable efficiency gain; Arena "Max" is a router | **Lecture-specific** | S02E02 article. Arena Max not checked | 2026-11-22 |
-| 11 | Compiling a graph per task is cheap | **Unverified**: the graph-api page only says a graph must be compiled before invoke or stream, and says nothing on compile cost | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), page read | 2026-12-01 |
+| 11 | Compiling a graph per task is cheap | **Unverified**: the graph-api page only says a graph must be compiled before invoke or stream, and says nothing on compile cost. Verify before presenting | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), page read | 2026-12-01 |
 
 ## Sources
 

@@ -94,7 +94,7 @@ Each part of the loop is available: Pulse for a scheduled, memory-driven product
 | 5 | Reflexion 91% pass@1 against 80% | **Agrees** | [arXiv 2303.11366](https://arxiv.org/abs/2303.11366), abstract | 2026-11-22 |
 | 6 | Sleep-time compute: about 5× less compute, up to 13% and 18% | **Agrees** | [arXiv 2504.13171](https://arxiv.org/abs/2504.13171), abstract | 2026-11-22 |
 | 7 | Models struggle to self-correct without external feedback | **Agrees**, for reasoning tasks | [arXiv 2310.01798](https://arxiv.org/abs/2310.01798), abstract. Transfer to memory reflection **Unverified** | 2026-11-22 |
-| 8 | An agent that sets its own next wake-up is a widely adopted core loop | **Unverified** | Found as capability (Cloudflare, Claude Code), not as a published product loop | 2026-11-22 |
+| 8 | An agent that sets its own next wake-up is a widely adopted core loop | **Unverified**. Verify before presenting | Found as capability (Cloudflare, Claude Code), not as a published product loop | 2026-11-22 |
 | 9 | The design: schedule, journal, documents, reflection | **Lecture-specific** | S02E02 article, figure 14 | 2026-11-22 |
 
 ## Sources

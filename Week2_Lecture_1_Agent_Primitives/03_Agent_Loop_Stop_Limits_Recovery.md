@@ -68,7 +68,7 @@ The runtime enforces it and ends the run with a named result.
 | Claude Agent SDK | `max_turns`, `max_budget_usd` | None | `error_max_turns` or `error_max_budget_usd`, no final text |
 | LangGraph | `recursion_limit` | Python 10,007 super-steps (1.1.4+). The JS docs say 25 | `GraphRecursionError` |
 | Semantic Kernel | Max auto-invoke attempts, filter `Terminate` | Per connector, unverified | Auto-invocation stops |
-| Goose | `GOOSE_MAX_TURNS`, `GOOSE_SUBAGENT_MAX_TURNS` | 1000, 25 (unverified) | Stops and asks the user |
+| Goose | `GOOSE_MAX_TURNS`, `GOOSE_SUBAGENT_MAX_TURNS` | 1000; a subagent falls back to `GOOSE_MAX_TURNS`, then 1000 | Stops and asks the user |
 | Pi | None in `agent-loop.ts` | None | Caller or hook |
 
 - **Units differ.** Model turns, super-steps, turns per user input: a "limit of 25" is not portable.
@@ -120,15 +120,15 @@ The stop condition ends a correct run. A routing function with several exits, a 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
 | 1 | Pi's loop runs while tool calls exist | **Agrees**, with nuance | [agent-loop.ts](https://github.com/earendil-works/pi/blob/main/packages/agent/src/agent-loop.ts), full file read via fetch agent: `while (hasMoreToolCalls \|\| pendingMessages.length > 0)`; also `finishTurn`, `terminate`, error and abort exits | 2026-11-15 |
-| 2 | Goose uses the same loop | **Unverified** | Loop source not read. The [Goose README](https://github.com/aaif-goose/goose) does not describe the loop | 2026-12-01 |
+| 2 | Goose uses the same loop | **Unverified**. Verify before presenting | Loop source not read. The [Goose README](https://github.com/aaif-goose/goose) does not describe the loop | 2026-12-01 |
 | 3 | The loop ends when the model returns no tool calls | **Agrees** | [Agent SDK loop](https://code.claude.com/docs/en/agent-sdk/agent-loop) | 2026-11-15 |
 | 4 | Claude Code recovers from API errors | **Agrees** | [errors](https://code.claude.com/docs/en/errors), first 100,000 characters read | 2026-11-15 |
-| 5 | Codex recovers the same way | **Unverified** | [Codex config reference](https://learn.chatgpt.com/docs/config-file/config-reference), from a page summary: `model_providers.<id>.request_max_retries` default 4, `stream_max_retries` default 5. That the recovery layers match the three above is not documented | 2026-12-01 |
+| 5 | Codex recovers the same way | **Unverified**. Verify before presenting | [Codex config reference](https://learn.chatgpt.com/docs/config-file/config-reference), from a page summary: `model_providers.<id>.request_max_retries` default 4, `stream_max_retries` default 5. That the recovery layers match the three above is not documented | 2026-12-01 |
 | 6 | A step is one model call that may request several tools | **Agrees** (SDK), **Differs** (LangGraph) | Agent SDK loop page; LangGraph counts super-steps | 2026-11-15 |
 | 7 | `recursion_limit` default 10,007 since 1.1.4, `GraphRecursionError` | **Agrees** for Python, **Differs** in the JS docs | Source code `libs/langgraph/langgraph/_internal/_config.py`: `getenv("LANGGRAPH_DEFAULT_RECURSION_LIMIT", "10007")`, read in full. [Python graph API](https://docs.langchain.com/oss/python/langgraph/graph-api): 10,007 from 1.1.4, 10,000 for 1.0.6 to 1.1.3. [JS graph API](https://docs.langchain.com/oss/javascript/langgraph/graph-api): "The default is 25 super-steps", no version given. A default of 200 was not found in any source I read | 2026-11-15 |
 | 8 | Agent SDK has no default turn or budget cap | **Agrees** | Agent SDK loop page, table "Turns and budget" | 2026-11-15 |
-| 9 | Semantic Kernel default auto-invoke attempts is 128 | **Unverified** | Not found on the [function choice behaviors page](https://learn.microsoft.com/en-us/semantic-kernel/concepts/ai-services/chat-completion/function-calling/function-choice-behaviors) (updated 2026-05-26) nor the [filters page](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/filters), which confirms counters and `Terminate` | 2026-12-01 |
-| 10 | Goose `GOOSE_MAX_TURNS` 1000, subagent 25 | **Unverified** | [Goose env vars](https://block.github.io/goose/docs/guides/environment-variables) returned HTTP 404; the [Goose README](https://github.com/aaif-goose/goose) does not mention `GOOSE_MAX_TURNS`, a default of 1000 or a subagent limit of 25 | 2026-12-01 |
+| 9 | Semantic Kernel default auto-invoke attempts is 128 | **Unverified**. Verify before presenting | Not found on the [function choice behaviors page](https://learn.microsoft.com/en-us/semantic-kernel/concepts/ai-services/chat-completion/function-calling/function-choice-behaviors) (updated 2026-05-26) nor the [filters page](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/filters), which confirms counters and `Terminate` | 2026-12-01 |
+| 10 | Goose `GOOSE_MAX_TURNS` defaults to 1000, and a subagent limit falls back to `GOOSE_MAX_TURNS`, then 1000 (not 25) | **Agrees** for the default and the fallback, **Differs** from "subagent 25": 25 appears only in examples | [Goose environment variables](https://goose-docs.ai/docs/guides/environment-variables): `GOOSE_SUBAGENT_MAX_TURNS` "Falls back to `GOOSE_MAX_TURNS`, then 1000". [Subagents](https://goose-docs.ai/docs/guides/context-engineering/subagents): precedence is the delegate call, the child recipe, `GOOSE_SUBAGENT_MAX_TURNS`, `GOOSE_MAX_TURNS`, then 1000 | 2026-12-01 |
 | 11 | Retry only before a tool call completed | **Agrees** | Claude Code errors page | 2026-11-15 |
 | 12 | A parent cap bounds a multi-agent run | **Differs** | Budget includes subagents; no per-subagent wall-clock ([hosting](https://code.claude.com/docs/en/agent-sdk/hosting)) | 2026-11-15 |
 | 13 | The loop is a yes-or-no check | **Differs**, simplification | [quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart), [graph API](https://docs.langchain.com/oss/python/langgraph/graph-api): routing returns a node, `END`, a list or `Send` | 2026-11-15 |
@@ -139,6 +139,6 @@ The stop condition ends a correct run. A routing function with several exits, a 
 - S02E01 article figures 2, 3, 5, 6; transcript step-limit and trace segments.
 - [Pi agent-loop.ts](https://github.com/earendil-works/pi/blob/main/packages/agent/src/agent-loop.ts) · [Agent SDK loop](https://code.claude.com/docs/en/agent-sdk/agent-loop) · [errors](https://code.claude.com/docs/en/errors) · [hosting](https://code.claude.com/docs/en/agent-sdk/hosting)
 - [LangGraph graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) · [fault tolerance](https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
-- [Semantic Kernel filters](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/filters) · [Goose env vars](https://block.github.io/goose/docs/guides/environment-variables)
+- [Semantic Kernel filters](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/filters) · [Goose environment variables](https://goose-docs.ai/docs/guides/environment-variables)
 - [loop-error-recovery example](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/loop-error-recovery) (`recovery.ts`, `index.ts`, README)
 - My own reasoning: the three recovery layers, the idempotency rule, the units warning.

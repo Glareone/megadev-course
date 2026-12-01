@@ -102,7 +102,7 @@ Evicting old tool results to a store with a reference is used by Manus, Anthropi
 | 5 | Masking halves cost and matches summarization's solve rate on SWE-bench Verified; hybrid saves 7% and 11% | **Agrees** | [arXiv 2508.21433](https://arxiv.org/abs/2508.21433), abstract. Figures such as "84% of a turn" come from a search summary: **Unverified** | 2026-11-22 |
 | 6 | MemGPT manages context and external memory tiers | **Agrees** | [arXiv 2310.08560](https://arxiv.org/abs/2310.08560), abstract only | 2026-11-22 |
 | 7 | "I am not sure anyone on the market uses it" | **Differs** | Rows 1 to 4 | 2026-11-22 |
-| 8 | The payback arithmetic and thresholds | **Unverified** | My reasoning with the note 24 ratios | 2026-11-22 |
+| 8 | The payback arithmetic and thresholds | **Unverified**. Verify before presenting | My reasoning with the note 24 ratios | 2026-11-22 |
 
 ## Sources
 

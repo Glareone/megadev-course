@@ -110,7 +110,7 @@ Vendors converge on descriptions, typed schemas, enums, actionable errors, bound
 | 5 | New-hire description, unambiguous names, concise or detailed format, 25,000-token cap, actionable errors | **Agrees** | [Anthropic: writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents), fetch summary | 2026-11-22 |
 | 6 | Tool-retrieval agents match or beat browser agents; GPT-5 with retrieval is near ground-truth tools | **Agrees** | [arXiv 2510.19286](https://arxiv.org/abs/2510.19286), abstract only | 2026-11-22 |
 | 7 | Generic query tools suit exploration and cost more on repeated tasks | **Unverified** | Search summary of cloud-vendor and Elastic blogs. The [AWS MCP tool design post](https://aws.amazon.com/blogs/machine-learning/mcp-tool-design-practical-approaches-and-tradeoffs/) returned no article text. Verify before presenting | 2026-11-22 |
-| 8 | OData or GraphQL against curated tools | **Unverified**, not found | One search, no direct comparison | 2026-11-22 |
+| 8 | OData or GraphQL against curated tools | **Unverified**, not found. Verify before presenting | One search, no direct comparison | 2026-11-22 |
 | 9 | An agent can make its own tools if I give guidance and ways to test names, descriptions, schemas and output | **Lecture-specific** | S02E02 article. Anthropic's advice to evaluate tools is consistent with it | 2026-11-22 |
 | 10 | Strict mode constrains tool inputs to the schema; it limits keywords and compiles a grammar on first use | **Agrees** | [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), read to 100,000 of 112,853 characters | 2026-11-22 |
 | 11 | OpenAI custom tools constrain free-form text with a Lark or regex grammar, and output can still be semantically wrong | **Agrees**; full conformance **Unverified** | [Cookbook](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_new_params_and_tools), fetch summary. A community thread disputes strict conformance | 2026-11-22 |
@@ -119,7 +119,7 @@ Vendors converge on descriptions, typed schemas, enums, actionable errors, bound
 | 14 | Pydantic AI returns validation errors to the model, counts retries per tool (default 1), hides tools per step | **Agrees** | [Pydantic AI tools](https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/), last 9,014 characters unread | 2026-11-22 |
 | 15 | Five parameter-failure categories; mitigations: standard return formats, better error feedback, parameter consistency | **Agrees** | [arXiv 2507.15296](https://arxiv.org/abs/2507.15296), abstract | 2026-11-22 |
 | 16 | A framework generated 2,400+ test cases for enterprise APIs as tools, with an error taxonomy | **Agrees** | [arXiv 2504.15546](https://arxiv.org/abs/2504.15546), abstract | 2026-11-22 |
-| 17 | Extra run time is about `n × f × t`; a structured filter avoids OData syntax errors | **Unverified** | My reasoning | 2026-11-22 |
+| 17 | Extra run time is about `n × f × t`; a structured filter avoids OData syntax errors | **Unverified**. Verify before presenting | My reasoning | 2026-11-22 |
 
 ## Sources
 

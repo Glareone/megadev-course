@@ -101,8 +101,8 @@ Normalize in code, repair once with a small model, re-ask last, and cap every le
 | 6 | LangChain `ToolRetryMiddleware` retries failed tool calls (default 2) | **Agrees**; for invalid arguments **Unverified** | [Built-in middleware](https://docs.langchain.com/oss/python/langchain/middleware/built-in) | 2026-11-22 |
 | 7 | Post-execution reflection with RAG repairs kubectl calls, 36% more likely to answer correctly on average | **Agrees**, for kubectl only | [arXiv 2510.17874](https://arxiv.org/abs/2510.17874), abstract | 2026-11-22 |
 | 8 | Structured Reflection (2509.18847) trains an agent to diagnose a failed tool call and propose a corrected call | **Agrees** from the abstract: "Failure Makes the Agent Stronger: Enhancing Accuracy through Structured Reflection for Reliable Tool Interactions" (Su et al., submitted 23 Sep 2025, v3 15 Apr 2026) turns "the path from error to repair into an explicit, controllable, and trainable action"; it reports large gains on BFCL v3 and Tool-Reflection-Bench with no numbers in the abstract | [arXiv 2509.18847](https://arxiv.org/abs/2509.18847), abstract read | 2026-12-01 |
-| 9 | Invocation Refiner (ACL Findings 2026) | **Unverified**: not found (the ACL Anthology front page was read in part, no match) | [ACL Anthology](https://aclanthology.org/) | 2026-12-01 |
-| 10 | Which classes are safe to repair | **Unverified** | My reasoning | 2026-11-22 |
+| 9 | Invocation Refiner (ACL Findings 2026) | **Unverified**: not found (the ACL Anthology front page was read in part, no match). Verify before presenting | [ACL Anthology](https://aclanthology.org/) | 2026-12-01 |
+| 10 | Which classes are safe to repair | **Unverified**. Verify before presenting | My reasoning | 2026-11-22 |
 | 11 | My error rate is about 1 to 1.5% with the skill and 3 to 5% without | **Own measurement** | My taxonomy, reported by me; method and sample size not recorded in this note | 2026-11-22 |
 
 ## Sources

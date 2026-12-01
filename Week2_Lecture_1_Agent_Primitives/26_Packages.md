@@ -80,9 +80,9 @@ Mapping to my frameworks is my inference and not verified: a package is close to
 | 1 | Agents can save their own code for reuse and combine it with other capabilities | **Agrees** | [Anthropic: code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp), fetched page, quotes in section 3 | 2026-11-15 |
 | 2 | Skills hold scripts the agent reuses | **Agrees** | [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), read in full | 2026-11-15 |
 | 3 | Tested saved code is the right gate | **Agrees** with Voyager | [Voyager](https://arxiv.org/abs/2305.16291): commit only after self-verification; removing it cost 73% of discovered items. Method read in the paper HTML (first 40k of 150k characters verbatim) | 2026-11-15 |
-| 4 | An agent may author and save its own skill | **Unverified** | Skills docs describe human authoring; the Anthropic post shows the pattern in an example only | 2026-11-15 |
+| 4 | An agent may author and save its own skill | **Unverified**. Verify before presenting | Skills docs describe human authoring; the Anthropic post shows the pattern in an example only | 2026-11-15 |
 | 5 | "Package" and "value store" as named terms | **Lecture-specific** | Neither term is in the vendor pages I read | 2026-11-15 |
-| 6 | Mapping to LangChain tools, SK plugins and LangGraph Store | **Unverified**, my inference | Not checked against their docs | 2026-11-15 |
+| 6 | Mapping to LangChain tools, SK plugins and LangGraph Store | **Unverified**, my inference. Verify before presenting | Not checked against their docs | 2026-11-15 |
 
 ## Sources
 

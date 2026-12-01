@@ -114,7 +114,7 @@ pi-durable is a small, explicit design for crash recovery and long waits: commit
 | 6 | One writer per storage; a second process is read-only | **Agrees** | Same README | 2026-11-22 |
 | 7 | Backends and SQLite durability on power loss | **Agrees** | Same README | 2026-11-22 |
 | 8 | Experimental, API changes without notice, MIT | **Agrees** | Same README | 2026-11-22 |
-| 9 | Internals beyond the README (`tasks.ts`, `storage`, `docs/spec.md`) | **Unverified** | Not read. The chord README does not mention pi-durable | 2026-11-22 |
+| 9 | Internals beyond the README (`tasks.ts`, `storage`, `docs/spec.md`) | **Unverified**. Verify before presenting | Not read. The chord README does not mention pi-durable | 2026-11-22 |
 | 10 | It recovers from nearly any failure and pauses as long as needed | **Differs** in strength | S02E02 article against the limits above | 2026-11-22 |
 
 ## Sources

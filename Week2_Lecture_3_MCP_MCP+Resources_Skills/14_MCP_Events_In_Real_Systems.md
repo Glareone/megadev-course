@@ -136,9 +136,9 @@ Agents woken by events are already normal, and the work is the same everywhere: 
 | 11 | Standard Webhooks: signing, `webhook-id` as idempotency key, retry schedule, 15 to 30 second timeout. At-least-once not stated | **Agrees** | [Standard Webhooks](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md) | 2026-11-25 |
 | 12 | CloudEvents describes the envelope only | **Agrees** | [CloudEvents](https://cloudevents.io) | 2026-11-25 |
 | 13 | None of the pages read has discovery, per-principal subscriptions, replay or three modes | **Agrees**, by absence | rows 1 to 12 | 2026-11-25 |
-| 14 | Codex automations, the Copilot coding agent, AgentCore, Gemini Enterprise, LangGraph cron docs | **Unverified**, not covered | | 2026-11-25 |
+| 14 | Codex automations, the Copilot coding agent, AgentCore, Gemini Enterprise, LangGraph cron docs | **Unverified**, not covered. Verify before presenting | | 2026-11-25 |
 | 15 | A webhook endpoint should not return 2xx until the event is durably persisted or forwarded. A 2xx means the sender need not retry, and non-2xx is retried with backoff | **Agrees** from the Beta spec summary and the sketch, verify before presenting | [events spec](https://github.com/modelcontextprotocol/ext-events/blob/main/specification/beta/events/events.mdx), [design sketch](https://github.com/modelcontextprotocol/experimental-ext-triggers-events/blob/main/docs/design-sketch-proposal.md) | 2026-11-25 |
-| 16 | The use cases, the architecture and the build order | **Unverified**, my reasoning | | 2026-11-25 |
+| 16 | The use cases, the architecture and the build order | **Unverified**, my reasoning. Verify before presenting | | 2026-11-25 |
 
 ## Sources
 

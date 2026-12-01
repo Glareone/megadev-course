@@ -92,7 +92,7 @@ Engagement events can steer the agent, but the sources that work on proactive ag
 | 2 | Ambient agents act on an event stream; notify, question and review are the human-in-the-loop patterns; no interrupt-frequency guidance | **Agrees** | [LangChain](https://www.langchain.com/blog/introducing-ambient-agents), fetch summary | 2026-11-22 |
 | 3 | A reward model trained on accept or reject labels, 6,790 events, F1 66.47% | **Agrees** | [arXiv 2410.12361](https://arxiv.org/abs/2410.12361), abstract | 2026-11-22 |
 | 4 | Apple Mail Privacy Protection makes email opens unreliable | **Agrees**, vendor sources | Search summary of Bird, Postmark, Mailchimp and others. Verify against Apple's documentation | 2026-11-22 |
-| 5 | A floor prevents a silence spiral; aggregates beat raw events | **Unverified** | My reasoning | 2026-11-22 |
+| 5 | A floor prevents a silence spiral; aggregates beat raw events | **Unverified**. Verify before presenting | My reasoning | 2026-11-22 |
 
 ## Sources
 

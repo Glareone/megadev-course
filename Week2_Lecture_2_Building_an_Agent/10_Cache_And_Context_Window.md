@@ -127,10 +127,10 @@ Fixed blocks first, environment state in an initial developer message, only chan
 | 3 | From GPT-6.2, top-level `instructions` are billed at the uncached rate | **Agrees**; applies to GPT-6-luna: **Unverified** | Same page | 2026-11-22 |
 | 4 | Anthropic's system prompt is top-level; no developer role is documented | **Agrees** | [Messages reference](https://platform.claude.com/docs/en/api/messages/create), read to 100,000 of 150,405 characters. Behavior of an in-array `system` role is unverified | 2026-11-22 |
 | 5 | A mid-turn message appended after the cached part keeps the prefix | **Agrees**, by the prefix rule | Lecture claim, my reasoning from note 24 | 2026-11-22 |
-| 6 | An edit of Notes inside the system prompt breaks the cache from that point | **Unverified** in practice | My reasoning from the prefix rule | 2026-11-22 |
+| 6 | An edit of Notes inside the system prompt breaks the cache from that point | **Unverified** in practice. Verify before presenting | My reasoning from the prefix rule | 2026-11-22 |
 | 7 | Append rather than rewrite; truncation, summarization and compaction can reset reuse; developer messages after the first block are not automatic lookup boundaries | **Agrees** | [OpenAI prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching), fetch summary | 2026-11-22 |
 | 8 | `add_messages` updates existing messages by ID; the trimming example keeps the first message and a few recent ones; no mention of cache | **Agrees** | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), [short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory), fetch summaries | 2026-11-22 |
-| 9 | Small prompt fixes cut TTFT drastically | **Unverified** | My hypothesis. Depends on the prefill share of TTFT | 2026-11-22 |
+| 9 | Small prompt fixes cut TTFT drastically | **Unverified**. Verify before presenting | My hypothesis. Depends on the prefill share of TTFT | 2026-11-22 |
 | 10 | Stable prefix, append-only context, tools masked not removed | **Agrees** | [Manus blog](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus), fetch summary. A vendor's own account | 2026-11-22 |
 
 ## Sources

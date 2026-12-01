@@ -85,9 +85,9 @@ The secondary sources describe a design that my existing notes already cover alm
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | The talk is 45 minutes, by Lee Robinson, for Stanford CS146S, with six chapters | **Unverified** | [Digg](https://digg.com/ai/vra86c5o) quoting the speaker's post, [Lifeboat](https://lifeboat.com/blog/2026/10/stanford-cs146s-how-always-on-agents-work). The X post returned HTTP 402. Course site (https://cs146s.stanford.edu) unreachable on 2026-12-01 (DNS error), no transcript | 2026-12-01 |
-| 2 | Architecture, state, triggers, context practices, sub-agents, safeguards as in section 3 | **Unverified** | [YouTubeSummary](https://youtubesummary.com/summary/L1OBRtfPS34), AI-generated, and [tianpan.co](https://tianpan.co/notes/2026-10-21-designing-always-on-agent) | 2026-11-22 |
-| 3 | The talk names Temporal and Firecracker | **Unverified**, sources disagree | Same two pages. Course site unreachable on 2026-12-01 (DNS error), no transcript | 2026-12-01 |
+| 1 | The talk is 45 minutes, by Lee Robinson, for Stanford CS146S, with six chapters | **Unverified**. Verify before presenting | [Digg](https://digg.com/ai/vra86c5o) quoting the speaker's post, [Lifeboat](https://lifeboat.com/blog/2026/10/stanford-cs146s-how-always-on-agents-work). The X post returned HTTP 402. Course site (https://cs146s.stanford.edu) unreachable on 2026-12-01 (DNS error), no transcript | 2026-12-01 |
+| 2 | Architecture, state, triggers, context practices, sub-agents, safeguards as in section 3 | **Unverified**. Verify before presenting | [YouTubeSummary](https://youtubesummary.com/summary/L1OBRtfPS34), AI-generated, and [tianpan.co](https://tianpan.co/notes/2026-10-21-designing-always-on-agent) | 2026-11-22 |
+| 3 | The talk names Temporal and Firecracker | **Unverified**, sources disagree. Verify before presenting | Same two pages. Course site unreachable on 2026-12-01 (DNS error), no transcript | 2026-12-01 |
 | 4 | My notes cover the listed points | **Agrees** | The notes linked in section 3 | 2026-11-22 |
 
 ## Sources

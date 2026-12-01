@@ -139,9 +139,9 @@ Hints in a tool result are hypermedia controls for an agent. They pay when the n
 | 8 | 10-run test: 0.0 against 3.5 errors, 0.0 against 0.1 | **Agrees** as reported, self-designed, one cheap model | [Ganz, 2026-04-04](https://thecout.com/blog/mcptooling/) | 2026-11-25 |
 | 9 | `hateoas-agent` shows only valid actions and has no benchmarks | **Agrees** | [hateoas-agent](https://github.com/coloradored13/hateoas-agent) | 2026-11-25 |
 | 10 | HATEOAS gives allowed actions, not which makes sense | **Agrees** as one commentator's argument | [DEV article](https://dev.to/sreeni5018/stop-sending-every-decision-to-an-llm-code-vs-jev-vs-claude-32e4) | 2026-11-25 |
-| 11 | The hype claim that HATEOAS solves tool selection. Two Medium posts on patterns and tool bloat | **Unverified**, opinion only. The Medium posts were not read (HTTP 403) | [Nordic APIs](https://nordicapis.com/hateoas-the-api-design-style-that-was-waiting-for-ai/) | 2026-11-25 |
+| 11 | The hype claim that HATEOAS solves tool selection. Two Medium posts on patterns and tool bloat | **Unverified**, opinion only. The Medium posts were not read (HTTP 403). Verify before presenting | [Nordic APIs](https://nordicapis.com/hateoas-the-api-design-style-that-was-waiting-for-ai/) | 2026-11-25 |
 | 12 | MCP tool results can carry `resource_link` content, not guaranteed to be listed. List results page with `nextCursor`, and an empty string is a valid cursor | **Agrees** | [Tools spec, Resource Links](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#resource-links), [Pagination](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/pagination) | 2026-11-25 |
-| 13 | The case table, the `actions` list and the layering | **Unverified**, my reasoning | | 2026-11-25 |
+| 13 | The case table, the `actions` list and the layering | **Unverified**, my reasoning. Verify before presenting | | 2026-11-25 |
 
 ## Sources
 

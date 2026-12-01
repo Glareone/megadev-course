@@ -36,7 +36,7 @@ flowchart LR
 | Part of a step | Does a cache hit shorten it? | What does |
 |---|---|---|
 | Network and queue | No | Region, tier |
-| Prefill | Yes, in proportion to the uncached share (my reading of vLLM) | Cache hit rate, shorter input |
+| Prefill | Fewer tokens are computed when the stored KV is reused. vLLM says prefix caching saves only the prefill phase and does not claim time in proportion to the uncached share, so I measure latency. A cached-rate charge alone does not guarantee reuse or lower latency (OpenAI) | Cache hit rate, shorter input |
 | Reasoning before the first visible text | No | Reasoning effort |
 | Decode | No | Shorter output, faster model or tier |
 | Tool calls | No | Parallel calls, smaller results, closer servers |
@@ -52,12 +52,14 @@ Source: S02E02 article, figure 2. For the cache, the red "loaded next run" path 
 
 Input cost per token against an uncached token is `hit × r + (1 − hit)`, with `r` the cached-read price ratio. I use `r = 0.1`: on the OpenAI pricing page GPT-6-luna lists input $0.10 and cached input $0.01. Other models differ: 0.05× on GPT-6.2 Astra and Sol and on GPT-6.1 Sol and Terra, per the [prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching). Cache-write premiums, output and reasoning tokens are not in the numbers.
 
-| Hit rate | Uncached share | Input cost vs uncached | Against my 89% | Against my 75% |
+| Hit rate | Uncached share | Input cost vs uncached, no cache-write charge | Against my 89% | Against my 75% |
 |---|---|---|---|---|
 | 75% | 25% | 0.325 | - | - |
 | 89% | 11% | 0.199 | - | -39% |
 | 95% | 5% | 0.145 | -27% | -55% |
 | 99% | 1% | 0.109 | -45% | -66% |
+
+This table is the no-write scenario. If every uncached token is written to the cache, the cost is `hit × r + (1 − hit) × w`, with `w` the write multiplier. At `w = 1.25` (30m) the four rows cost 0.388, 0.227, 0.158 and 0.112, so 95% against 89% saves 30%. At `w = 2.5` (12h) they cost 0.700, 0.364, 0.220 and 0.124, so it saves 40%. A write policy changes the level more than the hit rate does: 89% with 12h writes (0.364) costs more than 89% with none (0.199), and 95% with 12h writes (0.220) costs more than 89% with none, so I compare hit rates under the same write policy (OpenAI charges writes only on GPT-5.6 and later, [W2L1 24](../Week2_Lecture_1_Agent_Primitives/24_KV_Cache_And_Prompt_Caching.md)).
 
 The uncached share is what prefill has to compute: 25% to 5% is 5× fewer tokens, 11% to 1% is 11× fewer. Whether that shows in TTFT depends on how much of my TTFT is prefill, which I have not measured.
 
@@ -131,7 +133,7 @@ A 95-99% hit rate cuts the uncached input to 1-5% and the input cost by about ha
 | 3 | TTFT is measured to the first non-empty text delta; a long, new input delays it | **Agrees** | [OpenAI latency optimization](https://developers.openai.com/api/docs/guides/latency-optimization), fetch summary | 2026-11-22 |
 | 4 | First visible text depends on reasoning or tool work before it | **Agrees** | Same page | 2026-11-22 |
 | 5 | Reasoning tokens are in `output_tokens_details.reasoning_tokens` and billed as output | **Agrees** | [OpenAI reasoning guide](https://developers.openai.com/api/docs/guides/reasoning), fetch summary. No latency figure given | 2026-11-22 |
-| 6 | A cache hit shortens prefill only | **Agrees** | [OpenAI pricing](https://developers.openai.com/api/docs/pricing) · [OpenTelemetry GenAI conventions](https://github.com/open-telemetry/semantic-conventions-genai) · [vLLM prefix caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/), read 2026-11-15, see note 24 | 2026-11-22 |
+| 6 | A cache hit shortens prefill only, and being billed the cached rate does not guarantee it | **Agrees** | [vLLM prefix caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/), read 2026-11-15, see note 24. [OpenAI prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching): "It does not guarantee that every request reuses stored KV tensors or has lower latency." So I keep measuring latency | 2026-12-01 |
 | 7 | Fast and Ultrafast modes carry a premium | **Agrees**, availability unverified | OpenAI latency guide. Not checked for GPT-6-luna | 2026-11-22 |
 | 8 | OpenTelemetry GenAI metrics define time-to-first-token and per-token time | **Unverified** | The [OpenTelemetry metrics page](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-metrics/) only says the GenAI conventions moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai), whose metrics were not read. Verify before presenting | 2026-12-01 |
 

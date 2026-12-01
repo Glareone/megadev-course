@@ -2,7 +2,7 @@
 
 > The system prompt and the tools describe the agent and stay fixed; developer messages describe its environment, with the full state once at the start and only the changes during the turn, appended after the cached part. That keeps the prefix intact, but the editable Notes block inside the system prompt, the personalized top blocks and the provider's role rules can each break the cache unless I handle them on purpose.
 
-Related: [09 Cache hit rate and P90](09_Cache_Hit_Rate_And_P90_Latency.md) · [W2L1 24 Prompt caching](../Week2_Lecture_1_Agent_Primitives/24_KV_Cache_And_Prompt_Caching.md) · [W2L1 06 Context window and compaction](../Week2_Lecture_1_Agent_Primitives/06_Context_Window_And_Compaction.md) · [16 Memory-centric approach with events](16_Memory_Centric_Approach_With_Events.md) · [14 Execution flows](14_Execution_Flows_Skill_Tool_Or_Workflow.md) · [13 LLM adapters and gateway](13_LLM_Adapters_And_Gateway.md) · [11 Model routing in LangGraph](11_Model_Routing_In_LangGraph.md)
+Related: [09 Cache hit rate and P90](09_Cache_Hit_Rate_And_P90_Latency.md) · [W2L1 24 Prompt caching](../Week2_Lecture_1_Agent_Primitives/24_KV_Cache_And_Prompt_Caching.md) · [W2L1 06 Context window and compaction](../Week2_Lecture_1_Agent_Primitives/06_Context_Window_And_Compaction.md) · [16 Memory-centric approach with events](16_Memory_Centric_Approach_With_Events.md) · [14 Execution flows](14_Execution_Flows_Skill_Tool_Or_Workflow.md) · [13 LLM adapters and gateway](13_LLM_Adapters_And_Gateway.md) · [11 Model routing in LangGraph](11_Model_Routing_In_LangGraph.md) · [W2L1 27 My prompt layout: tagged chapters](../Week2_Lecture_1_Agent_Primitives/27_Prompt_Layout_Tagged_Chapters.md)
 
 Source: S02E02 article, "Context management" (figure 13). OpenAI's text-generation guide and Anthropic's Messages reference read on 2026-11-22 through fetch summaries. The cache mechanics are in [W2L1 24](../Week2_Lecture_1_Agent_Primitives/24_KV_Cache_And_Prompt_Caching.md). See [Fact-check](#fact-check).
 
@@ -127,10 +127,10 @@ Fixed blocks first, environment state in an initial developer message, only chan
 | 3 | From GPT-6.2, top-level `instructions` are billed at the uncached rate | **Agrees**; applies to GPT-6-luna: **Unverified** | Same page | 2026-11-22 |
 | 4 | Anthropic's system prompt is top-level; no developer role is documented | **Agrees** | [Messages reference](https://platform.claude.com/docs/en/api/messages/create), read to 100,000 of 150,405 characters. Behavior of an in-array `system` role is unverified | 2026-11-22 |
 | 5 | A mid-turn message appended after the cached part keeps the prefix | **Agrees**, by the prefix rule | Lecture claim, my reasoning from note 24 | 2026-11-22 |
-| 6 | An edit of Notes inside the system prompt breaks the cache from that point | **Unverified** in practice | My reasoning from the prefix rule | 2026-11-22 |
+| 6 | An edit of Notes inside the system prompt breaks the cache from that point | **Unverified** in practice. Verify before presenting | My reasoning from the prefix rule | 2026-11-22 |
 | 7 | Append rather than rewrite; truncation, summarization and compaction can reset reuse; developer messages after the first block are not automatic lookup boundaries | **Agrees** | [OpenAI prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching), fetch summary | 2026-11-22 |
 | 8 | `add_messages` updates existing messages by ID; the trimming example keeps the first message and a few recent ones; no mention of cache | **Agrees** | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), [short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory), fetch summaries | 2026-11-22 |
-| 9 | Small prompt fixes cut TTFT drastically | **Unverified** | My hypothesis. Depends on the prefill share of TTFT | 2026-11-22 |
+| 9 | Small prompt fixes cut TTFT drastically | **Unverified**. Verify before presenting | My hypothesis. Depends on the prefill share of TTFT | 2026-11-22 |
 | 10 | Stable prefix, append-only context, tools masked not removed | **Agrees** | [Manus blog](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus), fetch summary. A vendor's own account | 2026-11-22 |
 
 ## Sources

@@ -130,7 +130,7 @@ Hints in a tool result are hypermedia controls for an agent. They pay when the n
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
 | 1 | The server has five batch tools and results with `_msg` and structured data. No `hints` or `api` found | **Agrees** in the files read | [Spotify MCP server](https://github.com/iceener/spotify-streamable-mcp-server) | 2026-11-25 |
-| 2 | Playback is verified by reading state back up to five times | **Agrees** | repository `docs/playback.md` | 2026-11-25 |
+| 2 | Playback is verified by reading state back up to five times | **Agrees** | [`docs/playback.md`](https://github.com/iceener/spotify-streamable-mcp-server/blob/main/docs/playback.md) in the repository | 2026-11-25 |
 | 3 | Fielding's rules on entry and transitions | **Agrees**, the post's first part verbatim | [Fielding, 2008](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven) | 2026-11-25 |
 | 4 | Level 3 hypermedia controls tell us what we can do next | **Agrees** | [Fowler, 2010](https://martinfowler.com/articles/richardsonMaturityModel.html) | 2026-11-25 |
 | 5 | Siren links and actions | **Agrees** | [Siren](https://github.com/kevinswiber/siren) | 2026-11-25 |
@@ -139,9 +139,9 @@ Hints in a tool result are hypermedia controls for an agent. They pay when the n
 | 8 | 10-run test: 0.0 against 3.5 errors, 0.0 against 0.1 | **Agrees** as reported, self-designed, one cheap model | [Ganz, 2026-04-04](https://thecout.com/blog/mcptooling/) | 2026-11-25 |
 | 9 | `hateoas-agent` shows only valid actions and has no benchmarks | **Agrees** | [hateoas-agent](https://github.com/coloradored13/hateoas-agent) | 2026-11-25 |
 | 10 | HATEOAS gives allowed actions, not which makes sense | **Agrees** as one commentator's argument | [DEV article](https://dev.to/sreeni5018/stop-sending-every-decision-to-an-llm-code-vs-jev-vs-claude-32e4) | 2026-11-25 |
-| 11 | The hype claim that HATEOAS solves tool selection. Two Medium posts on patterns and tool bloat | **Unverified**, opinion only. The Medium posts were not read (HTTP 403) | [Nordic APIs](https://nordicapis.com/hateoas-the-api-design-style-that-was-waiting-for-ai/) | 2026-11-25 |
+| 11 | The hype claim that HATEOAS solves tool selection. Two Medium posts on patterns and tool bloat | **Unverified**, opinion only. The Medium posts were not read (HTTP 403). Verify before presenting | [Nordic APIs](https://nordicapis.com/hateoas-the-api-design-style-that-was-waiting-for-ai/) | 2026-11-25 |
 | 12 | MCP tool results can carry `resource_link` content, not guaranteed to be listed. List results page with `nextCursor`, and an empty string is a valid cursor | **Agrees** | [Tools spec, Resource Links](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#resource-links), [Pagination](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/pagination) | 2026-11-25 |
-| 13 | The case table, the `actions` list and the layering | **Unverified**, my reasoning | | 2026-11-25 |
+| 13 | The case table, the `actions` list and the layering | **Unverified**, my reasoning. Verify before presenting | | 2026-11-25 |
 
 ## Sources
 

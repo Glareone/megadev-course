@@ -131,7 +131,7 @@ The wall always comes from a provider, and the framework decides where it plugs 
 | 7 | ADK takes `code_executor` on the agent | **Agrees**, from the docs snippet | [GKE executor](https://adk.dev/integrations/gke-code-executor/) | 2026-11-23 |
 | 8 | OpenAI chooses the sandbox client in `SandboxRunConfig` | **Agrees** | [Sandbox agents](https://openai.github.io/openai-agents-python/sandbox_agents/) | 2026-11-23 |
 | 9 | smolagents selects the remote executor with `executor_type` | **Agrees** | [smolagents](https://huggingface.co/docs/smolagents/tutorials/secure_code_execution) | 2026-11-23 |
-| 10 | The two LangGraph placements and the key advice for executors | **Unverified**, my reasoning | | 2026-11-23 |
+| 10 | The two LangGraph placements and the key advice for executors | **Unverified**, my reasoning. Verify before presenting | | 2026-11-23 |
 
 ## Sources
 

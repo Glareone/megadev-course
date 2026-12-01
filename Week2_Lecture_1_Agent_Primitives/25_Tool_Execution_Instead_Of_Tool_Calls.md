@@ -108,7 +108,7 @@ Read a range with read_range(rpt_91, offset, limit) or pass rpt_91 to mail.send(
 
 ## Summary
 
-Code mode replaces round trips with one script and keeps intermediate results out of the thread. Large results are stored and read by handle in chunks, which binds memory to context. Vendors and Pi support it, DeepSeek's official docs show function calling and deferred tool loading, but no programmatic tool calling. I measure it against plain calls before I adopt it, and keep writes and approvals as direct calls.
+Code mode replaces round trips with one script and keeps intermediate results out of the thread. Large results are stored and read by handle in chunks, which binds memory to context. Vendors and Pi support it, DeepSeek's official docs show function calling and deferred tool loading, and I found no programmatic tool calling in its tool-calls guide or main docs page (verify before presenting). I measure it against plain calls before I adopt it, and keep writes and approvals as direct calls.
 
 ## Open questions
 
@@ -125,10 +125,11 @@ Code mode replaces round trips with one script and keeps intermediate results ou
 | 4 | Pi has code mode | **Agrees** | [Pi README](https://github.com/earendil-works/pi/blob/main/packages/agent/README.md): `pi-codemode`. Sandbox details in Lecture 2 note 12 | 2026-11-15 |
 | 5 | Pi executes a batch in parallel by default | **Agrees** | `types.ts`: `Default: "parallel"`. [agent-loop.ts](https://github.com/earendil-works/pi/blob/main/packages/agent/src/agent-loop.ts) | 2026-11-15 |
 | 6 | Pi does not support MCP | **Outdated** | The 2025-11-30 article says so, the current README lists `pi-mcp` ([Zechner](https://mariozechner.at/posts/2025-11-30-pi-coding-agent/)) | 2026-11-15 |
-| 7 | DeepSeek's official docs offer programmatic tool calling | **Unverified**, not found | [Tool calls](https://api-docs.deepseek.com/guides/tool_calls) has no programmatic tool calling or code execution, nor does the main docs page; it does have a "Deferred Tool Loading" section (tool search), so function calling is not the only mode. [Thinking mode](https://api-docs.deepseek.com/guides/thinking_mode) read earlier. V3.2 tech report not read | 2026-12-01 |
-| 8 | Large results should stay out of the thread and be read in chunks | **Agrees** | Anthropic code-execution article, Pi `read` limits, lecture figure 13. Summary-only items: Pi's 50 KB limit | 2026-11-15 |
-| 9 | Code mode reduces tokens | **Differs** in strength | OpenAI: "depends on the task". Measure | 2026-11-15 |
-| 10 | A large result in a state channel is copied into every checkpoint | **Agrees** | [LangGraph checkpointers](https://docs.langchain.com/oss/python/langgraph/checkpointers.md), see [12](12_Memory_Audit_Ledger_In_Memory_Or_State.md) | 2026-11-15 |
+| 7 | DeepSeek documents deferred tool loading (tool search): not with `deepseek-v4-pro`, documented for the Anthropic and Responses formats with `deepseek-flash` | **Agrees** | [Tool calls](https://api-docs.deepseek.com/guides/tool_calls), section "Deferred Tool Loading": "Currently, deferred loading is not available with `deepseek-v4-pro`" | 2026-12-01 |
+| 8 | DeepSeek's official docs offer programmatic tool calling | **Unverified**, not found. Verify before presenting | [Tool calls](https://api-docs.deepseek.com/guides/tool_calls) has no programmatic tool calling or code execution, nor does the main docs page; it does have a "Deferred Tool Loading" section (tool search), so function calling is not the only mode. [Thinking mode](https://api-docs.deepseek.com/guides/thinking_mode) read earlier. V3.2 tech report not read | 2026-12-01 |
+| 9 | Large results should stay out of the thread and be read in chunks | **Agrees** | Anthropic code-execution article, Pi `read` limits, lecture figure 13. Summary-only items: Pi's 50 KB limit | 2026-11-15 |
+| 10 | Code mode reduces tokens | **Differs** in strength | OpenAI: "depends on the task". Measure | 2026-11-15 |
+| 11 | A large result in a state channel is copied into every checkpoint | **Agrees** | [LangGraph checkpointers](https://docs.langchain.com/oss/python/langgraph/checkpointers.md), see [12](12_Memory_Audit_Ledger_In_Memory_Or_State.md) | 2026-11-15 |
 
 ## Sources
 

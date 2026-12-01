@@ -2,7 +2,7 @@
 
 > An in-process subagent shares my process, store and deadline but starts with a fresh context and returns one final message; an A2A peer is opaque, owns its own store and execution and is addressed by a task under a `contextId`, which is easier to run and limit in the cloud, at the price of a shared trace and tight control.
 
-Related: [04 HITL and execution isolation](04_HITL_And_Execution_Isolation.md) · [03 Agent loop](03_Agent_Loop_Stop_Limits_Recovery.md) · [14 Tool approval, durable waits](14_Tool_Approval_Durable_Waits.md) · [17 Extend, adjust or leave the framework](17_Extend_Adjust_Or_Leave_The_Framework.md) · [Lecture 2: 12 Subagents vs workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [Lecture 4: 07 Multi-agent coordination](../Lecture_4_Harness/07_Multi_Agent_Coordination.md)
+Related: [04 HITL and execution isolation](04_HITL_And_Execution_Isolation.md) · [03 Agent loop](03_Agent_Loop_Stop_Limits_Recovery.md) · [14 Tool approval, durable waits](14_Tool_Approval_Durable_Waits.md) · [17 Extend, adjust or leave the framework](17_Extend_Adjust_Or_Leave_The_Framework.md) · [Lecture 2: 12 Subagents vs workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [Lecture 4: 07 Multi-agent coordination](../Lecture_4_Harness/07_Multi_Agent_Coordination.md) · [W2L4 04 JSON-RPC envelope vs A2A contract](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/04_JSON-RPC_Envelope_Vs_A2A_Contract.md) · [W2L4 05 Agent Card](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/05_Agent_Card.md)
 
 Source: S02E01 article, "Threads and sessions" (figure 7). A2A specification, LangGraph, Microsoft Agent Framework, OpenAI, Claude Code and Anthropic and Cognition articles read through fetch agents on 2026-11-15. My own design is marked. See [Fact-check](#fact-check).
 
@@ -113,7 +113,7 @@ In-process subagents give a fresh context and one returned message inside my pro
 | 6 | Multi-agent costs about 15× the tokens of chat | **Agrees** for Anthropic's system | [Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system), vendor figure for its research system, not general | 2026-11-15 |
 | 7 | Not every harness supports subagents and easy thread access | **Lecture-specific** | Article states it without naming harnesses | 2026-11-15 |
 | 8 | A subagent is a sub-thread in the parent's process | **Differs** in my design | The lecture draws a subagent thread. I run A2A processes | 2026-11-15 |
-| 9 | Process per agent is easier to manage in the cloud | **Unverified**, my reasoning | No source compares the two directly | 2026-11-15 |
+| 9 | Process per agent is easier to manage in the cloud | **Unverified**, my reasoning. Verify before presenting | No source compares the two directly | 2026-11-15 |
 | 10 | A task in a terminal state cannot restart, so disposal after completion fits A2A | **Agrees** | [Life of a task](https://a2a-protocol.org/latest/topics/life-of-a-task/): "Once a task reaches a terminal state ... it cannot restart" | 2026-11-15 |
 | 11 | My A2A server supports task cancel | **No**, my setup | LangGraph Agent Server also lists `tasks/cancel` as not supported ([docs](https://docs.langchain.com/langsmith/agent-server-api/a2a/a2a-json-rpc.md)). The spec defines a cancel operation, section not read in full | 2026-11-15 |
 | 12 | Disposable peers with an owning orchestrator is the right design | **Lecture-specific**, my principle | Consistent with Claude Code's fresh-context subagents and Cognition's single-owner argument. No source tests it | 2026-11-15 |

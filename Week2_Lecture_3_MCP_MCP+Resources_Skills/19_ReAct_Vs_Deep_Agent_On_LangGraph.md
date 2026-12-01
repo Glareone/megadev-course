@@ -128,7 +128,7 @@ ReAct is the loop. A Deep Agent is that loop with middleware that adds planning,
 | 7 | The todo list is a tool and state, plus an `after_model` node that checks parallel calls | **Agrees** in the source. The docs pages do not describe the node | [todo.py](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/todo.py) | 2026-11-23 |
 | 8 | The default backend is `StateBackend`, `execute` only with a sandbox backend | **Agrees** | [Overview](https://docs.langchain.com/oss/python/deepagents/overview), [backends](https://docs.langchain.com/oss/python/deepagents/backends) | 2026-11-23 |
 | 9 | Subagents are isolated by default and return one report | **Agrees**, partly from a summary | [Subagents](https://docs.langchain.com/oss/python/deepagents/subagents) | 2026-11-23 |
-| 10 | Deep Agents give better results than a plain loop | **Unverified**: no benchmark numbers found | blog, overview | 2026-11-23 |
+| 10 | Deep Agents give better results than a plain loop | **Unverified**: no benchmark numbers found. Verify before presenting | blog, overview | 2026-11-23 |
 | 11 | `create_agent` is the recommended function in place of `create_react_agent` | **Agrees**: "Prior to v1.0, we recommended using" `create_react_agent`, "Now, we recommend you use" `create_agent`, and "The name of the function has changed from" the old one. The word 'supersedes' is not used | [LangChain v1 migration guide](https://docs.langchain.com/oss/python/migrate/langchain-v1) | 2026-12-01 |
 
 ## Sources

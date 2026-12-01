@@ -59,11 +59,12 @@ sequenceDiagram
     S->>C: signed POST with eventId, name, data, cursor
     C->>C: check signature and timestamp
     C->>Q: persist the event (one durable write)
+    C->>Q: advance the cursor, also on heartbeats
     C-->>S: 2xx after the write
     Q->>Q: seen eventId? drop duplicate
     Q->>A: wake with the coalesced events
     A-->>Q: turn done
-    Q->>Q: advance the cursor, also on heartbeats
+    Q->>Q: mark the events handled
 ```
 
 ## 5. What goes wrong, and what I do
@@ -72,7 +73,7 @@ sequenceDiagram
 |---|---|---|
 | Duplicates | Stripe: the same event "more than once". Standard Webhooks: use `webhook-id` as an idempotency key, "save the IDs in redis for 5 minutes". MCP: `eventId` for dedup | A seen-ids set per subscription with a TTL longer than the retry window |
 | Disorder | Stripe: no ordering guarantee. MCP: webhook deliveries may arrive out of order | Never trust arrival order. Read current state with a tool before acting |
-| Slow handler | GitHub: respond in 10 seconds. Standard Webhooks senders time out in 15 to 30 seconds | Persist the event first (one write), then acknowledge. If the write fails, return a non-2xx so the sender retries |
+| Slow handler | GitHub: respond in 10 seconds. Standard Webhooks senders time out in 15 to 30 seconds | Persist the event first (one write), then acknowledge. If the write fails, return a retryable status such as 503, never 410 or 413: MCP Events treats those as non-retryable for the event, and Standard Webhooks reads 410 as "stop sending to this endpoint". Senders that retry (Standard Webhooks, MCP Events) then redeliver. GitHub does not redeliver automatically, so I list its failed deliveries and redeliver them through the REST API or the UI |
 | Downtime | Stripe retries for up to three days. Replay is optional per MCP event type. ChatGPT cannot recover missed events of non-replay types | Persist the cursor, reconcile by polling or a tool call |
 | Loops | Claude Code Actions reject bot actors unless allowed. GitHub's page says nothing on loops | Tag my own actions and drop the events they cause |
 | Floods and cost | Claude Code channels deliver together on the next turn. ChatGPT may batch events into one run | Coalesce, rate limit per tenant, cap turns per hour |
@@ -136,9 +137,10 @@ Agents woken by events are already normal, and the work is the same everywhere: 
 | 11 | Standard Webhooks: signing, `webhook-id` as idempotency key, retry schedule, 15 to 30 second timeout. At-least-once not stated | **Agrees** | [Standard Webhooks](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md) | 2026-11-25 |
 | 12 | CloudEvents describes the envelope only | **Agrees** | [CloudEvents](https://cloudevents.io) | 2026-11-25 |
 | 13 | None of the pages read has discovery, per-principal subscriptions, replay or three modes | **Agrees**, by absence | rows 1 to 12 | 2026-11-25 |
-| 14 | Codex automations, the Copilot coding agent, AgentCore, Gemini Enterprise, LangGraph cron docs | **Unverified**, not covered | | 2026-11-25 |
-| 15 | A webhook endpoint should not return 2xx until the event is durably persisted or forwarded. A 2xx means the sender need not retry, and non-2xx is retried with backoff | **Agrees** from the Beta spec summary and the sketch, verify before presenting | [events spec](https://github.com/modelcontextprotocol/ext-events/blob/main/specification/beta/events/events.mdx), [design sketch](https://github.com/modelcontextprotocol/experimental-ext-triggers-events/blob/main/docs/design-sketch-proposal.md) | 2026-11-25 |
-| 16 | The use cases, the architecture and the build order | **Unverified**, my reasoning | | 2026-11-25 |
+| 14 | Codex automations, the Copilot coding agent, AgentCore, Gemini Enterprise, LangGraph cron docs | **Unverified**, not covered. Verify before presenting | | 2026-11-25 |
+| 15 | A webhook endpoint should not return 2xx until the event is durably persisted or forwarded. A 2xx means the sender need not retry, and a non-2xx is retried with backoff, except 410 and 413, which the Beta spec treats as non-retryable | **Agrees**, read verbatim in the Beta spec's webhook delivery section: "The endpoint SHOULD NOT return `2xx` until the event has been durably persisted or forwarded", non-2xx retried with exponential backoff, 410 and 413 non-retryable, a receiver that cannot route yet SHOULD return 503 or 425. Standard Webhooks: any non-2xx is a failure, 503 may carry `retry-after`, 410 means disable the endpoint ([spec](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md)). The last 20,000 characters of the MCP spec were not read | [events spec](https://github.com/modelcontextprotocol/ext-events/blob/main/specification/beta/events/events.mdx), [design sketch](https://github.com/modelcontextprotocol/experimental-ext-triggers-events/blob/main/docs/design-sketch-proposal.md) | 2026-12-01 |
+| 16 | GitHub does not redeliver failed webhook deliveries automatically; a delivery fails on a non-2xx or after 10 seconds, and can be redelivered manually or through the REST API | **Agrees** | [Handling failed deliveries](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries): "GitHub does not automatically redeliver failed deliveries."; [best practices](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks): respond with a 2XX within 10 seconds | 2026-12-01 |
+| 17 | The use cases, the architecture and the build order | **Unverified**, my reasoning. Verify before presenting | | 2026-11-25 |
 
 ## Sources
 

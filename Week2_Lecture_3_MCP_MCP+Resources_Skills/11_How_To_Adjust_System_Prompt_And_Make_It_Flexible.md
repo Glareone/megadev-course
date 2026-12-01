@@ -40,20 +40,20 @@ My three prompt pieces and my verbose skills hold lines that belong elsewhere. *
 
 ## 2. The relocation test
 
-A line can answer yes to several questions, so I evaluate all of them and pick by precedence. What the line is beats how often it is needed: a deterministic step used by one task goes to a script, not to a skill body. Take the first match in the order below, and delete a line only when no other question matched and nothing fails without it.
+I first ask whether the line states a must-hold boundary, such as a secret-disclosure rule or an approval guard (question 10). That belongs in code or a gate, and a prompt copy stays until the code exists, because an ablation that passes my evals does not prove the boundary is unneeded. For any other line I ask whether anything fails without it, and if its ablation passes my evals, I delete it. A line that stays can answer yes to several questions, so I evaluate all of them and pick by precedence. What the line is beats how often it is needed: a deterministic step used by one task goes to a script, not to a skill body. Take the first match in the order below.
 
 | # | Group | Question about the line | Destination | Basis |
 |---|---|---|---|---|
+| 10 | First check | Is it a must-hold boundary? If not, does anything fail without it? | A boundary goes to code and the prompt copy stays until then. Otherwise delete if the ablation passes | Ablation (note 12) |
 | 1 | Nature | Must it never be broken? | Code (hook, tool validation), plus one line in the prompt saying the boundary exists | OWASP LLM06, W2L1 05 |
 | 5 | Nature | Is the step deterministic? | A script or tool | Anthropic: low freedom means exact commands |
 | 6 | Nature | Is it how to call one tool? | That tool's description, linked to the skill | The lecturer's tool-skill links |
-| 9 | Nature | Is it tone, length or thoroughness? | A parameter (effort), not prose | Vendor migration guides |
+| 9 | Nature | Is it reasoning depth or thoroughness? | The effort parameter sets general depth. A task-specific method ("compare two approaches before deciding") and an explicit tone or length requirement stay as one prose line in the layer that owns them, because effort does not set them | [Anthropic effort docs](https://platform.claude.com/docs/en/build-with-claude/effort): "changing effort does not reliably shorten responses, so prompt for length instead" (Claude Opus 5 section) |
 | 8 | Nature | Does an older model's weakness explain it? | A model profile, tagged with the model and the weakness | Note 12's assumption register |
 | 2 | Scope | Is it needed on most turns? | The layer that owns its aspect | Anthropic: "minimal set of information" |
 | 3 | Scope | Is it needed only for one kind of task? | A skill body, with the trigger in the description | OpenAI: what the skill does and when to use it |
 | 4 | Scope | Only on one branch of a task? | A reference file with a pointer that says when | Anthropic: references one level deep |
 | 7 | Scope | Does it change or is it large? | Retrieval: a file, resource or memory | Anthropic: lightweight identifiers, just-in-time |
-| 10 | Last check | Does nothing fail without it? | Delete | Ablation (note 12) |
 
 ## 3. What a move changes
 
@@ -136,8 +136,8 @@ The review is a loop of relocations: test where each line should live, move it v
 | 8 | Actionable error messages | **Agrees** | [Writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) | 2026-11-25 |
 | 9 | Rule with reason: 24 of 24 against 0 of 24 | **Agrees** as the lecturer's README, not run | [rule-with-reason](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/rule-with-reason) | 2026-11-25 |
 | 10 | My `<loaded_skill>` cap, one skill per conversation, a fixed prefix | **Lecture-specific**, my platform, from my notes | W2L1 05, W2L2 10, W2L2 14 | 2026-11-25 |
-| 11 | "Curse of Instructions" paper | **Unverified**, not found on arXiv, not cited | searched 2026-11-25 | 2026-11-25 |
-| 12 | The test order, promote and demote rules, the loop | **Unverified**, my reasoning | | 2026-11-25 |
+| 11 | "Curse of Instructions" paper | **Unverified**, not found on arXiv, not cited. Verify before presenting | searched 2026-11-25 | 2026-11-25 |
+| 12 | The test order, promote and demote rules, the loop | **Unverified**, my reasoning. Verify before presenting | | 2026-11-25 |
 
 ## Sources
 

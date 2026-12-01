@@ -67,7 +67,7 @@ This table is my reasoning from the table above.
 
 ## 5. Thresholds seen in practice
 
-Search summaries of vendor-hosted case studies, not verified: confidence gates between 0.70 and 0.85, one gate on intent confidence and retrieval relevance together, thresholds set per intent rather than globally, the confidence score logged with the outcome, and traffic ramped from 10 to 30 percent with people reviewing. The range is wide, so thresholds are tuned on my own labeled messages, as in note 01.
+I found no vendor case study that supports a standard gate value. Patent examples use 0.7 or 0.8, and a comparison of NLU platforms ([arXiv 2012.02640](https://arxiv.org/abs/2012.02640)) reports that the effect of the threshold differs by platform and tells developers to choose it with care. I tune thresholds per intent on my own labeled messages, as in note 01, and log the confidence score with the outcome.
 
 ## Cautions
 
@@ -93,7 +93,7 @@ Support chats in the market pair a first pass with a confidence gate, a clarifyi
 | 3 | LLMs outperform NLU classifiers | **Lecture-specific** vendor claim, no measurement shown | Rasa page | 2026-11-18 |
 | 4 | Dialogflow CX matches intents with trained phrases and a threshold, with LLM fallback on no-match | **Agrees** | Dialogflow pages above | 2026-11-18 |
 | 5 | CLU, custom text classification, orchestration workflow and question answering retire from Azure Language on 2029-03-31 | **Agrees** | [Custom text classification](https://learn.microsoft.com/en-us/azure/ai-services/language-service/custom-text-classification/overview), [CLU](https://learn.microsoft.com/en-us/azure/ai-services/language-service/conversational-language-understanding/overview), [orchestration](https://learn.microsoft.com/en-us/azure/ai-services/language-service/orchestration-workflow/overview), pages read. Custom NER: no notice found | 2026-11-18 |
-| 6 | Production gates sit at 0.70 to 0.85 | **Unverified**: search summaries of vendor case studies | Search results | 2026-11-18 |
+| 6 | No standard production gate value exists. The threshold is tuned per platform and intent | **Agrees** | [arXiv 2012.02640](https://arxiv.org/abs/2012.02640), via a search summary of the abstract. Verify before presenting | 2026-12-02 |
 
 ## Sources
 

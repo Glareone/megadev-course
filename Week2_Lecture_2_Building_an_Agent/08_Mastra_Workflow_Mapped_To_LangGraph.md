@@ -26,7 +26,7 @@ The lecture's exchange workflow is written in Mastra. I know LangGraph. **How do
 | Part of the exchange flow | Mastra | LangGraph |
 |---|---|---|
 | A step | `createStep({ id, inputSchema, outputSchema, resumeSchema, execute })` | A node function that returns a partial state update |
-| The flow | `createWorkflow(...).then(assess).then(confirm).commit()` | `StateGraph` with edges and `add_conditional_edges`, then `compile(checkpointer=…)` |
+| The flow | `createWorkflow(...).then(assess).then(confirm).branch([[cond, execute]]).commit()` | `StateGraph` with edges and `add_conditional_edges`, then `compile(checkpointer=…)` |
 | Shared data | `stateSchema`, `setState` (replaces), `updateState` (merges) | State as `TypedDict`, dataclass or Pydantic, reducers via `Annotated` |
 | Pause | `return await suspend({})` when `resumeData` is empty | `decision = interrupt(payload)` |
 | Continue | `run.resume({ step, resumeData })` | `graph.invoke(Command(resume=value), config)` |
@@ -46,7 +46,10 @@ const confirm = createStep({ id: "confirm", resumeSchema: z.object({ approved: z
     if (resumeData?.approved === undefined) return await suspend({});
     return { approved: resumeData.approved };
   }});
-createWorkflow({ id: "exchange" }).then(assess).then(confirm).then(execute).commit();
+// the branch runs execute only when approved === true; a denial runs no effect
+createWorkflow({ id: "exchange" }).then(assess).then(confirm)
+  .branch([[async ({ inputData }) => inputData.approved === true, execute]])
+  .commit();
 ```
 
 ```python
@@ -58,7 +61,8 @@ def confirm(state):
 def execute(state):
     key = f"exchange:{state['order_id']}:{state['item_id']}"   # from durable state
     ...
-builder.add_edge("assess", "confirm"); builder.add_edge("confirm", "execute")
+builder.add_edge("assess", "confirm")
+builder.add_conditional_edges("confirm", lambda s: "execute" if s["approved"] else END)  # a denial ends the run
 graph = builder.compile(checkpointer=checkpointer)
 ```
 
@@ -70,10 +74,13 @@ In LangGraph the paused node reruns from its start, so only the step after it ca
 flowchart LR
     A["assess"] --> B["confirm: suspend or interrupt"]
     B -->|"resume data"| C["confirm reruns from its start"]
-    C --> D["execute with key from durable state"]
+    C --> Q{"approved?"}
+    Q -->|"true"| D["execute with key from durable state"]
+    Q -->|"false"| X["stop, no effect"]
     style C fill:#d44,stroke:#d44,color:#fff
     style D fill:#2a7,stroke:#2a7,color:#fff
     style A fill:#888,stroke:#888,color:#fff
+    style X fill:#888,stroke:#888,color:#fff
     style B fill:#888,stroke:#888,color:#fff
 ```
 
@@ -117,15 +124,16 @@ The lecture's flow ports one to one: steps become nodes, `suspend` becomes `inte
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
 | 1 | Mastra suspends with `suspend()` and resumes with `run.resume({ step, resumeData })`, snapshots persist across restarts | **Agrees** | [Mastra suspend and resume](https://mastra.ai/docs/workflows/suspend-and-resume), [snapshots](https://mastra.ai/docs/workflows/snapshots), pages read | 2026-11-18 |
-| 2 | A suspended Mastra step reruns from its first line | **Unverified**: the pages say it resumes "from the step where it paused" and "Suspension saves the current execution state as a snapshot"; they do not say the step reruns from its first line | [Suspend and resume](https://mastra.ai/docs/workflows/suspend-and-resume), [human in the loop](https://mastra.ai/docs/workflows/human-in-the-loop), pages read | 2026-12-01 |
+| 2 | A suspended Mastra step reruns from its first line | **Unverified**: the pages say it resumes "from the step where it paused" and "Suspension saves the current execution state as a snapshot"; they do not say the step reruns from its first line. Verify before presenting | [Suspend and resume](https://mastra.ai/docs/workflows/suspend-and-resume), [human in the loop](https://mastra.ai/docs/workflows/human-in-the-loop), pages read | 2026-12-01 |
 | 3 | LangGraph restarts the whole node on resume, side effects before `interrupt` must be idempotent | **Agrees** | [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts), page read | 2026-11-18 |
 | 4 | LangGraph idempotency key comes from durable state, not a new uuid | **Agrees** | [Fault tolerance](https://docs.langchain.com/oss/python/langgraph/fault-tolerance), page read | 2026-11-18 |
 | 5 | Mastra suggests a key from `runId`, `workflowId`, step `id` | **Agrees** | [Mastra overview](https://mastra.ai/docs/workflows/overview), page read | 2026-11-18 |
 | 6 | Interrupts bypass LangGraph retry policies | **Agrees** | Fault tolerance page | 2026-11-18 |
 | 7 | A Mastra run is tied to a conversation | **Agrees** that only `runId` is documented for workflow runs ("When resuming with only a `runId`, create a run instance first using `createRun()`"); no conversation binding on these pages. Agent memory uses `memory.thread` on agent calls | [Suspend and resume](https://mastra.ai/docs/workflows/suspend-and-resume), [agents and tools](https://mastra.ai/docs/workflows/agents-and-tools), pages read | 2026-12-01 |
-| 8 | A workflow is exposed to a Mastra agent as a tool | **Unverified**: not found on the suspend-and-resume, human-in-the-loop and agents-and-tools pages | [Agents and tools](https://mastra.ai/docs/workflows/agents-and-tools), page read | 2026-12-01 |
+| 8 | A workflow is exposed to a Mastra agent as a tool | **Unverified**: not found on the suspend-and-resume, human-in-the-loop and agents-and-tools pages. Verify before presenting | [Agents and tools](https://mastra.ai/docs/workflows/agents-and-tools), page read | 2026-12-01 |
 | 9 | LangGraph graph as a tool is a `@tool` wrapper over `invoke`, no built-in | **Agrees** | [Subgraphs](https://docs.langchain.com/oss/python/langgraph/use-subgraphs), page read | 2026-11-18 |
 | 10 | LangGraph definitions can change without breaking resume, except the node a thread is about to enter | **Agrees** | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), page read | 2026-11-18 |
+| 11 | `.branch()` takes `[condition, step]` pairs and runs every step whose condition is true, so the gate is `approved === true`. What the run returns when no branch matches is not stated | **Agrees** | [Mastra control flow](https://mastra.ai/docs/workflows/control-flow). The approval gate is my composition; the docs show no example. Verify before presenting | 2026-12-02 |
 
 ## Sources
 

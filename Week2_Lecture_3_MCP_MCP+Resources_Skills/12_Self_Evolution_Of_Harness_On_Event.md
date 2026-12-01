@@ -73,7 +73,7 @@ flowchart LR
     R --> P["Proposes per rule: remove, keep, improve"]
     P --> A["One change per PR"]
     A --> E["Run evals on old and new model:<br/>capability and regression"]
-    E --> G{"Gate: regression passes,<br/>change is smaller or better,<br/>not a security control"}
+    E --> G{"Gate: regression passes,<br/>change is smaller or better,<br/>removes no security control"}
     G -->|"yes"| H["I merge, config versioned"]
     G -->|"no"| X["Reject, keep the rule"]
     H --> T
@@ -81,7 +81,7 @@ flowchart LR
 
 - **Assumption register:** each rule, hook, skill step and threshold states the weakness it compensates for and its eval. A rule can be removed when an ablation on the new model shows no loss, except a code-enforced security or authorization control (permission, isolation, approval hook): a regression suite may not exercise it, so such a control leaves only by my decision with a reason. This is the lecture's "reason behind the principle" turned into a record.
 - **Review scope:** instructions, hooks, skills, tool descriptions, step limits, retry code, compaction thresholds and model routing.
-- **Guards:** the review agent cannot edit what guards it (W2L1 23). Evals are gates, not a score to maximize (Hermes' own rule). Size and purpose-drift limits, and a cost cap. Security and authorization controls are out of scope for removal.
+- **Guards:** the review agent cannot edit what guards it (W2L1 23). Evals are gates, not a score to maximize (Hermes' own rule). Size and purpose-drift limits, and a cost cap. Removing a security or authorization control is out of scope, while strengthening one passes the same gate as any change.
 - **Order:** read-only review first, then proposals, then automated PRs, with the merge staying mine.
 
 ## Cautions
@@ -118,7 +118,7 @@ Every rule bets on a model weakness, and a new model can make the bet stale. The
 | 11 | LangChain trace, change, eval loop | **Agrees**, blog | [LangChain, 2026-11-03](https://www.langchain.com/blog/how-we-optimized-browser-use-for-deep-agents) | 2026-11-25 |
 | 12 | Hermes guardrails and phases | **Agrees** as the README's claim, code not read | [Hermes self-evolution](https://github.com/NousResearch/hermes-agent-self-evolution) | 2026-11-25 |
 | 13 | Letta Mods have no review gate. Manus rebuilt four times | **Agrees**, blogs | [Letta](https://www.letta.com/blog/introducing-mods/), [Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) | 2026-11-25 |
-| 14 | A Claude Code team statement on removing scaffolding. LangChain and Letta posts I was told of | **Unverified**, not found, not cited | searched 2026-11-25 | 2026-11-25 |
+| 14 | A Claude Code team statement on removing scaffolding. LangChain and Letta posts I was told of | **Unverified**, not found, not cited. Verify before presenting | searched 2026-11-25 | 2026-11-25 |
 
 ## Sources
 

@@ -44,7 +44,7 @@ The study is on SWE-bench Verified with SWE-agent, five model configurations, an
 
 ## 4. The cache cost (my arithmetic)
 
-An eviction rewrites earlier content, so the next call misses once and caches the new prefix. Anthropic says so and offers `clear_at_least` for that reason. With a cached read at 0.1× and a write at 1.25× ([W2L1 24](../Week2_Lecture_1_Agent_Primitives/24_KV_Cache_And_Prompt_Caching.md)), prefix `P`, evicted part `E`: the one-time extra is about `(P − E) × 1.15`, the saving per later call is about `E × 0.1`, so it pays back after about `11.5 × (P − E) ÷ E` calls.
+An eviction rewrites earlier content, so the next call misses once. The rewritten prefix is cached again only if it still reaches the model's minimum cacheable length (512 tokens on Haiku 5.5 and Opus 5.5, 4,096 on Haiku 4.5 and Opus 4.6), the request marks a cache breakpoint (up to 4 per request, and writes occur only at a breakpoint), and the next call arrives within the cache lifetime (5 minutes by default, 1 hour at extra cost, refreshed on each use). Anthropic says so and offers `clear_at_least` for that reason. With a cached read at 0.1× and a write at 1.25× ([W2L1 24](../Week2_Lecture_1_Agent_Primitives/24_KV_Cache_And_Prompt_Caching.md)), prefix `P`, evicted part `E`: the one-time extra is about `(P − E) × 1.15`, the saving per later call is about `E × 0.1`, so it pays back after about `11.5 × (P − E) ÷ E` calls.
 
 | Evicted share of the prefix | Calls to pay back |
 |---|---|
@@ -71,7 +71,7 @@ The flow of one eviction batch and a later read-back:
 flowchart LR
     A["Evictable tokens pass the threshold"] --> B["Write full result to Redis under an ID"]
     B --> C["Replace with placeholder: ID, size, preview"]
-    C --> D["One cache miss, new prefix cached"]
+    C --> D["One cache miss, new prefix cached if long enough, marked and within the TTL"]
     C -.-> E["read_ref appends a fragment"]
     style D fill:#d44,stroke:#d44,color:#fff
     style B fill:#2a7,stroke:#2a7,color:#fff
@@ -102,7 +102,8 @@ Evicting old tool results to a store with a reference is used by Manus, Anthropi
 | 5 | Masking halves cost and matches summarization's solve rate on SWE-bench Verified; hybrid saves 7% and 11% | **Agrees** | [arXiv 2508.21433](https://arxiv.org/abs/2508.21433), abstract. Figures such as "84% of a turn" come from a search summary: **Unverified** | 2026-11-22 |
 | 6 | MemGPT manages context and external memory tiers | **Agrees** | [arXiv 2310.08560](https://arxiv.org/abs/2310.08560), abstract only | 2026-11-22 |
 | 7 | "I am not sure anyone on the market uses it" | **Differs** | Rows 1 to 4 | 2026-11-22 |
-| 8 | The payback arithmetic and thresholds | **Unverified**. Verify before presenting | My reasoning with the note 24 ratios | 2026-11-22 |
+| 8 | A rewritten prefix is cached again only above the model's minimum length, at a breakpoint and within the TTL | **Agrees** | [Anthropic prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching): "Shorter prompts cannot be cached, even if marked with `cache_control`."; "You can define up to 4 cache breakpoints"; "Cache writes occur only at your breakpoint."; "By default, the cache has a 5-minute lifetime." (first 39,919 characters read verbatim) | 2026-12-01 |
+| 9 | The payback arithmetic and thresholds | **Unverified**. Verify before presenting | My reasoning with the note 24 ratios | 2026-11-22 |
 
 ## Sources
 

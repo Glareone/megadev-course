@@ -2,7 +2,7 @@
 
 > I hand a task to a subagent only when all five hold: it is a whole task with a stopping point, it needs its own slice of context, it needs a model's judgment, it can run on its own or in parallel, and its result has a shape the parent can use. If one fails, a tool call, plain code or the main loop does it better.
 
-Related: [Lecture 2: 12 Subagents vs. workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [Lecture 4: 07 Multi-agent coordination](../Lecture_4_Harness/07_Multi_Agent_Coordination.md) · [W2L2 01 LLM vs classification](../Week2_Lecture_2_Building_an_Agent/01_LLM_vs_Classification.md) · [W2L3 16 Human confirmation across channels](../Week2_Lecture_3_MCP_MCP+Resources_Skills/16_Human_Confirmation_Across_AG-UI_A2A_And_MCP_Channels.md)
+Related: [02 Worker and judge are two roles](02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) · [Lecture 2: 12 Subagents vs. workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [Lecture 4: 07 Multi-agent coordination](../Lecture_4_Harness/07_Multi_Agent_Coordination.md) · [W2L2 01 LLM vs classification](../Week2_Lecture_2_Building_an_Agent/01_LLM_vs_Classification.md) · [W2L3 16 Human confirmation across channels](../Week2_Lecture_3_MCP_MCP+Resources_Skills/16_Human_Confirmation_Across_AG-UI_A2A_And_MCP_Channels.md)
 
 Source: S02E04 audio transcript (the retail-agent demo: shoe assessment by subagents, supplier agent over A2A) and the S02E04 written lesson (`s02e04-transcript.md`, `s02e04-multi-agent-collaboration.md`). The five criteria are my reading of how the demo decides; the demo never lists them as five. Checked against vendor docs and posts on 2026-12-01.
 
@@ -63,7 +63,7 @@ Anthropic's research system shows what goes wrong when this message is thin. Sho
 
 ### 3.3 Benefit from judgment
 
-This gate is the one I had not thought about, and it hides two ideas. They deserve their own note.
+This gate is the one I had not thought about, and it hides two ideas. They have their own note: [02](02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md).
 
 | Reading | What it says | Source |
 |---|---|---|
@@ -98,7 +98,7 @@ The supplier example is the same decision one level up. The supplier publishes M
 
 ## 7. Summary
 
-Five gates decide: complete, own context, judgment, independent, clear result. Fail one and the work goes back to code, a tool or the main loop. Gate 3 has two meanings (need and independence), and I give it its own note.
+Five gates decide: complete, own context, judgment, independent, clear result. Fail one and the work goes back to code, a tool or the main loop. Gate 3 has two meanings (need and independence), and note 02 follows it.
 
 ## Open questions
 

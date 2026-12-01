@@ -41,7 +41,7 @@ flowchart LR
     style H2 fill:#2a7,stroke:#2a7,color:#fff
 ```
 
-Anthropic's SDKs reach Claude on Foundry at `https://{resource}.services.ai.azure.com/anthropic/v1/messages` through a Foundry client class, so Anthropic direct and Foundry share one dialect and differ in endpoint, auth (API key or Entra ID) and features. For OpenAI models on Foundry I did not read the docs, so that row is unverified.
+Anthropic's SDKs reach Claude on Foundry at `https://{resource}.services.ai.azure.com/anthropic/v1/messages` through a Foundry client class, so Anthropic direct and Foundry share one dialect and differ in endpoint, auth (API key or Entra ID) and features. OpenAI models on Foundry are served through the Responses API, which Microsoft recommends for new applications, and through Chat Completions for existing ones ([Responses](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses), [supported languages](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/supported-languages)).
 
 **Hosts differ in features.** For Claude on Foundry hosted on Azure, code execution, programmatic tool calling, the Files API and Agent Skills return 400 "by design", Batch is not available and Anthropic's rate-limit headers are not sent. Hosted on Anthropic, most of these exist. So the flag belongs to the host, and my adapter checks it before a call (relevant to [12](12_Sandbox_For_Agent_Code_Pi_And_Search_Execute.md) and [W2L1 25](../Week2_Lecture_1_Agent_Primitives/25_Tool_Execution_Instead_Of_Tool_Calls.md)).
 

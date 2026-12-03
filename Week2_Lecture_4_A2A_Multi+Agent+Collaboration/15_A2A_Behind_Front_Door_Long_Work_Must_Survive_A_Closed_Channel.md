@@ -32,12 +32,18 @@ The lesson: "An interaction can be handled in a few ways: polling, server-sent e
 | WebSocket | No, custom binding | Works on Standard and Premium | Closed after 5 minutes idle and after 2 hours. Caching off on the route |
 | gRPC streaming | Yes, gRPC binding | Public preview | HTTP/2 and HTTPS to the origin, every origin in the group gRPC-enabled, no Private Link in preview |
 
-A send waits by default until the task ends or is interrupted. For long work behind Front Door that default fails, so the caller asks to return at once:
+A send waits by default until the task ends or is interrupted. For long work behind Front Door that default fails, so the caller asks to return at once, and registers its webhook in the same send if it has one:
 
 ```json
 {
   "message": { "messageId": "msg-1", "role": "ROLE_USER", "parts": [{ "text": "Analyse the file." }] },
-  "configuration": { "returnImmediately": true }
+  "configuration": {
+    "returnImmediately": true,
+    "taskPushNotificationConfig": {
+      "url": "https://caller.example.com/a2a/webhook",
+      "authentication": { "scheme": "Bearer", "credentials": "<webhook-token>" }
+    }
+  }
 }
 ```
 
@@ -48,7 +54,7 @@ sequenceDiagram
     participant C as Caller
     participant F as Front Door
     participant A as My agent
-    C->>F: POST /message:send, returnImmediately
+    C->>F: POST /message:send, returnImmediately, webhook config
     F->>A: forward
     A-->>C: Task ID, working
     alt caller has a webhook
@@ -60,11 +66,14 @@ sequenceDiagram
     A-->>C: current state and artifacts
 ```
 
+A caller can also register the webhook later with `POST /tasks/{id}/pushNotificationConfigs`.
+
 - **Important:** push is the signal and `GetTask` is the truth. **Not important:** which of the two wakes the caller.
 
 | Rule | Why |
 |---|---|
-| Card: `capabilities.streaming` false behind Front Door | A standard client then does not try SSE |
+| Card for the Front Door route: HTTP only, `capabilities.streaming` false | A standard client then does not try SSE |
+| Streaming over gRPC or WebSocket gets its own card and host name | The flag covers the whole card, false makes streaming operations fail (3.3.4), and all bindings of one agent must offer the same operations (5.1) |
 | Card: `pushNotifications` true only if I built it | The flag is a promise |
 | Read the task after any reconnect or quiet period | A reconnecting client may miss updates, and push guarantees one delivery attempt |
 | Make sends safe to repeat | A timeout does not say whether the work started |
@@ -73,7 +82,7 @@ sequenceDiagram
 
 ## 4. If I also offer WebSocket
 
-The spec shows WebSocket as a custom-binding example: a second entry in `supportedInterfaces` with its own URI as `protocolBinding` (5.8). Only callers that implement it can use it, so the standard HTTP entry stays. Such a binding documents its streaming, errors and authentication. A [proposal](https://github.com/a2aproject/A2A/issues/1864) for a WebSocket binding is open. Behind Front Door I send heartbeats more often than every 5 minutes and plan for reconnection.
+The spec shows WebSocket as a custom-binding example: an entry in `supportedInterfaces` with its own URI as `protocolBinding` (5.8). Only callers that implement it can use it, so I keep the standard HTTP route for everyone else, on its own card when the two differ in streaming. Such a binding documents its streaming, errors and authentication. A [proposal](https://github.com/a2aproject/A2A/issues/1864) for a WebSocket binding is open. Behind Front Door I send heartbeats more often than every 5 minutes and plan for reconnection.
 
 ## 5. Choosing
 
@@ -109,6 +118,7 @@ Behind Front Door I plan for a channel that closes. The send returns a task ID, 
 | 3 | Origin timeout 16 to 240 s, 60 s default, pauses cancel the response | Agrees | [Service limits](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits), Front Door sections | 2026-12-03 |
 | 4 | gRPC on Front Door is in public preview with server streaming | Agrees, may age | [Front Door gRPC](https://learn.microsoft.com/en-us/azure/frontdoor/grpc) | 2026-12-03 |
 | 5 | A send blocks by default and can return immediately | Agrees | [a2a.proto](https://github.com/a2aproject/A2A/blob/main/specification/a2a.proto) | 2026-12-03 |
+| 6 | A send can carry the webhook config; streaming is one card flag and bindings must be equivalent | Agrees | [a2a.proto](https://github.com/a2aproject/A2A/blob/main/specification/a2a.proto), [spec](https://github.com/a2aproject/A2A/blob/main/docs/specification.md) 3.3.4, 5.1. The separate card is my design | 2026-12-04 |
 
 ## Sources
 

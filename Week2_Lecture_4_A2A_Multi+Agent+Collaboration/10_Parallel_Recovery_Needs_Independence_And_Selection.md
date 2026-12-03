@@ -112,6 +112,7 @@ Parallel paths are a recovery tool under four conditions: they differ, they stay
 | 5 | A restart from the same context raises repetition | Unverified beyond small models | [arXiv 2608.23651](https://arxiv.org/abs/2608.23651), rates from a summary. Verify before presenting | 2026-12-03 |
 | 6 | Restart, continue and rewind results | Agrees in part | [2608.14380](https://arxiv.org/abs/2608.14380), [2605.08563](https://arxiv.org/abs/2605.08563), [2611.14654](https://arxiv.org/abs/2611.14654) abstract only | 2026-12-03 |
 | 7 | Parallel agents get me past a failure | Differs without conditions | Figure 8 and section 4 | 2026-12-03 |
+| 8 | Errors are amplified 17.2x by independent agents and 4.4x with an orchestrator | Agrees, vendor research | [Google Research](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/), 2026-01-28 | 2026-12-04 |
 
 ## Sources
 

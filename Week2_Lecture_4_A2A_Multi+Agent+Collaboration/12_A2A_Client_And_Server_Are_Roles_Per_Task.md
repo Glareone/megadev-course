@@ -1,6 +1,6 @@
 # 12. A2A client and server are roles in one task, so the same agent can ask in one task and answer in another
 
-> I think of the side that opens an A2A connection as the orchestrator and the other as its worker. The protocol only says who starts a task. Two peers can each be both, if each runs a server and calls the other. That makes trust, tools and loop limits a question for both directions.
+> The side that sends the request is the A2A client. In my system it is also the orchestrator and the other side its worker, but the protocol only says who starts a task. Two peers can each be both, if each runs a server and calls the other. That makes trust, tools and loop limits a question for both directions.
 
 Related: [11 Caller gets only its own tools](11_Caller_Gets_Only_Its_Own_Tools.md) · [05 Agent Card](05_Agent_Card.md) · [04 JSON-RPC envelope vs A2A contract](04_JSON-RPC_Envelope_Vs_A2A_Contract.md) · [06 Leader, coordinator, worker](06_Leader_Coordinator_Worker.md) · [W2L1 22 Threads vs A2A subagents](../Week2_Lecture_1_Agent_Primitives/22_Threads_Vs_A2A_Subagents.md) · [13 Agent Card is what I publish](13_Agent_Card_Is_What_I_Publish.md) · [14 JSON-RPC and the weight of A2A](14_JSON-RPC_Carries_A2A_And_Weight_Depends_On_What_I_Use.md) · [16 Several pods need shared state](16_Several_Pods_Need_Shared_A2A_State_Not_Sticky_Routing.md)
 

@@ -80,9 +80,11 @@ Seven of the 11 operations are behind a capability flag. Section 3.1 also calls 
 | Step | I add | When |
 |---|---|---|
 | 1 | Card, one binding, `SendMessage` with a message reply | A first partner or a second team |
-| 2 | Tasks, `GetTask`, `CancelTask`, input required | Work outlives a request or needs a question back |
+| 2 | Tasks, `GetTask`, `ListTasks`, `CancelTask`, input required | Work outlives a request or needs a question back |
 | 3 | Streaming | A user watches progress |
 | 4 | Push, extended card, signatures | Long disconnected work, sensitive skills, strangers |
+
+`ListTasks` has its own rules (3.1.4): it returns only the tasks the authenticated client may see, pages by cursor, sorts by status time with the newest first, and leaves artifacts out unless asked.
 
 ## Cautions
 
@@ -109,6 +111,7 @@ JSON-RPC wraps the call; A2A defines what is called and what travels. I can use 
 | 4 | A2A is unreasonably complex | Opinion | Section 5 | 2026-12-03 |
 | 5 | Handshake and benchmark numbers | Agrees as reported, preprints, not reproduced | [2610.30151](https://arxiv.org/abs/2610.30151), [2510.17149](https://arxiv.org/html/2510.17149v3) | 2026-12-03 |
 | 6 | A2A needs much more code than MCP | Unverified | [2603.22823](https://arxiv.org/abs/2603.22823), figure from a search summary. Verify before presenting | 2026-12-03 |
+| 7 | `ListTasks` returns only visible tasks, with cursor paging | Agrees | [Spec](https://github.com/a2aproject/A2A/blob/main/docs/specification.md) 3.1.4 | 2026-12-04 |
 
 ## Sources
 

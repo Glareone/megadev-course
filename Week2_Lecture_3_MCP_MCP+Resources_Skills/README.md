@@ -65,7 +65,7 @@ flowchart LR
 | File | Name | What it covers | Keywords |
 |---|---|---|---|
 | [15_MCP_Apps_And_The_Lecturers_Preview_Tool.md](15_MCP_Apps_And_The_Lecturers_Preview_Tool.md) | MCP Apps and the preview tool | "Preview" is the lecturer's tool name, and the feature is an MCP App, a tool linked to a ui:// HTML resource | mcp app, view, app-only tool, elicitation |
-| [16_Human_Confirmation_Across_AG-UI_A2A_And_MCP_Channels.md](16_Human_Confirmation_Across_AG-UI_A2A_And_MCP_Channels.md) | Human confirmation across channels | A confirmation is a server-held fact that every channel only fills in, one pending record across AG-UI, A2A and MCP | pending record, channel, interrupt, elicitation |
+| [16_Human_Confirmation_Across_AG-UI_A2A_And_MCP_Channels.md](16_Human_Confirmation_Across_AG-UI_A2A_And_MCP_Channels.md) | Human confirmation across channels | A confirmation is a server-held fact that every channel only fills in, one pending record across AG-UI, A2A and MCP; high-impact actions wait for a human my server authenticated | pending record, channel, interrupt, elicitation |
 
 ### Sandboxes
 

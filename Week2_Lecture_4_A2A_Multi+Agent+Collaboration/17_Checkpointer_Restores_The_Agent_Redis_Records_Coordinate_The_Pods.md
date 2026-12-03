@@ -47,7 +47,7 @@ An interrupt saves the graph state and waits without a time limit. A later reque
 |---|---|---|
 | Checkpointer keys | Graph state by `thread_id` | Let the saver own them |
 | `a2a:task:{taskId}` | State, `contextId`, `thread_id`, owner, version, artifacts | Update by compare-and-set |
-| `a2a:msg:{caller}:{messageId}` | The task it created or continued | `SET NX`: second arrival returns that task |
+| `a2a:msg:{caller}:{messageId}` | `pending`, or `accepted` or `done` with the task | `SET NX` with a short expiry. Accepted in one write that saves the input and lists the task as running, if the claim is still mine. Removed if rejected |
 | `a2a:lock:{threadId}` | Random owner value | `SET NX PX`, renew while running, release only my own value |
 | `a2a:fence:{threadId}` | Counter, increased on each take | Task writes and side effects carry it |
 | `a2a:cancel:{taskId}` | Cancel request | The runner checks between steps |
@@ -60,25 +60,31 @@ An interrupt saves the graph state and waits without a time limit. A later reque
 
 ```mermaid
 flowchart TB
-    M["Request on any pod"] --> D{"messageId seen?"}
-    D -->|"yes"| T["Return the task"]
-    D -->|"no"| L{"Take lock on thread"}
-    L -->|"busy"| Q["Reject or queue"]
+    M["Request on any pod"] --> D{"messageId known?"}
+    D -->|"accepted or done"| T["Return the task"]
+    D -->|"pending"| Q["Answer busy: retry"]
+    D -->|"new: claim as pending"| L{"Take lock on thread"}
+    L -->|"busy"| X["Remove claim, answer busy"]
     L -->|"taken"| K{"Task state"}
-    K -->|"new"| N["Invoke with input"]
-    K -->|"waiting for a human"| H["Invoke with resume value"]
-    K -->|"stale running"| C["Invoke with no input"]
+    K -->|"new"| N["Save input, accept, invoke"]
+    K -->|"waiting for a human"| A{"Approval names the<br/>pending action?"}
+    A -->|"no"| Z["Remove claim, reject as stale"]
+    A -->|"yes"| H["Save answer, accept,<br/>invoke with resume value"]
+    K -->|"stale running"| C["Sweeper: resume from checkpoint<br/>and saved input"]
     N --> W["Each step: checkpoint, task record, heartbeat, check cancel"]
     H --> W
     C --> W
-    W --> E["Save result, release lock, notify"]
+    W --> E["Save result, mark done,<br/>release lock, notify"]
     style L fill:#d44,stroke:#d44,color:#fff
     style E fill:#2a7,stroke:#2a7,color:#fff
 ```
 
 - **Important:** the checks before any invoke. **Not important:** which pod runs them.
-- A double click on "approve" is two requests. The message record and the lock stop the second resume.
-- A lock can expire during a slow model call. I renew it, and I send an idempotency key to every system that writes, since a lock alone is not a guarantee. The saver does not check my fencing token.
+- A double click on "approve" can carry two `messageId`s, so the message record and the lock do not stop a late second click from answering the **next** pause. Each approval names the action it approves, and I consume it once, in the same write that accepts the message.
+- An approval of a high-impact action also has to come from a human my server authenticated ([W2L3 16](../Week2_Lecture_3_MCP_MCP+Resources_Skills/16_Human_Confirmation_Across_AG-UI_A2A_And_MCP_Channels.md)). An answer from another agent over A2A is not that.
+- I put my own action ID into the interrupt payload, created in an earlier step so a re-run node keeps it. LangGraph also gives interrupts IDs and resumes by an ID-to-value map.
+- A pending claim expires if its pod dies, and the retry starts clean. After acceptance the sweeper finishes from the saved input.
+- A lock can expire during a slow model call. I renew it, and I send an idempotency key to external systems that write. That key does not guard graph state: the `langgraph-redis` savers do not check my fencing token. `ShallowRedisSaver` keeps one key per thread and overwrites it unconditionally, so a late owner can replace a newer checkpoint. `RedisSaver` writes a key per checkpoint and moves the latest pointer without a check.
 
 ## 6. Redis settings I check
 
@@ -101,6 +107,7 @@ Yes, Redis is the place, and the checkpointer is one part. It restores the agent
 ## Open questions
 
 - Which durability mode and saver do I run today?
+- How do I guard checkpoints against a late lock owner: a fencing check around the saver, a store with conditional writes, or stopping the run when lock renewal fails?
 - Which of my nodes write before an interrupt or without an idempotency key?
 - What resumes a run whose pod died?
 
@@ -114,6 +121,7 @@ Yes, Redis is the place, and the checkpointer is one part. It restores the agent
 | 4 | No automatic resume after a crash | Unverified: not stated on the pages read. Verify before presenting | Same pages | 2026-12-03 |
 | 5 | Redis saver modules and no expiry without a TTL | Agrees | [langgraph-redis](https://github.com/redis-developer/langgraph-redis) | 2026-12-03 |
 | 6 | Lock with expiry needs fencing; fsync each second can lose a lock | Agrees | [Locks](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/), [persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/), [eviction](https://redis.io/docs/latest/develop/reference/eviction/) | 2026-12-03 |
+| 7 | The savers write checkpoints without an ownership or version check; interrupts have IDs | Agrees for the code read; `RedisSaver` file read in part | [shallow.py](https://github.com/redis-developer/langgraph-redis/blob/main/langgraph/checkpoint/redis/shallow.py), [saver](https://github.com/redis-developer/langgraph-redis/blob/main/langgraph/checkpoint/redis/__init__.py), [interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) | 2026-12-04 |
 
 ## Sources
 

@@ -59,7 +59,7 @@ Required in the proto file: all rows marked yes.
 | `securitySchemes`, `securityRequirements` | No | How to authenticate | The method, never a secret |
 | `provider`, `documentationUrl`, `iconUrl`, `signatures` | No | Publisher and proof | Organization details |
 
-The figure's card leaves out two required fields: `protocolVersion` in the interface and `tags` in the skill. With them:
+The figure's card leaves out two required fields: `protocolVersion` in the interface and `tags` in the skill. This excerpt, not a whole card, shows the two parts with them:
 
 ```json
 {

@@ -87,7 +87,7 @@ flowchart LR
     A["Each member answers alone"] --> D["4 discussion rounds, random order"]
     Z["More members (group decision tasks)"] -.->|"worse against the expert"| M
     D --> M["Compromise instead of deference to the expert"]
-    M --> Q{"Expert named?"}
+    M --> Q{"Best member for<br/>this question named?"}
     Q -->|"no"| N["Vote: below the best member on 5 of 5"]
     Q -->|"yes"| Y["Vote: above the best member on 4 of 5"]
     style M fill:#d44,stroke:#d44,color:#fff
@@ -98,9 +98,9 @@ flowchart LR
 |---|---|---|---|---|---|
 | Best individual member | 86.5 | 78.0 | 52.0 | 29.0 | 73.5 |
 | Team, expert not named | 86.0 | 76.0 | 51.0 | 28.0 | 63.0 |
-| Team, expert named | 86.0 | 83.0 | 60.0 | 36.0 | 75.0 |
+| Team, expert named per question | 86.0 | 83.0 | 60.0 | 36.0 | 75.0 |
 
-The comparison with the best member is mine, from the paper's table, on 100 problems per benchmark. Its headline gap of 6.3% to 41.1% is against "at least one member was right". The link between compromise and the gap is a correlation. Teams still matched or beat the average member. This tests talking and voting, not work through a shared workspace.
+The comparison with the best member is mine, from the paper's table, on 100 problems per benchmark. Its headline gap of 6.3% to 41.1% is against "at least one member was right". "Named" means told for each question which agent was best informed, judged on the answers given before discussion (the most accurate model if none was right), in prompts optimized per benchmark; one says that answer is known to be correct. This is far more than a name. The link between compromise and the gap is a correlation. Teams still matched or beat the average member. This tests talking and voting, not work through a shared workspace.
 
 ## 6. Team, swarm and hierarchy
 
@@ -140,7 +140,7 @@ The workspace carries the team: goal, claims, results. Messages are optional. Pa
 | 2 | 16 agents, no orchestrator, no other messaging, git and lock files, about $20,000, about 100,000 lines | Agrees | [Anthropic engineering](https://www.anthropic.com/engineering/building-c-compiler), read. One experiment | 2026-12-03 |
 | 3 | The kernel task made agents overwrite each other, and GCC as a reference split the work | Agrees | Same post | 2026-12-03 |
 | 4 | Claude Code teams have a shared task list, file-locked claims, direct messages and a fixed lead | Agrees | [Agent teams](https://code.claude.com/docs/en/agent-teams), experimental. May age | 2026-12-03 |
-| 5 | Self-organizing teams can trail their best member; larger teams do worse | Agrees, narrow | [arXiv 2602.01011](https://arxiv.org/abs/2602.01011) v4, appendices partly summarized | 2026-12-03 |
+| 5 | Self-organizing teams can trail their best member; larger teams do worse | Agrees, narrow | [arXiv 2602.01011](https://arxiv.org/abs/2602.01011) v4 (sections 3.1, 3.3, 4.2, appendix G) | 2026-12-04 |
 | 6 | A blackboard-only design competes with other multi-agent methods | Agrees | [arXiv 2507.01701](https://arxiv.org/html/2507.01701v1): 81.68 against 80.56 average for the next multi-agent method | 2026-12-03 |
 | 7 | LangGraph swarm keeps one active agent that hands off, and boids flock from local rules | Agrees | [Reference](https://reference.langchain.com/python/langgraph-swarm), [Boids](https://en.wikipedia.org/wiki/Boids), search summaries. Verify before presenting | 2026-12-03 |
 | 8 | A2A defines no shared task list or claiming between peers | Unverified | My reading of the [A2A spec](https://a2a-protocol.org/latest/specification/). Verify before presenting | 2026-12-03 |

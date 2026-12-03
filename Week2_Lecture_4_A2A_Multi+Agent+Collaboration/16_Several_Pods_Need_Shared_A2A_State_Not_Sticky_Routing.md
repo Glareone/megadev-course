@@ -66,7 +66,7 @@ flowchart TB
 | Read from any pod | Tasks in Redis | `VersionedDatabaseTaskStore`, SQL |
 | No lost update | Versioned compare-and-set | Included |
 | One run per task | Lock with expiry and a fencing version | **Mine to add** |
-| One run per message | Record `messageId` before executing | **Mine to add** |
+| One run per message | Claim `messageId`, accept it only once its input is saved | **Mine to add** |
 | Pod dies mid-task | Heartbeat, then fail or rerun | **Mine to add**, open issue 1324 |
 | Cancel | A signal the running pod checks | Takes effect at the owner's next save |
 | Streams from another pod | Redis Streams | `DatabaseTaskEventStream`, polls the table |
@@ -82,19 +82,29 @@ sequenceDiagram
     participant P as Any pod
     participant R as Shared state
     C->>P: send, messageId, returnImmediately
-    P->>R: record messageId, create task
+    P->>R: claim messageId as pending, with expiry
+    Note over P,R: A known messageId returns its task, or busy while pending
     P->>R: take the run lock
-    P-->>C: task ID
-    P->>R: heartbeat, state, artifacts
+    alt lock busy
+        P->>R: remove my claim
+        P-->>C: busy, retry
+    else lock taken
+        P->>R: if the claim is still mine: save input, accept, list as running
+        P-->>C: task ID
+        P->>R: heartbeat, state, artifacts
+        P->>R: mark message done, release lock
+    end
     C->>P: GET task, may be another pod
     P->>R: read
     P-->>C: state
 ```
 
+A claim is not an acceptance. A rejected message loses its claim, so the retry counts. A pod that dies while the claim is pending lets it expire, and the retry starts clean. After acceptance the input is saved, so the sweeper can finish the work. [17](17_Checkpointer_Restores_The_Agent_Redis_Records_Coordinate_The_Pods.md) has the records.
+
 | Order | Step |
 |---|---|
 | 1 | Tasks in shared storage, read by `GetTask` |
-| 2 | `messageId` record and per-task lock before any side effect |
+| 2 | `messageId` claim and per-task lock before any side effect |
 | 3 | Heartbeat and a sweeper for abandoned tasks |
 | 4 | Graceful shutdown: stop taking work, finish or hand over. Kubernetes allows 30 seconds by default before `SIGKILL` |
 | 5 | Only then `returnImmediately`, polling and push |
@@ -103,7 +113,7 @@ Sticky routing is not my fix: it does not survive a pod restart, and outside cal
 
 ## 6. The test before I trust it
 
-With three pods: send and read until each pod has answered; resend one `messageId`; send a follow-up during a run; cancel a run that writes nothing; kill the owner mid-task; deliver a webhook to a pod that did not start the work.
+With three pods: send and read until each pod has answered; resend one `messageId`; send a follow-up during a run and retry it after the rejection; approve twice with different `messageId`s; cancel a run that writes nothing; kill the owner mid-task; deliver a webhook to a pod that did not start the work.
 
 ## Cautions
 

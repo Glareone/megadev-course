@@ -2,7 +2,7 @@
 
 > Front Door states that it does not support Server-Sent Events, which carry streaming in the JSON-RPC and HTTP+JSON bindings. A long task therefore returns an ID at once, and the caller learns the rest by push or by reading the task. Every channel that stays open has a time limit, WebSocket included.
 
-Related: [04 JSON-RPC envelope vs A2A contract](04_JSON-RPC_Envelope_Vs_A2A_Contract.md) · [14 JSON-RPC and the weight of A2A](14_JSON-RPC_Carries_A2A_And_Weight_Depends_On_What_I_Use.md) · [13 Agent Card is what I publish](13_Agent_Card_Is_What_I_Publish.md)
+Related: [04 JSON-RPC envelope vs A2A contract](04_JSON-RPC_Envelope_Vs_A2A_Contract.md) · [14 JSON-RPC and the weight of A2A](14_JSON-RPC_Carries_A2A_And_Weight_Depends_On_What_I_Use.md) · [13 Agent Card is what I publish](13_Agent_Card_Is_What_I_Publish.md) · [16 Several pods need shared state](16_Several_Pods_Need_Shared_A2A_State_Not_Sticky_Routing.md) · [17 Checkpointer and Redis](17_Checkpointer_Restores_The_Agent_Redis_Records_Coordinate_The_Pods.md)
 
 Source: S02E04 lesson, "Agent2Agent", the A2A spec and proto file (main branch, release 1.0.0), A2A proposal 1864 and Microsoft Learn pages on Front Door, checked on 2026-12-03. My setup: the HTTP+JSON binding, `POST /message:send`.
 
@@ -68,6 +68,7 @@ sequenceDiagram
 | Card: `pushNotifications` true only if I built it | The flag is a promise |
 | Read the task after any reconnect or quiet period | A reconnecting client may miss updates, and push guarantees one delivery attempt |
 | Make sends safe to repeat | A timeout does not say whether the work started |
+| With several instances, share the task store first | A later `GetTask` may reach another instance ([16](16_Several_Pods_Need_Shared_A2A_State_Not_Sticky_Routing.md)) |
 | Reuse connections when polling | A new connection per read is what wastes sockets |
 
 ## 4. If I also offer WebSocket

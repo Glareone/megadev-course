@@ -24,6 +24,8 @@ flowchart LR
         N5 --> N13["13 What my card exposes"]
         N4 --> N14["14 JSON-RPC and the weight of A2A"]
         N14 --> N15["15 A2A behind Front Door"]
+        N15 --> N16["16 Several pods"]
+        N16 --> N17["17 Checkpointer and Redis"]
     end
     N1 -.->|"the same test across a business boundary"| N4
     N2 -.->|"a worker or judge that needs a contract"| N4
@@ -57,6 +59,8 @@ flowchart LR
 | [13_Agent_Card_Is_What_I_Publish.md](13_Agent_Card_Is_What_I_Publish.md) | What my card exposes | Why the card exists, what each field tells a stranger, and how an auto-built card publishes tool names | agent card, exposure, ADK, auto-built, well-known |
 | [14_JSON-RPC_Carries_A2A_And_Weight_Depends_On_What_I_Use.md](14_JSON-RPC_Carries_A2A_And_Weight_Depends_On_What_I_Use.md) | JSON-RPC and the weight of A2A | One SendMessage request, three bindings over one data model, what a small agent must carry and what the complexity claim rests on | json-rpc, binding, message, parts, complexity, capabilities |
 | [15_A2A_Behind_Front_Door_Long_Work_Must_Survive_A_Closed_Channel.md](15_A2A_Behind_Front_Door_Long_Work_Must_Survive_A_Closed_Channel.md) | A2A behind Front Door | Which update options work behind Front Door, their limits, and how long work survives a closed channel | front door, SSE, websocket, polling, push, gRPC, timeout |
+| [16_Several_Pods_Need_Shared_A2A_State_Not_Sticky_Routing.md](16_Several_Pods_Need_Shared_A2A_State_Not_Sticky_Routing.md) | Several pods need shared state | Inside the cluster and from outside, any request may reach any pod: task store, run lock, callbacks and shutdown | kubernetes, replicas, redis, task store, idempotency, lease |
+| [17_Checkpointer_Restores_The_Agent_Redis_Records_Coordinate_The_Pods.md](17_Checkpointer_Restores_The_Agent_Redis_Records_Coordinate_The_Pods.md) | Checkpointer and Redis | What a checkpointer restores, what it does not, and the Redis records that let any pod continue safely | checkpointer, LangGraph, interrupt, HITL, lock, durability |
 
 ## Related review reminders
 

@@ -2,7 +2,7 @@
 
 > The card answers four questions a caller has before the first message: who is this, where and how do I connect, what do I send, and what can I ask for. A hand-written card holds only what I choose. An auto-built one is made from my agent's code, and in ADK that includes tool names, tool descriptions and sub-agents.
 
-Related: [05 Agent Card](05_Agent_Card.md) · [11 Caller gets only its own tools](11_Caller_Gets_Only_Its_Own_Tools.md) · [12 Client and server are roles](12_A2A_Client_And_Server_Are_Roles_Per_Task.md) · [14 JSON-RPC and the weight of A2A](14_JSON-RPC_Carries_A2A_And_Weight_Depends_On_What_I_Use.md) · [15 A2A behind Front Door](15_A2A_Behind_Front_Door_Long_Work_Must_Survive_A_Closed_Channel.md)
+Related: [05 Agent Card](05_Agent_Card.md) · [11 Caller gets only its own tools](11_Caller_Gets_Only_Its_Own_Tools.md) · [12 Client and server are roles](12_A2A_Client_And_Server_Are_Roles_Per_Task.md) · [14 JSON-RPC and the weight of A2A](14_JSON-RPC_Carries_A2A_And_Weight_Depends_On_What_I_Use.md) · [15 A2A behind Front Door](15_A2A_Behind_Front_Door_Long_Work_Must_Survive_A_Closed_Channel.md) · [16 Several pods need shared state](16_Several_Pods_Need_Shared_A2A_State_Not_Sticky_Routing.md)
 
 Source: S02E04 lesson, "Agent2Agent" with figure 11, the A2A proto file, ADK's card builder and quickstart, checked on 2026-12-03. [05](05_Agent_Card.md) covers discovery, caching, the extended card and card poisoning. This note covers why the card exists and what it exposes.
 

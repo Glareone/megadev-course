@@ -1,8 +1,8 @@
-# 16. A confirmation is a server-held fact that every channel only fills in: one pending record, resolved from AG-UI, A2A, MCP elicitation or an MCP App button, and checked by the server before the action runs
+# 16. A confirmation is a server-held fact that every channel only fills in: one pending record, resolved from AG-UI, A2A, MCP elicitation or an MCP App button, and checked by the server before the action runs, and a high-impact one waits until my server has authenticated the human
 
-> Hosts differ in how they ask a human, and some let hooks, autopilot or policy answer for the human, so a button or a host approval cannot be proof. The proof is a server record minted for one action, bound to the tenant, the principal and a hash of the parameters, resolved once through any channel and consumed by the server before the action runs.
+> Hosts differ in how they ask a human, and some let hooks, autopilot or policy answer for the human, so a button or a host approval cannot be proof. I keep a server record for one action, bound to the tenant, the principal and a hash of the parameters. The record limits what can run. For a high-impact action it runs only after the approval arrives through a path where my server authenticates the human.
 
-Related: [15 MCP Apps and the lecturer's preview tool](15_MCP_Apps_And_The_Lecturers_Preview_Tool.md) · [20 Sandbox against jailbreak and prompt injection](20_Sandbox_Against_Jailbreak_And_Prompt_Injection_Per_Tenant.md) · [07 Policy resource from the check rules](07_MCP_Resource_Policy_Text_From_The_Check_Rules.md) · [W2L1 14 Tool approval, durable waits](../Week2_Lecture_1_Agent_Primitives/14_Tool_Approval_Durable_Waits.md) · [W2L1 04 HITL and execution isolation](../Week2_Lecture_1_Agent_Primitives/04_HITL_And_Execution_Isolation.md) · [14 MCP events in real systems](14_MCP_Events_In_Real_Systems.md) · [05 HATEOAS in MCP tool results](05_HATEOAS_In_MCP_Tool_Results_Spotify_Example.md) · [W2L4 01 Five reasons a task earns a subagent](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/01_Five_Reasons_A_Task_Earns_A_Subagent.md) · [W2L4 02 Worker and judge are two roles](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) · [W2L4 04 JSON-RPC envelope vs A2A contract](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/04_JSON-RPC_Envelope_Vs_A2A_Contract.md) · [W2L4 05 Agent Card](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/05_Agent_Card.md)
+Related: [15 MCP Apps and the lecturer's preview tool](15_MCP_Apps_And_The_Lecturers_Preview_Tool.md) · [20 Sandbox against jailbreak and prompt injection](20_Sandbox_Against_Jailbreak_And_Prompt_Injection_Per_Tenant.md) · [07 Policy resource from the check rules](07_MCP_Resource_Policy_Text_From_The_Check_Rules.md) · [W2L1 14 Tool approval, durable waits](../Week2_Lecture_1_Agent_Primitives/14_Tool_Approval_Durable_Waits.md) · [W2L1 04 HITL and execution isolation](../Week2_Lecture_1_Agent_Primitives/04_HITL_And_Execution_Isolation.md) · [14 MCP events in real systems](14_MCP_Events_In_Real_Systems.md) · [05 HATEOAS in MCP tool results](05_HATEOAS_In_MCP_Tool_Results_Spotify_Example.md) · [W2L4 01 Five reasons a task earns a subagent](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/01_Five_Reasons_A_Task_Earns_A_Subagent.md) · [W2L4 02 Worker and judge are two roles](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) · [W2L4 04 JSON-RPC envelope vs A2A contract](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/04_JSON-RPC_Envelope_Vs_A2A_Contract.md) · [W2L4 05 Agent Card](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/05_Agent_Card.md) · [W2L4 11 Caller gets only its own tools](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/11_Caller_Gets_Only_Its_Own_Tools.md) · [W2L4 17 Checkpointer and Redis](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/17_Checkpointer_Restores_The_Agent_Redis_Records_Coordinate_The_Pods.md)
 
 Source: S02E03 transcript (elicitation with Goose, `decide_exchange`). My setup as I describe it: a React card component that talks to my agent over AG-UI or A2A with HITL confirmation buttons, a stateless MCP server with external tools, users on Claude Code, Copilot and ChatGPT. MCP spec 2026-07-28 (elicitation, multi round-trip requests, tools), AG-UI docs, A2A 1.0 spec, LangGraph interrupts, host docs, read on 2026-11-24.
 
@@ -40,7 +40,7 @@ My cards' buttons are HITL confirmations. **On Claude Code, Copilot and ChatGPT,
 - ChatGPT's annotations "only influence how ChatGPT or Codex frames the tool call... servers must still enforce their own authorization logic". The MCP spec says annotations are untrusted unless the server is trusted, and that a human SHOULD be able to deny tool calls.
 - OWASP LLM06 says the same: authorization downstream, human approval for high-impact actions.
 
-So `accept` proves that a client answered. It does not prove that a person did, and a model-callable "confirm" tool lets a hijacked model approve itself.
+So `accept` shows that a client answered. It does not prove that a person did, and a valid pending record does not either: it proves which action is waiting. The MCP elicitation and round-trip pages give a server no way to verify that a human answered, and a model-callable "confirm" tool lets a hijacked model approve itself.
 
 ## 4. The design (my reasoning)
 
@@ -55,7 +55,9 @@ flowchart TB
     C2 --> R
     C3 --> R
     C4 --> R
-    R --> X["Execution check<br/>same tenant and principal, same hash,<br/>not expired, consumed once"]
+    R --> H{"High impact: did my server<br/>authenticate the human?"}
+    H -->|"no"| W2["Stays pending"]
+    H -->|"yes, or low impact"| X["Execution check<br/>same tenant and principal, same hash,<br/>not expired, consumed once"]
     X --> A["Action runs"]
 ```
 
@@ -64,6 +66,7 @@ sequenceDiagram
     participant C as Client (host)
     participant S as My stateless MCP server
     participant R as Redis, tenant-scoped
+    Note over C,R: Low-impact action answered by a form
     C->>S: tools/call write_action
     S->>R: mint pending p1 with hash and expiry
     S-->>C: InputRequiredResult: elicitation, requestState signed with p1, principal, TTL
@@ -76,6 +79,7 @@ sequenceDiagram
 - The first call never writes. It mints the record.
 - `requestState` is attacker-controlled input. It carries only the id, principal, expiry and hash under HMAC or AEAD, and the record lives in Redis under the tenant key. The spec says single use "MUST" be enforced server-side.
 - The confirm path is never a tool the model can call alone: elicitation, my UI, or an app-only tool (`visibility: ["app"]`).
+- **High impact needs proof of the human:** my own UI with the user's authenticated session, or URL-mode elicitation to my page, where the spec requires me to verify who opens it. A form answer, an app button through a third-party host, an agent's A2A reply or a host approval only leaves the action pending.
 - A decline or cancel closes the record. Expiry is short.
 - Where a host offers only its own approval, a high-risk tool returns a proposal and does not commit.
 - Every state change is logged with the tenant id (note 20).
@@ -94,10 +98,10 @@ Copilot CLI's MCP docs mention none of these, and I did not check the Copilot co
 
 - One pending record, several channels. For my own agent the pause is a LangGraph `interrupt()`, which needs a checkpointer and a thread id, and side effects before it must be idempotent. AG-UI projects it, and the interrupt id can be the pending id.
 - For MCP the tool call is stateless, so the Redis record is the durable part and `requestState` only points to it.
-- The card in a View shows the proposal. The proof is the record, not the button.
+- The card in a View shows the proposal. The button is not proof, and the record alone is not either.
 - The lecturer's approach is elicitation: my server defines the question and the allowed answers, the host draws the form and controls the wait, the run id travels in the form's message, and the answer resumes the saved workflow. His words: "Elicitation handles collecting the answer through another client, and our workflow and database still manage the business process in its saved state." This is the same split as my pending record: the channel collects, the server holds the state.
 - Two differences. His run id sits in a visible message, so the resume must check that the same principal answers, while the stateless spec carries the id in an integrity-protected `requestState`. A form holds only flat primitive fields, so a rich proposal needs an App.
-- For a confirm or decline, his rule ("use elicitation when the client's form is enough") points to elicitation first, and an App for the rich card.
+- For a low-impact confirm or decline, his rule ("use elicitation when the client's form is enough") points to elicitation first, and an App for the rich card.
 
 ## 7. Cautions
 
@@ -107,7 +111,7 @@ Copilot CLI's MCP docs mention none of these, and I did not check the Copilot co
 
 ## Summary
 
-Third-party hosts can ask a human in several ways and cannot always prove it. I keep the proof on my server: a pending record per action, resolved once through any channel, checked and consumed before the action runs.
+Third-party hosts can ask a human in several ways and cannot prove it to me. A pending record per action fixes what may run, once. High-impact actions wait until my server has authenticated the human.
 
 ## Open questions
 
@@ -135,6 +139,7 @@ Third-party hosts can ask a human in several ways and cannot always prove it. I 
 | 13 | OWASP: authorization downstream, human approval for high impact | **Agrees** | [LLM06](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) | 2026-11-24 |
 | 14 | The lecturer's elicitation keeps the run id in the form's message and resumes the saved workflow, and the workflow and database hold the state | **Lecture-specific**, transcript quote | S02E03 transcript | 2026-11-24 |
 | 15 | The pending-record design | **Unverified**, my reasoning. Verify before presenting | | 2026-11-24 |
+| 16 | A server gets no proof from these pages that a human answered; user identity must be verified server-side, also in URL mode | **Agrees**, the absence is my reading | [Elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation), [MRTR](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr) | 2026-12-04 |
 
 ## Sources
 

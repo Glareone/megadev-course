@@ -75,7 +75,7 @@ It is a hint that a host may ignore, so the question is where a short text chang
 | A rule that must hold | No: code | A host may ignore the field |
 | Hosts where use is not confirmed (Claude API connector, VS Code) | Optional | No confirmed gain there, and no harm |
 
-If I add it: a self-contained first line (Pi uses it when no description is configured, Codex weights the first 512 characters), well under 4,096 characters, nothing already in a description.
+If I add it: a self-contained first line (Pi uses it when no description is configured, Codex advises a self-contained first 512 characters), well under 4,096 characters, nothing already in a description.
 
 ## 6. Consequences of adding and of avoiding
 

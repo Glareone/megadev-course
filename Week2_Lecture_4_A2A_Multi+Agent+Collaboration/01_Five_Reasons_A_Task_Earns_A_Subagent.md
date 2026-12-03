@@ -2,7 +2,7 @@
 
 > I hand a task to a subagent only when all five hold: it is a whole task with a stopping point, it needs its own slice of context, it needs a model's judgment, it can run on its own or in parallel, and its result has a shape the parent can use. If one fails, a tool call, plain code or the main loop does it better.
 
-Related: [02 Worker and judge are two roles](02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) · [03 Fan-out, fan-in and judgement](03_Fan-Out_Fan-In_Judgement.md) · [04 JSON-RPC envelope vs A2A contract](04_JSON-RPC_Envelope_Vs_A2A_Contract.md) · [05 Agent Card](05_Agent_Card.md) · [Lecture 2: 12 Subagents vs. workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [Lecture 4: 07 Multi-agent coordination](../Lecture_4_Harness/07_Multi_Agent_Coordination.md) · [W2L2 01 LLM vs classification](../Week2_Lecture_2_Building_an_Agent/01_LLM_vs_Classification.md) · [W2L3 16 Human confirmation across channels](../Week2_Lecture_3_MCP_MCP+Resources_Skills/16_Human_Confirmation_Across_AG-UI_A2A_And_MCP_Channels.md)
+Related: [02 Worker and judge are two roles](02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) · [03 Fan-out, fan-in and judgement](03_Fan-Out_Fan-In_Judgement.md) · [04 JSON-RPC envelope vs A2A contract](04_JSON-RPC_Envelope_Vs_A2A_Contract.md) · [05 Agent Card](05_Agent_Card.md) · [Lecture 2: 12 Subagents vs. workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [Lecture 4: 07 Multi-agent coordination](../Lecture_4_Harness/07_Multi_Agent_Coordination.md) · [W2L2 01 LLM vs classification](../Week2_Lecture_2_Building_an_Agent/01_LLM_vs_Classification.md) · [W2L3 16 Human confirmation across channels](../Week2_Lecture_3_MCP_MCP+Resources_Skills/16_Human_Confirmation_Across_AG-UI_A2A_And_MCP_Channels.md) · [06 Leader, coordinator, worker](06_Leader_Coordinator_Worker.md)
 
 Source: S02E04 audio transcript (the retail-agent demo: shoe assessment by subagents, supplier agent over A2A) and the S02E04 written lesson (`s02e04-transcript.md`, `s02e04-multi-agent-collaboration.md`). The five criteria are my reading of how the demo decides; the demo never lists them as five. Checked against vendor docs and posts on 2026-12-01.
 
@@ -121,7 +121,7 @@ Five gates decide: complete, own context, judgment, independent, clear result. F
 | 10 | Multi-agent works best when writes stay single-threaded, and a review agent with clean context improves a generator-verifier loop | Agrees | [Cognition, Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) (2026-04-22). The bug numbers are Cognition's own | 2026-12-01 |
 | 11 | Agents should share full traces, since actions carry implicit decisions | Agrees | [Cognition, Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) (2025-06-12). Its "fragile systems" verdict for 2025 is narrowed by the 2026 follow-up | 2026-12-01 |
 | 12 | A2A agents collaborate without sharing internal thoughts, plans or tool implementations | Agrees | [A2A spec 1.0.0](https://a2a-protocol.org/latest/specification/), section 1.2, verbatim | 2026-12-01 |
-| 13 | MCP connects an agent to tools, A2A connects agents as peers | Unverified | A2A spec Appendix B, read through a summary only. Verify before presenting | 2026-12-01 |
+| 13 | MCP connects an agent to tools, A2A connects agents as peers | Agrees | [A2A spec](https://github.com/a2aproject/A2A/blob/main/docs/specification.md), Appendix B | 2026-12-03 |
 
 ## Sources
 

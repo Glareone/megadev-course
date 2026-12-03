@@ -236,7 +236,7 @@ rg -n "(curl|wget|Invoke-WebRequest|base64|eval|\|\s*(sh|bash))" skill-dir/
 - **Fine-grained control:** deny the Skill tool or use rules like `Skill(deploy *)`; `skillOverrides` can set a skill to `off`, `name-only` or `user-invocable-only` without editing its file.
 - **Shell injection:** `disableSkillShellExecution: true` replaces `!` commands with a placeholder. Admins can set it in managed settings.
 - **Admin policy:** `allowManagedPermissionRulesOnly` makes Claude Code ignore `allowed-tools` in project and personal skills.
-- **Remember `allowed-tools` only pre-approves.** It does not restrict other tools.
+- **Remember `allowed-tools` only pre-approves.** It does not restrict other tools. In Claude Code the managed setting `allowManagedPermissionRulesOnly` ignores these grants from project and personal skills ([skills docs](https://code.claude.com/docs/en/skills), from a page summary, verify before presenting).
 - **Defensive system prompt:** tell the agent that skill content is untrusted guidance and must not trigger secret access, exfiltration or irreversible actions without asking.
 - **Least privilege:** run unfamiliar skills in a sandbox or throwaway project with no secrets, and watch tool calls the first time.
 - **Remote skills (MCP):** the spec requires approval before loading, size and SHA-256 digest checks, the server's identity attached, and per-skill approval for anything that runs code (see lecture 1, note 12).

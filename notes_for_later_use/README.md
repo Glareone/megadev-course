@@ -11,7 +11,7 @@ flowchart LR
     E1["S02E01 reminders (18)"] --> L1["Week 2, Lecture 1: Agent primitives"]
     E2["S02E02 reminders (17)"] --> L2["Week 2, Lecture 2: Building an agent"]
     E3["S02E03 reminders (14)"] --> L3["Week 2, Lecture 3: MCP, resources and skills"]
-    E4["S02E04 reminders (3)"] --> L4["Week 2, Lecture 4: A2A and multi-agent collaboration"]
+    E4["S02E04 reminders (5)"] --> L4["Week 2, Lecture 4: A2A and multi-agent collaboration"]
     style E4 fill:#d44,stroke:#d44,color:#fff
 ```
 
@@ -94,3 +94,5 @@ Lecture README: [Week 2, Lecture 4](../Week2_Lecture_4_A2A_Multi+Agent+Collabora
 | [2026-12-01-test-a-cheap-judge-on-seeded-bugs-s02e04-note-02.md](2026-12-01-test-a-cheap-judge-on-seeded-bugs-s02e04-note-02.md) | Test a cheap judge on seeded bugs | Measure catch rate and cost of a cheap other-family judge over a strong writer before I trust it | judge, seeded bugs, catch rate, cost per task | 02 |
 | [2026-12-02-json-rpc-or-a2a-for-my-agent-links-s02e04-note-04.md](2026-12-02-json-rpc-or-a2a-for-my-agent-links-s02e04-note-04.md) | Which agent links need A2A | List my agent links and mark each A2A, plain call or MCP, and re-check the spec inconsistencies | json-rpc, a2a, binding, agent card | 04 |
 | [2026-12-03-experiment-with-parallel-execution-on-open-problems-s02e04-note-09.md](2026-12-03-experiment-with-parallel-execution-on-open-problems-s02e04-note-09.md) | Experiment with parallel execution | Try swarm, parallel search and recovery on one scorable problem and compare cost, pass rate and gaming | parallel execution, swarm, verifier, recovery, loop | 09 |
+| [2026-12-03-when-should-my-a2a-links-work-both-ways-s02e04-note-12.md](2026-12-03-when-should-my-a2a-links-work-both-ways-s02e04-note-12.md) | When a link should work both ways | Find a case where a sub-agent starts its own task, and what it needs | two-way, client, server, peer | 12 |
+| [2026-12-03-read-what-my-agent-cards-expose-s02e04-note-13.md](2026-12-03-read-what-my-agent-cards-expose-s02e04-note-13.md) | Read what my cards expose | Fetch my own cards, find who builds them and what the caller uses | agent card, exposure, why and how | 13 |

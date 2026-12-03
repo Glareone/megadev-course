@@ -1,6 +1,6 @@
 # Week 2, Lecture 4: A2A and multi-agent collaboration
 
-> When a task deserves its own agent, who judges its result and with which model, how fan-out and fan-in work, how leaders, coordinators and workers stack, how a team works through a shared workspace, what makes a swarm, when parallel agents can take an open problem and recover from errors, and what the A2A contract and its Agent Card add to a plain call.
+> When a task deserves its own agent, who judges its result and with which model, how fan-out and fan-in work, how leaders, coordinators and workers stack, how a team works through a shared workspace, what makes a swarm, when parallel agents can take an open problem and recover from errors, what the A2A contract and its Agent Card add to a plain call, which tools an agent may use for a caller, and why client and server are roles in one task.
 
 Source: the S02E04 written lesson and the audio transcript (a retail-agent demo with A2A and subagents), checked against vendor docs and the A2A spec from 2026-12-01 to 2026-12-03. Related: [Week 2, Lecture 3: MCP, resources and skills](../Week2_Lecture_3_MCP_MCP+Resources_Skills/README.md) · [Lecture 2: 12 Subagents vs. workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [root README](../README.md)
 
@@ -19,6 +19,9 @@ flowchart LR
     end
     subgraph AP["A2A protocol"]
         N4["04 JSON-RPC envelope vs A2A contract"] --> N5["05 Agent Card"]
+        N5 --> N11["11 Caller gets only its own tools"]
+        N11 --> N12["12 Client and server are roles"]
+        N5 --> N13["13 What my card exposes"]
     end
     N1 -.->|"the same test across a business boundary"| N4
     N2 -.->|"a worker or judge that needs a contract"| N4
@@ -47,6 +50,9 @@ flowchart LR
 |---|---|---|---|
 | [04_JSON-RPC_Envelope_Vs_A2A_Contract.md](04_JSON-RPC_Envelope_Vs_A2A_Contract.md) | JSON-RPC envelope vs A2A contract | JSON-RPC only frames a call, A2A defines the agent contract on top with three bindings, and an SDK can hide a plain-RPC contract | json-rpc, a2a, binding, agent card, sdk, acp |
 | [05_Agent_Card.md](05_Agent_Card.md) | Agent Card | The card is a sub-agent's published contract for connection facts, and its free text stays out of the planning prompt | agent card, discovery, extended card, signature, card poisoning |
+| [11_Caller_Gets_Only_Its_Own_Tools.md](11_Caller_Gets_Only_Its_Own_Tools.md) | Caller gets only its own tools | An agent talking to another agent gets only the tools that caller may use; a prompt rule does not hold | privacy, oversharing, confused deputy, authorization, tool boundary |
+| [12_A2A_Client_And_Server_Are_Roles_Per_Task.md](12_A2A_Client_And_Server_Are_Roles_Per_Task.md) | Client and server are roles | One agent can ask in one task and answer in another; a question back is not a second direction | client, server, peer, input-required, two-way, loops |
+| [13_Agent_Card_Is_What_I_Publish.md](13_Agent_Card_Is_What_I_Publish.md) | What my card exposes | Why the card exists, what each field tells a stranger, and how an auto-built card publishes tool names | agent card, exposure, ADK, auto-built, well-known |
 
 ## Related review reminders
 
@@ -57,3 +63,5 @@ All reminders for this episode, in note order. The index by episode is [notes_fo
 | [2026-12-01-test-a-cheap-judge-on-seeded-bugs-s02e04-note-02.md](../notes_for_later_use/2026-12-01-test-a-cheap-judge-on-seeded-bugs-s02e04-note-02.md) | Test a cheap judge on seeded bugs | Measure catch rate and cost of a cheap other-family judge over a strong writer before I trust it | judge, seeded bugs, catch rate |
 | [2026-12-02-json-rpc-or-a2a-for-my-agent-links-s02e04-note-04.md](../notes_for_later_use/2026-12-02-json-rpc-or-a2a-for-my-agent-links-s02e04-note-04.md) | Which agent links need A2A | List my agent links and mark each A2A, plain call or MCP, and re-check the spec inconsistencies | json-rpc, a2a, binding |
 | [2026-12-03-experiment-with-parallel-execution-on-open-problems-s02e04-note-09.md](../notes_for_later_use/2026-12-03-experiment-with-parallel-execution-on-open-problems-s02e04-note-09.md) | Experiment with parallel execution | Try swarm, parallel search and recovery on one scorable problem and compare cost, pass rate and gaming | parallel execution, swarm, verifier, recovery |
+| [2026-12-03-when-should-my-a2a-links-work-both-ways-s02e04-note-12.md](../notes_for_later_use/2026-12-03-when-should-my-a2a-links-work-both-ways-s02e04-note-12.md) | When a link should work both ways | Find a case where a sub-agent starts its own task, and what it needs | two-way, client, server, peer |
+| [2026-12-03-read-what-my-agent-cards-expose-s02e04-note-13.md](../notes_for_later_use/2026-12-03-read-what-my-agent-cards-expose-s02e04-note-13.md) | Read what my cards expose | Fetch my own cards, find who builds them and what the caller uses | agent card, exposure, why and how |

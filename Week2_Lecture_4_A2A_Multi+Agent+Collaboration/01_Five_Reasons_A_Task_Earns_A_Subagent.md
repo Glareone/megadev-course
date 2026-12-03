@@ -121,7 +121,7 @@ Five gates decide: complete, own context, judgment, independent, clear result. F
 | 10 | Multi-agent works best when writes stay single-threaded, and a review agent with clean context improves a generator-verifier loop | Agrees | [Cognition, Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) (2026-04-22). The bug numbers are Cognition's own | 2026-12-01 |
 | 11 | Agents should share full traces, since actions carry implicit decisions | Agrees | [Cognition, Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) (2025-06-12). Its "fragile systems" verdict for 2025 is narrowed by the 2026 follow-up | 2026-12-01 |
 | 12 | A2A agents collaborate without sharing internal thoughts, plans or tool implementations | Agrees | [A2A spec 1.0.0](https://a2a-protocol.org/latest/specification/), section 1.2, verbatim | 2026-12-01 |
-| 13 | MCP connects an agent to tools, A2A connects agents as peers | Unverified | A2A spec Appendix B, read through a summary only. Verify before presenting | 2026-12-01 |
+| 13 | MCP connects an agent to tools, A2A connects agents as peers | Agrees | [A2A spec](https://github.com/a2aproject/A2A/blob/main/docs/specification.md), Appendix B | 2026-12-03 |
 
 ## Sources
 

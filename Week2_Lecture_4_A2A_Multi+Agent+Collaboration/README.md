@@ -22,6 +22,8 @@ flowchart LR
         N5 --> N11["11 Caller gets only its own tools"]
         N11 --> N12["12 Client and server are roles"]
         N5 --> N13["13 What my card exposes"]
+        N4 --> N14["14 JSON-RPC and the weight of A2A"]
+        N14 --> N15["15 A2A behind Front Door"]
     end
     N1 -.->|"the same test across a business boundary"| N4
     N2 -.->|"a worker or judge that needs a contract"| N4
@@ -53,6 +55,8 @@ flowchart LR
 | [11_Caller_Gets_Only_Its_Own_Tools.md](11_Caller_Gets_Only_Its_Own_Tools.md) | Caller gets only its own tools | An agent talking to another agent gets only the tools that caller may use; a prompt rule does not hold | privacy, oversharing, confused deputy, authorization, tool boundary |
 | [12_A2A_Client_And_Server_Are_Roles_Per_Task.md](12_A2A_Client_And_Server_Are_Roles_Per_Task.md) | Client and server are roles | One agent can ask in one task and answer in another; a question back is not a second direction | client, server, peer, input-required, two-way, loops |
 | [13_Agent_Card_Is_What_I_Publish.md](13_Agent_Card_Is_What_I_Publish.md) | What my card exposes | Why the card exists, what each field tells a stranger, and how an auto-built card publishes tool names | agent card, exposure, ADK, auto-built, well-known |
+| [14_JSON-RPC_Carries_A2A_And_Weight_Depends_On_What_I_Use.md](14_JSON-RPC_Carries_A2A_And_Weight_Depends_On_What_I_Use.md) | JSON-RPC and the weight of A2A | One SendMessage request, three bindings over one data model, what a small agent must carry and what the complexity claim rests on | json-rpc, binding, message, parts, complexity, capabilities |
+| [15_A2A_Behind_Front_Door_Long_Work_Must_Survive_A_Closed_Channel.md](15_A2A_Behind_Front_Door_Long_Work_Must_Survive_A_Closed_Channel.md) | A2A behind Front Door | Which update options work behind Front Door, their limits, and how long work survives a closed channel | front door, SSE, websocket, polling, push, gRPC, timeout |
 
 ## Related review reminders
 
@@ -65,3 +69,4 @@ All reminders for this episode, in note order. The index by episode is [notes_fo
 | [2026-12-03-experiment-with-parallel-execution-on-open-problems-s02e04-note-09.md](../notes_for_later_use/2026-12-03-experiment-with-parallel-execution-on-open-problems-s02e04-note-09.md) | Experiment with parallel execution | Try swarm, parallel search and recovery on one scorable problem and compare cost, pass rate and gaming | parallel execution, swarm, verifier, recovery |
 | [2026-12-03-when-should-my-a2a-links-work-both-ways-s02e04-note-12.md](../notes_for_later_use/2026-12-03-when-should-my-a2a-links-work-both-ways-s02e04-note-12.md) | When a link should work both ways | Find a case where a sub-agent starts its own task, and what it needs | two-way, client, server, peer |
 | [2026-12-03-read-what-my-agent-cards-expose-s02e04-note-13.md](../notes_for_later_use/2026-12-03-read-what-my-agent-cards-expose-s02e04-note-13.md) | Read what my cards expose | Fetch my own cards, find who builds them and what the caller uses | agent card, exposure, why and how |
+| [2026-12-03-expose-my-a2a-agent-behind-front-door-s02e04-note-15.md](../notes_for_later_use/2026-12-03-expose-my-a2a-agent-behind-front-door-s02e04-note-15.md) | Expose my agent behind Front Door | Revisit the lecture record and check timeouts, push, polling and WebSocket in my setup | front door, polling, push, SSE, websocket |

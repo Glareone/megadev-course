@@ -2,7 +2,7 @@
 
 > I think of the side that opens an A2A connection as the orchestrator and the other as its worker. The protocol only says who starts a task. Two peers can each be both, if each runs a server and calls the other. That makes trust, tools and loop limits a question for both directions.
 
-Related: [11 Caller gets only its own tools](11_Caller_Gets_Only_Its_Own_Tools.md) · [05 Agent Card](05_Agent_Card.md) · [04 JSON-RPC envelope vs A2A contract](04_JSON-RPC_Envelope_Vs_A2A_Contract.md) · [06 Leader, coordinator, worker](06_Leader_Coordinator_Worker.md) · [W2L1 22 Threads vs A2A subagents](../Week2_Lecture_1_Agent_Primitives/22_Threads_Vs_A2A_Subagents.md) · [13 Agent Card is what I publish](13_Agent_Card_Is_What_I_Publish.md)
+Related: [11 Caller gets only its own tools](11_Caller_Gets_Only_Its_Own_Tools.md) · [05 Agent Card](05_Agent_Card.md) · [04 JSON-RPC envelope vs A2A contract](04_JSON-RPC_Envelope_Vs_A2A_Contract.md) · [06 Leader, coordinator, worker](06_Leader_Coordinator_Worker.md) · [W2L1 22 Threads vs A2A subagents](../Week2_Lecture_1_Agent_Primitives/22_Threads_Vs_A2A_Subagents.md) · [13 Agent Card is what I publish](13_Agent_Card_Is_What_I_Publish.md) · [14 JSON-RPC and the weight of A2A](14_JSON-RPC_Carries_A2A_And_Weight_Depends_On_What_I_Use.md)
 
 Source: S02E04 lesson, "Agent2Agent" with figure 10, the A2A spec (main branch, release 1.0.0) and key concepts page, two A2A issues and four arXiv papers, checked on 2026-12-03.
 

@@ -2,7 +2,7 @@
 
 > The classic definition asks for many simple agents, local interaction and no central control. That supports reading a swarm as tiny actors and a team as a few heavy players. Size is not the test, though. I ask two things: who decides who takes the task, and whether any member can replace another.
 
-Related: [07 Team of agents](07_Team_Of_Agents.md) · [06 Leader, coordinator, worker](06_Leader_Coordinator_Worker.md) · [03 Fan-out, fan-in and judgement](03_Fan-Out_Fan-In_Judgement.md) · [Lecture 4: 07 Multi-agent coordination](../Lecture_4_Harness/07_Multi_Agent_Coordination.md)
+Related: [07 Team of agents](07_Team_Of_Agents.md) · [06 Leader, coordinator, worker](06_Leader_Coordinator_Worker.md) · [03 Fan-out, fan-in and judgement](03_Fan-Out_Fan-In_Judgement.md) · [Lecture 4: 07 Multi-agent coordination](../Lecture_4_Harness/07_Multi_Agent_Coordination.md) · [09 Open-ended problems need a checkable answer](09_Open_Ended_Problems_Need_A_Checkable_Answer.md) · [10 Parallel recovery](10_Parallel_Recovery_Needs_Independence_And_Selection.md)
 
 Source: S02E04 lesson, "Swarm" with figure 7, checked against papers and vendor pages on 2026-12-03. My starting idea: swarm means tiny agent actors, team means heavy, advanced players.
 

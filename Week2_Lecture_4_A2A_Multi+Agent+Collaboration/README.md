@@ -1,6 +1,6 @@
 # Week 2, Lecture 4: A2A and multi-agent collaboration
 
-> When a task deserves its own agent, who judges its result and with which model, how fan-out and fan-in work, how leaders, coordinators and workers stack, how a team works through a shared workspace, what makes a swarm, and what the A2A contract and its Agent Card add to a plain call.
+> When a task deserves its own agent, who judges its result and with which model, how fan-out and fan-in work, how leaders, coordinators and workers stack, how a team works through a shared workspace, what makes a swarm, when parallel agents can take an open problem and recover from errors, and what the A2A contract and its Agent Card add to a plain call.
 
 Source: the S02E04 written lesson and the audio transcript (a retail-agent demo with A2A and subagents), checked against vendor docs and the A2A spec from 2026-12-01 to 2026-12-03. Related: [Week 2, Lecture 3: MCP, resources and skills](../Week2_Lecture_3_MCP_MCP+Resources_Skills/README.md) · [Lecture 2: 12 Subagents vs. workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [root README](../README.md)
 
@@ -14,6 +14,8 @@ flowchart LR
         N3 --> N6["06 Leader, coordinator, worker"]
         N6 --> N7["07 Team of agents"]
         N7 --> N8["08 Swarm"]
+        N8 --> N9["09 Open problems need a check"]
+        N9 --> N10["10 Parallel recovery"]
     end
     subgraph AP["A2A protocol"]
         N4["04 JSON-RPC envelope vs A2A contract"] --> N5["05 Agent Card"]
@@ -36,6 +38,8 @@ flowchart LR
 | [06_Leader_Coordinator_Worker.md](06_Leader_Coordinator_Worker.md) | Leader, coordinator, worker | A leader is the root position of a coordinator tree; the tree is better supported than peer links or a fixed third level, and A2A delegation needs my own depth, cycle, budget and authority guards | leader, coordinator, hierarchy, peer links, delegation depth |
 | [07_Team_Of_Agents.md](07_Team_Of_Agents.md) | Team of agents | Near-equal agents hold together through a shared workspace with safe task claiming; messages are optional, and talk-and-vote teams can trail their best member | team, shared workspace, task claim, lock files, stigmergy, swarm |
 | [08_Swarm.md](08_Swarm.md) | Swarm | A swarm is many replaceable agents that pick who acts themselves; small actors suit it, and many products called swarm keep an orchestrator or one active agent | swarm, self-selection, auction, local rule, replaceable agents, small models |
+| [09_Open_Ended_Problems_Need_A_Checkable_Answer.md](09_Open_Ended_Problems_Need_A_Checkable_Answer.md) | Open-ended problems | Parallel agents handle an open problem only as far as the environment can check the answer; a quorum measures agreement and is not verification | open-ended, verifier, parallel search, quorum, reward hacking |
+| [10_Parallel_Recovery_Needs_Independence_And_Selection.md](10_Parallel_Recovery_Needs_Independence_And_Selection.md) | Parallel recovery | A parallel agent rescues a run only if it stays independent of the error and the lead selects by check; a retry from the same place mostly repeats the fault | error propagation, recovery, loop, restart, rewind, selection |
 
 ### A2A protocol
 
@@ -52,3 +56,4 @@ All reminders for this episode, in note order. The index by episode is [notes_fo
 |---|---|---|---|
 | [2026-12-01-test-a-cheap-judge-on-seeded-bugs-s02e04-note-02.md](../notes_for_later_use/2026-12-01-test-a-cheap-judge-on-seeded-bugs-s02e04-note-02.md) | Test a cheap judge on seeded bugs | Measure catch rate and cost of a cheap other-family judge over a strong writer before I trust it | judge, seeded bugs, catch rate |
 | [2026-12-02-json-rpc-or-a2a-for-my-agent-links-s02e04-note-04.md](../notes_for_later_use/2026-12-02-json-rpc-or-a2a-for-my-agent-links-s02e04-note-04.md) | Which agent links need A2A | List my agent links and mark each A2A, plain call or MCP, and re-check the spec inconsistencies | json-rpc, a2a, binding |
+| [2026-12-03-experiment-with-parallel-execution-on-open-problems-s02e04-note-09.md](../notes_for_later_use/2026-12-03-experiment-with-parallel-execution-on-open-problems-s02e04-note-09.md) | Experiment with parallel execution | Try swarm, parallel search and recovery on one scorable problem and compare cost, pass rate and gaming | parallel execution, swarm, verifier, recovery |

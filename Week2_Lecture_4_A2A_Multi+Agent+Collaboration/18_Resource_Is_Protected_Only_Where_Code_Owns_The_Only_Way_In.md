@@ -105,6 +105,18 @@ A health check then finds what single writes cannot: a `done` task with no repor
 
 Code owns the resource and the only route to it. Rights are the overlap of user, agent and task. Contracts make writes checkable, identity fields come from the gate, and health checks watch the whole store.
 
+```mermaid
+flowchart LR
+    A["Agent asks"] --> G{"Gate owns the only route"}
+    I["Identity set by the gate"] --> G
+    C["Contract: shape checked"] --> G
+    G -->|"user, agent and task allow"| R[("Resource")]
+    G -->|"otherwise"| X["Refuse and log"]
+    H["Health checks"] -.-> R
+    style G fill:#d44,stroke:#d44,color:#fff
+    style R fill:#2a7,stroke:#2a7,color:#fff
+```
+
 ## Open questions
 
 - Which of my resources can an agent reach by two routes today?
@@ -128,6 +140,7 @@ Code owns the resource and the only route to it. Rights are the overlap of user,
 | 11 | Access is granted per session with least privilege, by dynamic policy | Agrees | [NIST SP 800-207](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf), tenets 3 and 4 | 2026-12-04 |
 | 12 | Delegation keeps the agent's own identity, unlike impersonation | Agrees | [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693.html) 1.1 | 2026-12-04 |
 | 13 | OpenFGA documents can inherit folder viewers, and results are filtered before the model | Agrees | [RAG authorization](https://openfga.dev/docs/modeling/agents/rag-authorization) | 2026-12-04 |
+| 14 | OKF 0.2 requires only `type`, treats trust tiers as advisory and tells consumers to tolerate broken links | Agrees | [OKF spec](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) | 2026-12-04 |
 
 ## Sources
 

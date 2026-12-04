@@ -108,7 +108,20 @@ Fitting work: migrating many records, converting many files by one rule that nee
 
 ## Summary
 
-Make each step tiny, give it only the state, reject bad-looking answers, vote until one leads, and measure the error rate first. It makes execution reliable where the plan is known, answers compare exactly, one sample is right more often than it gives the same wrong answer, and errors are not shared across samples. A wrong answer the model repeats wins the vote.
+Make each step tiny, give it only the state, reject bad-looking answers, vote until one leads, and measure the error rate first. This makes execution reliable where the plan is known and answers compare exactly. On each step the right answer must also be more likely than any single wrong one, and samples must not share errors: a wrong answer the model keeps repeating wins the vote.
+
+```mermaid
+flowchart LR
+    K["Known plan, comparable answers"] --> T["Tiny step, minimal state"]
+    T --> F{"Suspicious answer?"}
+    F -->|"yes: discard"| T
+    F -->|"no"| V{"Ahead by k votes?"}
+    V -->|"no: sample again"| T
+    V -->|"yes"| N["Next state"]
+    E["Shared errors"] -.->|"voting cannot fix"| V
+    style V fill:#d44,stroke:#d44,color:#fff
+    style N fill:#2a7,stroke:#2a7,color:#fff
+```
 
 ## Open questions
 
@@ -125,6 +138,7 @@ Make each step tiny, give it only the state, reject bad-looking answers, vote un
 | 3 | The method transfers to coding or open-ended work | Unverified | Not tested; appendix F has only preliminary multiplication results | 2026-12-04 |
 | 4 | Errors are independent enough for voting | Differs in part | Two runs on 10,000 sampled steps shared no errors (4.3), yet some steps are much harder (5) | 2026-12-04 |
 | 5 | Model error rates, k and projected prices in section 5 | Agrees, as projections for this experiment: the 20-disk run at t = 0.95, late 2025, not measured bills | [Paper](https://arxiv.org/html/2511.09030) figure 6(b) | 2026-12-04 |
+| 6 | The final run capped answers at 750 tokens; error rose to about 10% past roughly 700 response tokens; cost grows as s ln s; one hard step needed 18 rounds | Agrees, as the authors' report | [Paper](https://arxiv.org/html/2511.09030) 3.2, 4.4, figures 9 and 11 | 2026-12-04 |
 
 ## Sources
 

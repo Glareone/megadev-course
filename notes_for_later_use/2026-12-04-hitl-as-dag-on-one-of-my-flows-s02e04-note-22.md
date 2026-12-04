@@ -6,6 +6,16 @@ Lecture: S02E04 Multi-Agent Collaboration, dependencies and the DAG
 
 I want to come back to this and review it. Take one approval flow of mine, with business details abstracted. Draw its steps, what runs in parallel and what waits. Find where the whole run pauses although only one branch needs to. Check what an edit after approval does today, whether the approval is tied to a hash, and who holds the credential. Test in LangGraph whether a branch beside a waiting interrupt moves on, and that nothing before the interrupt runs twice with an effect. Testing means running code, so I decide on that first.
 
+```mermaid
+flowchart LR
+    F["Pick an approval flow"] --> D["Draw it as a DAG"]
+    D --> W["Find needless whole-run pauses"]
+    D --> H{"Is approval bound to a hash?"}
+    H --> C["Check who holds the credential"]
+    W --> T["Test branches and re-run in LangGraph"]
+    style H fill:#d44,stroke:#d44,color:#fff
+```
+
 Where the topic already appears:
 
 | Where | What it holds |

@@ -6,6 +6,16 @@ Lecture: filed under S02E02 Building an agent, as it fits long-running agents; t
 
 I want to come back to this, learn more and decide what goes into my harness. Pick one long, repetitive task of mine with exactly comparable answers. Sample representative steps, thousands if I can afford it and hard ones included, and record the per-step error rate with its upper bound, the share of malformed or overlong answers and where errors repeat. Compare one sample, ahead-by-2 and ahead-by-3 voting on errors, calls and cost. Try discard against repair for malformed answers. Read the paper's appendices A to D for the derivations and prompts, and search again for replications or use on coding work.
 
+```mermaid
+flowchart LR
+    T["Pick a repetitive task"] --> S["Sample steps, hard ones included"]
+    S --> E["Error rate with upper bound"]
+    E --> C{"One sample, ahead by 2, ahead by 3"}
+    C --> M["Compare errors, calls, cost, discard against repair"]
+    M --> D["Decide what enters my harness"]
+    style C fill:#d44,stroke:#d44,color:#fff
+```
+
 Where the topic already appears:
 
 | Where | What it holds |

@@ -76,7 +76,7 @@ flowchart TB
     Q -->|"needs approval"| H["Human approves or rejects"]
     Q -->|"allowed"| M["Make the move"]
     H -->|"yes"| M
-    H -->|"no, with reason"| R
+    H -->|"no, with reason"| P
     M --> O["Observe the real result"]
     O --> R{"Done, stuck<br/>or plan wrong?"}
     R -->|"plan wrong"| P
@@ -109,6 +109,17 @@ A changed plan can invalidate an earlier yes: if the approved action differs, I 
 
 Place each step by its cost of error. Votes and quorum improve a choice; a verifier checks it; approval and code grant the action. Plans change, rights do not.
 
+```mermaid
+flowchart LR
+    S["Each step"] --> L{"Cost of a mistake?"}
+    L -->|"fixed rule"| C["Code"]
+    L -->|"cheap, private"| A["Agent replans freely inside its rights"]
+    L -->|"public, hard to undo"| H["Human approves, gate enforces"]
+    V["Vote or quorum"] -.->|"better choice, no permission"| A
+    style H fill:#d44,stroke:#d44,color:#fff
+    style C fill:#2a7,stroke:#2a7,color:#fff
+```
+
 ## Open questions
 
 - Which of my steps need two people rather than one?
@@ -128,6 +139,7 @@ Place each step by its cost of error. Votes and quorum improve a choice; a verif
 | 8 | Reasoning between actions helps update plans | Agrees, abstract only | [ReAct](https://arxiv.org/abs/2210.03629) | 2026-12-04 |
 | 9 | Splitting a task only on failure scored 71.6% against 43.3% for ReAct on ALFWorld | Agrees, older models, partly read | [ADaPT](https://arxiv.org/html/2311.05772) | 2026-12-04 |
 | 10 | Agents need ground truth at each step, checkpoints and stop conditions; a lead agent saves its plan and refines it | Agrees | [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [research system](https://www.anthropic.com/engineering/multi-agent-research-system) | 2026-12-04 |
+| 11 | Five autonomy levels are named by the user's role, and the level is a design choice separate from capability | Agrees, partly read; setting it per step is my reading | [Feng and others](https://arxiv.org/html/2506.12469) | 2026-12-04 |
 
 ## Sources
 

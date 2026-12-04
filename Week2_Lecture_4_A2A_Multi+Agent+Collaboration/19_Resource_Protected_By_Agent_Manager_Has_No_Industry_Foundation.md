@@ -85,6 +85,17 @@ This is a different job from protection, and no source tests the figure's design
 
 Protection stays in code. A manager agent as protector lacks industry confirmation. Agent coordination of scarce resources is a separate, early research topic.
 
+```mermaid
+flowchart LR
+    M["Manager agent in the figure"] --> P{"Protect resources?"}
+    P -->|"confirmation insufficient"| C["Access, queue, limits stay in code"]
+    M --> Q{"Rank competing needs?"}
+    Q -->|"early research"| A["Advice only"]
+    A --> H["Rule or human decides"]
+    style P fill:#d44,stroke:#d44,color:#fff
+    style C fill:#2a7,stroke:#2a7,color:#fff
+```
+
 ## Open questions
 
 - Which of my conflicts cannot be written as a priority rule?
@@ -104,6 +115,7 @@ Protection stays in code. A manager agent as protector lacks industry confirmati
 | 9 | One coordinator beat per-user agent teams; merge queue 92 to 93% against 78 to 81% | Agrees, preprint | [Worse Together](https://arxiv.org/html/2610.00583) | 2026-12-04 |
 | 10 | CoAgent orders writes in code and lets each affected agent repair its conflict | Agrees, preprint, partly read | [CoAgent](https://arxiv.org/html/2606.15376v1) | 2026-12-04 |
 | 11 | A model mediator gave mixed results against negotiation and a deterministic method | Agrees, preprint, one test case | [Power grid study](https://arxiv.org/html/2604.09823) | 2026-12-04 |
+| 12 | In some settings, added leads or instructions let teams beat the coordinator | Agrees, preprint | [Worse Together](https://arxiv.org/html/2610.00583) | 2026-12-04 |
 
 ## Sources
 

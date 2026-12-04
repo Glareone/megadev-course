@@ -80,10 +80,10 @@ flowchart TB
 An example goal for Claude Code, not run:
 
 ```text
-/goal All tests pass: show the full output of the test command. No file under tests/ differs from commit <start-commit>: show git diff --stat <start-commit> -- tests/ and git status --porcelain --untracked-files=all --ignored -- tests/. Commit after each passing step and record it in PROGRESS.md. If the same failure appears 3 times, or after 40 turns, stop and report what blocks you.
+/goal All tests pass: show the full output of the test command. No file under tests/ differs from commit <start-commit>: show git diff --stat <start-commit> -- tests/ and git status --porcelain --untracked-files=all --ignored -- tests/, which may list only these test caches: <allowed-caches>. Commit after each passing step and record it in PROGRESS.md. If the same failure appears 3 times, or after 40 turns, stop and report what blocks you.
 ```
 
-I record `<start-commit>` before the run. The text guides the agent and its evaluator and enforces nothing. My outside check repeats both commands itself and allows known test caches by name: the first catches committed and uncommitted edits, the second untracked and ignored files.
+I record `<start-commit>` and name `<allowed-caches>`, such as `__pycache__/`, before the run. The text guides the agent and its evaluator and enforces nothing. My outside check repeats both commands itself with the same allowed list: the first catches committed and uncommitted edits, the second untracked and ignored files.
 
 | Topic | My decision |
 |---|---|
@@ -100,6 +100,17 @@ I record `<start-commit>` before the run. The text guides the agent and its eval
 ## Summary
 
 A counter bounds the cost. Commits and a progress file give a way back. A check outside the agent's reach decides success. When stuck, the agent stops and reports.
+
+```mermaid
+flowchart LR
+    G["Provable goal and limits"] --> S["Steps with commits and progress file"]
+    S -->|"stuck or limit"| X["Stop and report"]
+    S -->|"goal claimed"| O{"Outside check"}
+    O -->|"pass"| M["Accept"]
+    O -->|"fail"| X
+    style O fill:#d44,stroke:#d44,color:#fff
+    style M fill:#2a7,stroke:#2a7,color:#fff
+```
 
 ## Open questions
 
@@ -127,6 +138,7 @@ A counter bounds the cost. Commits and a progress file give a way back. A check 
 | 14 | A DeepSeek Harness API failure is terminal unless a listener retries | Unverified, from a page summary. Verify before presenting | [Core](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/core) | 2026-12-04 |
 | 15 | Cells marked "Not found" in section 4 | Unverified: absent from the pages read only. Verify before presenting | Pages linked in section 4 | 2026-12-04 |
 | 16 | The two git commands show committed, untracked and ignored changes under `tests/` | Agrees, run in a throwaway repository | [git diff](https://git-scm.com/docs/git-diff), [git status](https://git-scm.com/docs/git-status) | 2026-12-04 |
+| 17 | For long runs Anthropic uses progress files, tests and git to revert bad changes | Agrees | [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | 2026-12-04 |
 
 ## Sources
 

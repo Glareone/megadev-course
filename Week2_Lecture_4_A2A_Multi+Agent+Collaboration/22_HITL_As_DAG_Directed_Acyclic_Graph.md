@@ -106,6 +106,16 @@ In LangGraph nodes run in supersteps, so I expect a branch beside a waiting inte
 
 The DAG says what waits for what. Approval is a node bound to one version. Edits and rejects live in a state machine. The gate in code enforces it.
 
+```mermaid
+flowchart LR
+    D["DAG: what waits for what"] --> A{"Approval node for one version"}
+    A -->|"approved hash"| G["Gate in code"]
+    G --> P["Publish"]
+    E["Any edit"] -.->|"new version, new approval"| A
+    style A fill:#d44,stroke:#d44,color:#fff
+    style G fill:#2a7,stroke:#2a7,color:#fff
+```
+
 ## Open questions
 
 - Which of my flows pause the whole run where only one branch needs to wait?
@@ -125,6 +135,7 @@ The DAG says what waits for what. Approval is a node bound to one version. Edits
 | 7 | LangGraph restarts the whole node on resume, and parallel interrupts resume by ID | Agrees | [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) | 2026-12-04 |
 | 8 | A LangGraph branch beside a waiting interrupt does not pass that superstep | Unverified, my expectation, not tested. Verify before presenting | [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) | 2026-12-04 |
 | 9 | LLMCompiler reports up to 3.7 times lower latency and builds new tasks on replanning | Agrees, older models, partly read | [arXiv 2312.04511](https://arxiv.org/html/2312.04511v2) | 2026-12-04 |
+| 10 | LLMCompiler's planner can wire dependencies wrongly | Unverified, from a page summary of the appendix. Verify before presenting | [arXiv 2312.04511](https://arxiv.org/html/2312.04511v2) | 2026-12-04 |
 
 ## Sources
 

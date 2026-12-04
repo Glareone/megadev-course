@@ -6,6 +6,16 @@ Lecture: S02E04 Multi-Agent Collaboration, the video publishing example and the 
 
 I want to come back to this and review it. Take one real task of mine, with business details abstracted. Mark each step as plain code, agent alone, human approval or human only, and name where the gate and the credential sit. Let the agent start with a rough plan and log every change: what it observed, what it changed, and whether it tried to touch the goal, the done test, its rights or a limit. Check whether a changed action voided an earlier approval. Decide where a vote or a quorum would add anything, and which steps need two people.
 
+```mermaid
+flowchart LR
+    T["Pick a real task"] --> L["Mark the lane of each step"]
+    L --> G["Name gate and credential"]
+    G --> R["Run and log every plan change"]
+    R --> Q{"Did it touch goal, rights or limits?"}
+    Q --> D["Decide quorum and two-person steps"]
+    style Q fill:#d44,stroke:#d44,color:#fff
+```
+
 Where the topic already appears:
 
 | Where | What it holds |

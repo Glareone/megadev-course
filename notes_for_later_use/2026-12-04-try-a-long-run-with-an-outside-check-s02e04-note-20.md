@@ -6,6 +6,16 @@ Lecture: S02E04 Multi-Agent Collaboration, the self-healing text and figure
 
 I want to come back to this and review it. Take one real task with tests. Run it with a provable goal, a turn limit, commits after passing steps and a progress file, then check the result with a script the agent cannot change. Record turns, time, cost, how often the agent got stuck, whether it recovered alone, whether "done" survived the outside check, and whether any test was weakened. Compare with the same task under a loop counter alone. Then decide whether a reviewer agent is worth adding.
 
+```mermaid
+flowchart LR
+    T["Pick a real task with tests"] --> A["Run: counter alone"]
+    T --> B["Run: goal, limit, commits, progress file"]
+    A --> C{"Outside check"}
+    B --> C
+    C --> D["Decide: add a reviewer agent?"]
+    style C fill:#d44,stroke:#d44,color:#fff
+```
+
 Where the topic already appears:
 
 | Where | What it holds |

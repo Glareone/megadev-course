@@ -86,7 +86,7 @@ The folder has no file 18.
 | [23_Wake_And_Reflect_Agents_On_The_Market.md](23_Wake_And_Reflect_Agents_On_The_Market.md) | Wake-and-reflect agents on the market | Wake-and-reflect agents exist as products with research behind them, but reflection needs an outside signal | wake-and-reflect loop, reflection, sleep-time compute |
 | [24_Pi_Durable_How_It_Recovers_Long_Running_Tasks.md](24_Pi_Durable_How_It_Recovers_Long_Running_Tasks.md) | pi-durable recovers long tasks | pi-durable commits intent before each step and replays only what is declared safe, giving crash recovery | commit, task, phase, replay safe, deferred commit |
 | [25_Always_On_Agents_Lee_Robinson_Talk_Mapped.md](25_Always_On_Agents_Lee_Robinson_Talk_Mapped.md) | Always-on agents talk mapped | The always-on agents talk, as far as secondary sources show, matches most of what I already wrote | always-on agent, thin client thick server, trigger router |
-| [26_Million_Steps_Need_Tiny_Agents_Voting_And_Discarding.md](26_Million_Steps_Need_Tiny_Agents_Voting_And_Discarding.md) | A million steps without error | One-step agents, ahead-by-k voting and discarding bad answers made a million-step puzzle error-free, with the strategy given | maker, long-horizon, voting, decomposition, red flag, correlated errors |
+| [26_Million_Steps_Need_Tiny_Agents_Voting_And_Discarding.md](26_Million_Steps_Need_Tiny_Agents_Voting_And_Discarding.md) | A million steps without error | One-step agents, ahead-by-k voting and discarding bad answers made a million-step puzzle reported error-free, with the strategy given | maker, long-horizon, voting, decomposition, red flag, correlated errors |
 
 ## Related review reminders
 

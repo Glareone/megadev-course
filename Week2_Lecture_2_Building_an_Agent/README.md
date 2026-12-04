@@ -14,7 +14,7 @@ flowchart LR
     W --> SF["Sandbox and flows (12, 14)"]
     SF --> SEC["Security (17)"]
     CC --> ME["Memory and events (16, 19)"]
-    ME --> LR["Long-running and proactive agents (21-25)"]
+    ME --> LR["Long-running and proactive agents (21-26)"]
     style W fill:#d44,stroke:#d44,color:#fff
     style LR fill:#d44,stroke:#d44,color:#fff
 ```
@@ -86,6 +86,7 @@ The folder has no file 18.
 | [23_Wake_And_Reflect_Agents_On_The_Market.md](23_Wake_And_Reflect_Agents_On_The_Market.md) | Wake-and-reflect agents on the market | Wake-and-reflect agents exist as products with research behind them, but reflection needs an outside signal | wake-and-reflect loop, reflection, sleep-time compute |
 | [24_Pi_Durable_How_It_Recovers_Long_Running_Tasks.md](24_Pi_Durable_How_It_Recovers_Long_Running_Tasks.md) | pi-durable recovers long tasks | pi-durable commits intent before each step and replays only what is declared safe, giving crash recovery | commit, task, phase, replay safe, deferred commit |
 | [25_Always_On_Agents_Lee_Robinson_Talk_Mapped.md](25_Always_On_Agents_Lee_Robinson_Talk_Mapped.md) | Always-on agents talk mapped | The always-on agents talk, as far as secondary sources show, matches most of what I already wrote | always-on agent, thin client thick server, trigger router |
+| [26_Million_Steps_Need_Tiny_Agents_Voting_And_Discarding.md](26_Million_Steps_Need_Tiny_Agents_Voting_And_Discarding.md) | A million steps without error | One-step agents, ahead-by-k voting and discarding bad answers made a million-step puzzle reported error-free, with the strategy given | maker, long-horizon, voting, decomposition, red flag, correlated errors |
 
 ## Related review reminders
 
@@ -110,4 +111,4 @@ All reminders for this episode, in note order. The index by episode is [notes_fo
 | [2026-11-22-wake-and-reflect-on-the-market-s02e02-note-23.md](../notes_for_later_use/2026-11-22-wake-and-reflect-on-the-market-s02e02-note-23.md) | Wake and reflection against the market | An agent wakes on its own schedule, logs a journal, writes insights and reflects before the next wake-up | wake, reflection, journal, insights |
 | [2026-11-22-pi-durable-review-s02e02-note-24.md](../notes_for_later_use/2026-11-22-pi-durable-review-s02e02-note-24.md) | pi-durable review | Review how pi-durable supports long-running tasks that recover after failures and can pause | pi-durable, recovery, pause |
 | [2026-11-22-always-on-agents-leerob-s02e02-note-25.md](../notes_for_later_use/2026-11-22-always-on-agents-leerob-s02e02-note-25.md) | Always-on agents talk to reread | Read again the talk on agents that sleep, wake on an event, load state, work and sleep | always-on, sleep, wake, state |
-
+| [2026-12-04-extract-maker-million-step-insights-for-my-harness-s02e02-note-26.md](../notes_for_later_use/2026-12-04-extract-maker-million-step-insights-for-my-harness-s02e02-note-26.md) | Million-step mechanics for my harness | Measure per-step error on one real task and compare single sample, voting and discard against repair | maker, voting, error rate, harness |

@@ -97,6 +97,13 @@ Protection stays in code. A manager agent as protector lacks industry confirmati
 | 2 | Managers resolve conflicts between themselves | Unverified | No source found. Verify before presenting | 2026-12-04 |
 | 3 | Global project context improves the managers' decisions | Unverified | [Worse Together](https://arxiv.org/html/2610.00583) tests a coordinator, not this. Verify before presenting | 2026-12-04 |
 | 4 | A human joins when needed | Agrees, as a general practice | [OWASP](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) item 6 | 2026-12-04 |
+| 5 | A model classifier gating Claude Code tool calls missed 17% of 52 real overeager actions | Agrees, vendor's own measurement | [Auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode) | 2026-12-04 |
+| 6 | Adaptive attacks bypassed 12 defenses, most with over 90% success | Agrees, abstract only | [arXiv 2510.09023](https://arxiv.org/abs/2510.09023) | 2026-12-04 |
+| 7 | Cursor's integrator role created more bottlenecks than it solved | Agrees, one company's report | [Cursor](https://cursor.com/blog/scaling-agents) | 2026-12-04 |
+| 8 | AIOS tool and access managers use hashmaps for conflicts and privileges | Agrees; reading them as plain code is my inference | [AIOS](https://arxiv.org/html/2403.16971v4) | 2026-12-04 |
+| 9 | One coordinator beat per-user agent teams; merge queue 92 to 93% against 78 to 81% | Agrees, preprint | [Worse Together](https://arxiv.org/html/2610.00583) | 2026-12-04 |
+| 10 | CoAgent orders writes in code and lets each affected agent repair its conflict | Agrees, preprint, partly read | [CoAgent](https://arxiv.org/html/2606.15376v1) | 2026-12-04 |
+| 11 | A model mediator gave mixed results against negotiation and a deterministic method | Agrees, preprint, one test case | [Power grid study](https://arxiv.org/html/2604.09823) | 2026-12-04 |
 
 ## Sources
 

@@ -56,7 +56,7 @@ The lecturer: some steps depend on each other, dependencies may come from busine
 | Verifier | Is it right? | Tests the result itself | The check is weak or editable |
 | Approval | May it happen? | An accountable person | Approval is not bound to the exact action |
 
-A quorum of people is an old control: [NIST AC-3(2)](https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/ac-3-2/) requires two authorized individuals for chosen actions. [GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) can require a number of approvals, drop them when the diff changes and require approval from someone other than the last pusher; admins are exempt unless bypass is switched off. **My rule: agents that agree never add up to a permission.**
+A quorum of people is an old control: [NIST AC-3(2)](https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog-min.json) requires two authorized individuals for chosen actions. [GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) can require a number of approvals, drop them when the diff changes and require approval from someone other than the last pusher; admins are exempt unless bypass is switched off. **My rule: agents that agree never add up to a permission.**
 
 ## 5. A plan that is rough at the start
 
@@ -122,7 +122,13 @@ Place each step by its cost of error. Votes and quorum improve a choice; a verif
 | 2 | Titles can be iterated by an agent and accepted by a human; stats can run unattended | Lecture-specific | S02E04 lesson; YouTube's [Test & compare](https://support.google.com/youtube/answer/13861714) tests up to 3 options in Studio | 2026-12-04 |
 | 3 | Thumbnails can come from Replicate or a custom tool | Unverified | Replicate's docs were seen only in a search summary. Verify before presenting | 2026-12-04 |
 | 4 | Some actions must be physically blocked for the agent | Agrees | [OWASP LLM06](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) item 7, see [18](18_Resource_Is_Protected_Only_Where_Code_Owns_The_Only_Way_In.md) | 2026-12-04 |
+| 5 | YouTube `thumbnails.set` accepts the upload scope, and upload privacy is a request field that defaults to public | Agrees; that no scope allows upload without publishing is from the pages read only, verify before presenting | [thumbnails.set](https://developers.google.com/youtube/v3/docs/thumbnails/set), [videos.insert](https://developers.google.com/youtube/v3/docs/videos/insert) | 2026-12-04 |
+| 6 | NIST AC-3(2) requires the approval of two authorized individuals for chosen actions | Agrees | [NIST OSCAL catalog](https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog-min.json), `ac-3.2`, version 5.2.0 | 2026-12-04 |
+| 7 | GitHub can require approvals, dismiss stale ones and require approval from someone other than the last pusher; admins are exempt by default | Agrees | [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) | 2026-12-04 |
+| 8 | Reasoning between actions helps update plans | Agrees, abstract only | [ReAct](https://arxiv.org/abs/2210.03629) | 2026-12-04 |
+| 9 | Splitting a task only on failure scored 71.6% against 43.3% for ReAct on ALFWorld | Agrees, older models, partly read | [ADaPT](https://arxiv.org/html/2311.05772) | 2026-12-04 |
+| 10 | Agents need ground truth at each step, checkpoints and stop conditions; a lead agent saves its plan and refines it | Agrees | [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [research system](https://www.anthropic.com/engineering/multi-agent-research-system) | 2026-12-04 |
 
 ## Sources
 
-Read: the linked pages; ReAct abstract only, ADaPT partly, NIST through a mirror. The S02E04 text and figure. My own reasoning: the placement table, the mechanism comparison, the replanning loop, the fixed and changing table, the take and the cautions.
+Read: the linked pages; ReAct abstract only, ADaPT partly, NIST AC-3(2) from the NIST OSCAL catalog, partly read. The S02E04 text and figure. My own reasoning: the placement table, the mechanism comparison, the replanning loop, the fixed and changing table, the take and the cautions.

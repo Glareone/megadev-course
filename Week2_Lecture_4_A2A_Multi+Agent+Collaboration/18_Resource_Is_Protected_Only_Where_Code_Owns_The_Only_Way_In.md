@@ -121,6 +121,13 @@ Code owns the resource and the only route to it. Rights are the overlap of user,
 | 4 | A2A is a model for unified document, folder and log contracts | Lecture-specific | An analogy. I know of no such schemas in the [A2A spec](https://a2a-protocol.org/latest/specification/). Verify before presenting | 2026-12-04 |
 | 5 | Contracts enable deterministic lookups, validators and health checks | Agrees, as design reasoning | [OKF 0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) gives a minimal shape; the checks are mine | 2026-12-04 |
 | 6 | Graph databases may help in some cases | Lecture-specific | No source checked | 2026-12-04 |
+| 7 | Limit tools, functions and rights, act in the user's context, require approval and authorize downstream; logging and rate limits only limit damage | Agrees | [OWASP LLM06](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) | 2026-12-04 |
+| 8 | Claude Code Read deny rules do not stop a script that opens the file itself | Agrees, partly read | [Permissions](https://code.claude.com/docs/en/permissions) | 2026-12-04 |
+| 9 | MCP servers MUST validate resource URIs; access controls and permission checks are SHOULD | Agrees | [Resources](https://modelcontextprotocol.io/specification/2026-07-28/server/resources) | 2026-12-04 |
+| 10 | MCP forbids token passthrough, requires audience validation and recommends short-lived tokens | Agrees | [Security considerations](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations) | 2026-12-04 |
+| 11 | Access is granted per session with least privilege, by dynamic policy | Agrees | [NIST SP 800-207](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf), tenets 3 and 4 | 2026-12-04 |
+| 12 | Delegation keeps the agent's own identity, unlike impersonation | Agrees | [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693.html) 1.1 | 2026-12-04 |
+| 13 | OpenFGA documents can inherit folder viewers, and results are filtered before the model | Agrees | [RAG authorization](https://openfga.dev/docs/modeling/agents/rag-authorization) | 2026-12-04 |
 
 ## Sources
 

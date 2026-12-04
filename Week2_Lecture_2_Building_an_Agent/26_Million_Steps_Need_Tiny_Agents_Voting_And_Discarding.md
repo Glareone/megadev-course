@@ -4,7 +4,7 @@
 
 Related: [22 Long-horizon runs](22_Long_Horizon_Runs_Concurrency_Durability_Watchers.md) · [20 Repair tool calls before a step](20_Repair_Tool_Calls_Before_A_Step_Is_Spent.md) · [24 pi-durable](24_Pi_Durable_How_It_Recovers_Long_Running_Tasks.md) · [W2L1 03 Agent loop, limits and recovery](../Week2_Lecture_1_Agent_Primitives/03_Agent_Loop_Stop_Limits_Recovery.md) · [W2L4 09 Open-ended problems](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/09_Open_Ended_Problems_Need_A_Checkable_Answer.md) · [W2L4 20 Loop counter and outside check](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/20_Loop_Counter_Stops_A_Run_Only_An_Outside_Check_Says_It_Worked.md) · [W2L4 21 Control per step and replanning](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/21_Control_Is_Set_Per_Step_And_The_Plan_Changes_Inside_It.md)
 
-Source: [Solving a Million-Step LLM Task with Zero Errors](https://arxiv.org/html/2511.09030) (Meyerson and others, Cognizant AI Lab, v1, 2025-11-12), which came up in the S02E04 A2A lecture. Sections 1 to 6 and appendices E and F read on 2026-12-04; appendices A to D mostly not read.
+Source: [Solving a Million-Step LLM Task with Zero Errors](https://arxiv.org/html/2511.09030) (Meyerson and others, Cognizant AI Lab, v1, 2025-11-12), which came up in the S02E04 A2A lecture. Sections 1 to 6 and appendices E and F read on 2026-12-04; appendices A to D mostly not read, apart from the parsers in appendix C.
 
 ## Glossary
 
@@ -43,7 +43,7 @@ flowchart TB
     S["State and previous action"] --> C["Sample one answer"]
     C --> F{"Too long or<br/>bad format?"}
     F -->|"yes: discard"| C
-    F -->|"no"| V["Count the vote"]
+    F -->|"no"| V["Parse move and next state,<br/>count the vote"]
     V --> K{"One answer ahead<br/>by k votes?"}
     K -->|"no"| C
     K -->|"yes"| A["Apply it, pass the new state on"]
@@ -56,7 +56,7 @@ flowchart TB
 | Part | How | Evidence |
 |---|---|---|
 | Decomposition | Small context per call keeps per-step reliability | 3.1 |
-| Voting | Exact string match; samples of one step can run in parallel; the final run used k = 3 | 3.2, 4.4 |
+| Voting | The parsed move and next state must match exactly, so different wording gives the same vote; samples of one step can run in parallel; the final run used k = 3 | 3.2, 4.4, algorithm 3, appendix C |
 | Red flags | A 750-token cap and a strict parser; flagged answers are resampled, not repaired | 3.3, 4.4 |
 | Why discard | Error rose to about 10% past roughly 700 response tokens; a repairing parser had more cases where both first votes were wrong | 4.5, figure 9 |
 | Scaling | With MAD, expected cost grows as s·ln s in the number of steps s | 3.2, equation 18 |
@@ -93,8 +93,8 @@ These are figures for this puzzle in late 2025, not a ranking. The cheapest proj
 | One step, minimal state | Each call gets the state and the last action, not the history | Steps that need the whole picture |
 | Typed state hand-off | The next state is a checked structure | Free prose results |
 | Discard suspicious output | Length cap and strict parser before accepting | A cheap syntax slip I can fix safely, see [20](20_Repair_Tool_Calls_Before_A_Step_Is_Spent.md) |
-| Vote on risky steps | Only where answers compare exactly | Code and prose, which rarely match string for string |
-| Measure before building | Sample a few hundred steps, get the error rate, then pick k and model | - |
+| Vote on risky steps | Only where an answer parses into a value that compares exactly | Code and prose, which rarely parse into comparable values |
+| Measure before building | Sample thousands of representative steps, hard ones included, and pick k and model from the upper bound on the error rate. Zero errors in 300 samples still allows about 1%, where ahead-by-3 finishes 1M steps cleanly about one time in three | A short run, where a small sample is enough |
 | Prefer a verifier when one exists | Tests or a rule beat voting, see [W2L4 20](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/20_Loop_Counter_Stops_A_Run_Only_An_Outside_Check_Says_It_Worked.md) | No checkable result |
 | Add durability separately | Checkpoints and safe replay, see [24](24_Pi_Durable_How_It_Recovers_Long_Running_Tasks.md) | - |
 
@@ -108,7 +108,7 @@ Fitting work: migrating many records, converting many files by one rule that nee
 
 ## Summary
 
-Make each step tiny, give it only the state, reject bad-looking answers, vote until one leads, and measure the error rate first. It makes execution reliable where the plan is known and answers compare exactly.
+Make each step tiny, give it only the state, reject bad-looking answers, vote until one leads, and measure the error rate first. It makes execution reliable where the plan is known, answers compare exactly, one sample is right more often than it gives the same wrong answer, and errors are not shared across samples. A wrong answer the model repeats wins the vote.
 
 ## Open questions
 
@@ -124,6 +124,7 @@ Make each step tiny, give it only the state, reject bad-looking answers, vote un
 | 2 | Voting plus red flags makes it possible | Agrees, for this task | Same, 3.2, 3.3, 4.5 | 2026-12-04 |
 | 3 | The method transfers to coding or open-ended work | Unverified | Not tested; appendix F has only preliminary multiplication results | 2026-12-04 |
 | 4 | Errors are independent enough for voting | Differs in part | Two runs on 10,000 sampled steps shared no errors (4.3), yet some steps are much harder (5) | 2026-12-04 |
+| 5 | Model error rates, k and projected prices in section 5 | Agrees, as projections for this experiment: the 20-disk run at t = 0.95, late 2025, not measured bills | [Paper](https://arxiv.org/html/2511.09030) figure 6(b) | 2026-12-04 |
 
 ## Sources
 

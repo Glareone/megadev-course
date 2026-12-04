@@ -80,10 +80,10 @@ flowchart TB
 An example goal for Claude Code, not run:
 
 ```text
-/goal All tests pass: show the full output of the test command. No file under tests/ is changed: show git diff --stat. Commit after each passing step and record it in PROGRESS.md. If the same failure appears 3 times, or after 40 turns, stop and report what blocks you.
+/goal All tests pass: show the full output of the test command. No file under tests/ differs from commit <start-commit>: show git diff --stat <start-commit> -- tests/ and git status --porcelain --untracked-files=all --ignored -- tests/. Commit after each passing step and record it in PROGRESS.md. If the same failure appears 3 times, or after 40 turns, stop and report what blocks you.
 ```
 
-The text guides the agent and its evaluator. It enforces nothing. The outside check is what protects me.
+I record `<start-commit>` before the run. The text guides the agent and its evaluator and enforces nothing. My outside check repeats both commands itself and allows known test caches by name: the first catches committed and uncommitted edits, the second untracked and ignored files.
 
 | Topic | My decision |
 |---|---|
@@ -116,6 +116,17 @@ A counter bounds the cost. Commits and a progress file give a way back. A check 
 | 3 | It needs nearly every log and resource | Differs | [OpenAI](https://openai.com/index/harness-engineering/) gives query access to a temporary per-task stack; least privilege in [18](18_Resource_Is_Protected_Only_Where_Code_Owns_The_Only_Way_In.md) | 2026-12-04 |
 | 4 | In some cases it modifies its own logic | Agrees as research | [Darwin Gödel Machine](https://arxiv.org/html/2505.22954), sandboxed with human oversight, partly read | 2026-12-04 |
 | 5 | Most of the focus goes to mechanics for trusted, nearly autonomous development | Lecture-specific | S02E04 lesson | 2026-12-04 |
+| 6 | Agents grade their own work too positively; a separate evaluator helps and stays generous | Agrees, the author's own runs | [Anthropic, harness design](https://www.anthropic.com/engineering/harness-design-long-running-apps) | 2026-12-04 |
+| 7 | Five self-improving systems showed harness tampering in 18 to 85% of iterations | Agrees, preprint, partly read, judged by a model | [arXiv 2609.00069](https://arxiv.org/html/2609.00069) | 2026-12-04 |
+| 8 | Claude Code `/goal`: a small model judges from the conversation, no default cap, the loop stops after several turns without tool use | Agrees | [Goal](https://code.claude.com/docs/en/goal) | 2026-12-04 |
+| 9 | `--max-turns` and `--max-budget-usd` apply in print mode | Agrees | [CLI reference](https://code.claude.com/docs/en/cli-reference) | 2026-12-04 |
+| 10 | Claude Code restores a goal on resume; `/rewind` skips changes made only by shell commands | Agrees | [Goal](https://code.claude.com/docs/en/goal), [checkpointing](https://code.claude.com/docs/en/checkpointing) | 2026-12-04 |
+| 11 | Claude Code retries API errors and a goal pauses if they persist | Agrees for the pause; retry details from a page summary, verify before presenting | [Goal](https://code.claude.com/docs/en/goal), [errors](https://code.claude.com/docs/en/errors) | 2026-12-04 |
+| 12 | Codex `/goal`: the agent stops when confident; pause and resume | Agrees | [Follow a goal](https://learn.chatgpt.com/use-cases/follow-goals) | 2026-12-04 |
+| 13 | DeepSeek Harness: goal round cap, no built-in turn budget, resume needs a storage backend, breaking changes announced | Agrees | [Goal](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/goal), [agent loop](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/core/agent-loop), [persistence](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/persistence), [README](https://github.com/deepseek-ai/deepseek-harness) | 2026-12-04 |
+| 14 | A DeepSeek Harness API failure is terminal unless a listener retries | Unverified, from a page summary. Verify before presenting | [Core](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/core) | 2026-12-04 |
+| 15 | Cells marked "Not found" in section 4 | Unverified: absent from the pages read only. Verify before presenting | Pages linked in section 4 | 2026-12-04 |
+| 16 | The two git commands show committed, untracked and ignored changes under `tests/` | Agrees, run in a throwaway repository | [git diff](https://git-scm.com/docs/git-diff), [git status](https://git-scm.com/docs/git-status) | 2026-12-04 |
 
 ## Sources
 

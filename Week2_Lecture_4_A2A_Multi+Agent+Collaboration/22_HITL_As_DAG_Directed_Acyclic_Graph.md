@@ -74,7 +74,7 @@ It works like a build: change an input, and everything downstream is stale. Each
 | Engine | What the docs say | Watch out |
 |---|---|---|
 | [Airflow 3.1](https://airflow.apache.org/docs/apache-airflow/3.1.0/tutorial/hitl.html) | `ApprovalOperator` and other HITL operators inside a DAG, with assigned users, a default answer and a timeout | A default answer decides when nobody does. I default to reject |
-| [GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments) | A job waits for a required reviewer and cannot read environment secrets before approval; self-review can be prevented | One of up to six reviewers is enough, so it is not a quorum. Admins can bypass by default. [`needs`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions) defines job order (from a summary) |
+| [GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments) | A job waits for a required reviewer and cannot read environment secrets before approval; self-review can be prevented | One of up to six reviewers is enough, so it is not a quorum. Admins can bypass by default. On Free, Pro and Team plans required reviewers work for public repositories only. [`needs`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions) defines job order (from a summary) |
 | [LangGraph](https://docs.langchain.com/oss/python/langgraph/interrupts) | `interrupt` pauses; parallel interrupts are resumed by ID; cycles are allowed | On resume "the runtime restarts the entire node from the beginning", so side effects before the interrupt must be idempotent |
 
 In LangGraph nodes run in supersteps, so I expect a branch beside a waiting interrupt not to move past that superstep until I resume. I have not tested it; verify before presenting.
@@ -119,6 +119,12 @@ The DAG says what waits for what. Approval is a node bound to one version. Edits
 | 1 | Agents or code can define parallel and dependent steps | Agrees | [LLMCompiler](https://arxiv.org/html/2312.04511v2) 3.2, 3.4, partly read | 2026-12-04 |
 | 2 | Actions can be blocked until a human approves | Agrees | [Airflow](https://airflow.apache.org/docs/apache-airflow/3.1.0/tutorial/hitl.html), [GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments), [LangGraph](https://docs.langchain.com/oss/python/langgraph/interrupts) | 2026-12-04 |
 | 3 | A DAG can achieve "approved content cannot be edited without new approval" | Differs in part | A DAG gives order only. Version binding and a gate are needed. My reasoning | 2026-12-04 |
+| 4 | Airflow 3.1 has approval and other HITL operators with assigned users, defaults and timeouts | Agrees | [Airflow HITL](https://airflow.apache.org/docs/apache-airflow/3.1.0/tutorial/hitl.html) | 2026-12-04 |
+| 5 | A GitHub environment job waits for one of up to six reviewers and gets no environment secrets before; self-review can be prevented, admins bypass by default, and plan limits apply | Agrees | [Environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments) | 2026-12-04 |
+| 6 | GitHub `needs` defines job order | Unverified, from a page summary. Verify before presenting | [Workflow syntax](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions) | 2026-12-04 |
+| 7 | LangGraph restarts the whole node on resume, and parallel interrupts resume by ID | Agrees | [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) | 2026-12-04 |
+| 8 | A LangGraph branch beside a waiting interrupt does not pass that superstep | Unverified, my expectation, not tested. Verify before presenting | [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) | 2026-12-04 |
+| 9 | LLMCompiler reports up to 3.7 times lower latency and builds new tasks on replanning | Agrees, older models, partly read | [arXiv 2312.04511](https://arxiv.org/html/2312.04511v2) | 2026-12-04 |
 
 ## Sources
 

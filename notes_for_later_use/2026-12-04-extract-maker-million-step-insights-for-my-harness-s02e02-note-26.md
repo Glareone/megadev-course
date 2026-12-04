@@ -4,7 +4,7 @@ Date: 2026-12-04
 Topic: long-horizon execution. Note 26 says MAKER reached 1,048,575 steps without error with one-step agents, voting and discarding bad answers, on a puzzle whose strategy was given
 Lecture: filed under S02E02 Building an agent, as it fits long-running agents; the paper came up in the S02E04 A2A lecture
 
-I want to come back to this, learn more and decide what goes into my harness. Pick one long, repetitive task of mine with exactly comparable answers. Sample a few hundred steps and record the per-step error rate, the share of malformed or overlong answers and where errors repeat. Compare one sample, ahead-by-2 and ahead-by-3 voting on errors, calls and cost. Try discard against repair for malformed answers. Read the paper's appendices A to D for the derivations and prompts, and search again for replications or use on coding work.
+I want to come back to this, learn more and decide what goes into my harness. Pick one long, repetitive task of mine with exactly comparable answers. Sample representative steps, thousands if I can afford it and hard ones included, and record the per-step error rate with its upper bound, the share of malformed or overlong answers and where errors repeat. Compare one sample, ahead-by-2 and ahead-by-3 voting on errors, calls and cost. Try discard against repair for malformed answers. Read the paper's appendices A to D for the derivations and prompts, and search again for replications or use on coding work.
 
 Where the topic already appears:
 

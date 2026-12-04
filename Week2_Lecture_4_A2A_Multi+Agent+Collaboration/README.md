@@ -1,6 +1,6 @@
 # Week 2, Lecture 4: A2A and multi-agent collaboration
 
-> When a task deserves its own agent, who judges its result and with which model, how fan-out and fan-in work, how leaders, coordinators and workers stack, how a team works through a shared workspace, what makes a swarm, when parallel agents can take an open problem and recover from errors, what the A2A contract and its Agent Card add to a plain call, which tools an agent may use for a caller, and why client and server are roles in one task.
+> When a task deserves its own agent, who judges its result and with which model, how fan-out and fan-in work, how leaders, coordinators and workers stack, how a team works through a shared workspace, what makes a swarm, when parallel agents can take an open problem and recover from errors, what the A2A contract and its Agent Card add to a plain call, which tools an agent may use for a caller, why client and server are roles in one task, how code and contracts protect the resources agents reach, and what keeps a long coding run recoverable.
 
 Source: the S02E04 written lesson and the audio transcript (a retail-agent demo with A2A and subagents), checked against vendor docs and the A2A spec from 2026-12-01 to 2026-12-03. Related: [Week 2, Lecture 3: MCP, resources and skills](../Week2_Lecture_3_MCP_MCP+Resources_Skills/README.md) · [Lecture 2: 12 Subagents vs. workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [root README](../README.md)
 
@@ -27,6 +27,16 @@ flowchart LR
         N15 --> N16["16 Several pods"]
         N16 --> N17["17 Checkpointer and Redis"]
     end
+    subgraph AC["Access to resources"]
+        N18["18 Code owns the only way in"]
+        N18 --> N19["19 Agent manager lacks confirmation"]
+    end
+    N11 --> N18
+    subgraph LR2["Long runs"]
+        N20["20 Outside check says it worked"]
+    end
+    N10 --> N20
+    N7 -.->|"the shared workspace needs a gate"| N18
     N1 -.->|"the same test across a business boundary"| N4
     N2 -.->|"a worker or judge that needs a contract"| N4
     style N2 fill:#d44,stroke:#d44,color:#fff
@@ -62,6 +72,19 @@ flowchart LR
 | [16_Several_Pods_Need_Shared_A2A_State_Not_Sticky_Routing.md](16_Several_Pods_Need_Shared_A2A_State_Not_Sticky_Routing.md) | Several pods need shared state | Inside the cluster and from outside, any request may reach any pod: task store, run lock, callbacks and shutdown | kubernetes, replicas, redis, task store, idempotency, lease |
 | [17_Checkpointer_Restores_The_Agent_Redis_Records_Coordinate_The_Pods.md](17_Checkpointer_Restores_The_Agent_Redis_Records_Coordinate_The_Pods.md) | Checkpointer and Redis | What a checkpointer restores, what it does not, and the Redis records that let any pod continue safely | checkpointer, LangGraph, interrupt, HITL, lock, durability |
 
+### Access to resources
+
+| File | Name | What it covers | Keywords |
+|---|---|---|---|
+| [18_Resource_Is_Protected_Only_Where_Code_Owns_The_Only_Way_In.md](18_Resource_Is_Protected_Only_Where_Code_Owns_The_Only_Way_In.md) | Code owns the only way in | The code that owns a resource decides from an authenticated identity, no path leads around it, and contracts give it fields to check | permissions, least privilege, access hygiene, gate, effective rights, contracts, validator, health check |
+| [19_Resource_Protected_By_Agent_Manager_Has_No_Industry_Foundation.md](19_Resource_Protected_By_Agent_Manager_Has_No_Industry_Foundation.md) | Agent manager as protector | Protecting resources with a manager agent lacks industry confirmation; access, queue and limits stay in code | manager agent, arbitration, coordinator, queue, conflicts |
+
+### Long runs
+
+| File | Name | What it covers | Keywords |
+|---|---|---|---|
+| [20_Loop_Counter_Stops_A_Run_Only_An_Outside_Check_Says_It_Worked.md](20_Loop_Counter_Stops_A_Run_Only_An_Outside_Check_Says_It_Worked.md) | Loop counter and outside check | A counter bounds a long run; a provable goal, commits, a progress file and a check the agent cannot edit make it recoverable | self-healing, long-running, goal, rollback, resume, claude code, codex, deepseek |
+
 ## Related review reminders
 
 All reminders for this episode, in note order. The index by episode is [notes_for_later_use/README.md](../notes_for_later_use/README.md).
@@ -74,3 +97,4 @@ All reminders for this episode, in note order. The index by episode is [notes_fo
 | [2026-12-03-when-should-my-a2a-links-work-both-ways-s02e04-note-12.md](../notes_for_later_use/2026-12-03-when-should-my-a2a-links-work-both-ways-s02e04-note-12.md) | When a link should work both ways | Find a case where a sub-agent starts its own task, and what it needs | two-way, client, server, peer |
 | [2026-12-03-read-what-my-agent-cards-expose-s02e04-note-13.md](../notes_for_later_use/2026-12-03-read-what-my-agent-cards-expose-s02e04-note-13.md) | Read what my cards expose | Fetch my own cards, find who builds them and what the caller uses | agent card, exposure, why and how |
 | [2026-12-03-expose-my-a2a-agent-behind-front-door-s02e04-note-15.md](../notes_for_later_use/2026-12-03-expose-my-a2a-agent-behind-front-door-s02e04-note-15.md) | Expose my agent behind Front Door | Revisit the lecture record and check timeouts, push, polling and WebSocket in my setup | front door, polling, push, SSE, websocket |
+| [2026-12-04-try-a-long-run-with-an-outside-check-s02e04-note-20.md](../notes_for_later_use/2026-12-04-try-a-long-run-with-an-outside-check-s02e04-note-20.md) | Try a long run with an outside check | Run one real task with a provable goal and a check the agent cannot edit, and compare with a counter alone | self-healing, long run, verifier, goal |

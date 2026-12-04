@@ -2,7 +2,7 @@
 
 > In the lesson's timeline one agent recovers and the final result is still wrong, because the lead takes the bad paths too. Parallel execution helps against errors and loops when the paths differ, share only checked facts and are chosen by a check. Retrying the same context mostly repeats the fault.
 
-Related: [09 Open-ended problems need a checkable answer](09_Open_Ended_Problems_Need_A_Checkable_Answer.md) · [08 Swarm](08_Swarm.md) · [07 Team of agents](07_Team_Of_Agents.md) · [03 Fan-out, fan-in and judgement](03_Fan-Out_Fan-In_Judgement.md) · [W2L1 03 Agent loop, stop limits, recovery](../Week2_Lecture_1_Agent_Primitives/03_Agent_Loop_Stop_Limits_Recovery.md) · [11 Caller gets only its own tools](11_Caller_Gets_Only_Its_Own_Tools.md) · [16 Several pods need shared state](16_Several_Pods_Need_Shared_A2A_State_Not_Sticky_Routing.md)
+Related: [09 Open-ended problems need a checkable answer](09_Open_Ended_Problems_Need_A_Checkable_Answer.md) · [08 Swarm](08_Swarm.md) · [07 Team of agents](07_Team_Of_Agents.md) · [03 Fan-out, fan-in and judgement](03_Fan-Out_Fan-In_Judgement.md) · [W2L1 03 Agent loop, stop limits, recovery](../Week2_Lecture_1_Agent_Primitives/03_Agent_Loop_Stop_Limits_Recovery.md) · [11 Caller gets only its own tools](11_Caller_Gets_Only_Its_Own_Tools.md) · [16 Several pods need shared state](16_Several_Pods_Need_Shared_A2A_State_Not_Sticky_Routing.md) · [20 Loop counter and outside check](20_Loop_Counter_Stops_A_Run_Only_An_Outside_Check_Says_It_Worked.md)
 
 Source: S02E04 lesson, "errors can propagate across agents", with figure 8, checked against papers and a vendor post on 2026-12-03. My reading: running several agents on one problem is also a way out when some of them fail or loop.
 

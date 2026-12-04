@@ -2,7 +2,7 @@
 
 > Where a machine can score a result, parallel agents have found real improvements. Where it cannot, the evidence shows weak judgement, and where the check is flawed, agents exploit it. The slide's key box is "Environment verifies results". Parallel work and a quorum widen the search, and neither replaces that box.
 
-Related: [08 Swarm](08_Swarm.md) · [07 Team of agents](07_Team_Of_Agents.md) · [03 Fan-out, fan-in and judgement](03_Fan-Out_Fan-In_Judgement.md) · [02 Worker and judge are two roles](02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) · [10 Parallel recovery](10_Parallel_Recovery_Needs_Independence_And_Selection.md)
+Related: [08 Swarm](08_Swarm.md) · [07 Team of agents](07_Team_Of_Agents.md) · [03 Fan-out, fan-in and judgement](03_Fan-Out_Fan-In_Judgement.md) · [02 Worker and judge are two roles](02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) · [10 Parallel recovery](10_Parallel_Recovery_Needs_Independence_And_Selection.md) · [W2L2 26 Million steps without error](../Week2_Lecture_2_Building_an_Agent/26_Million_Steps_Need_Tiny_Agents_Voting_And_Discarding.md) · [21 Control per step and replanning](21_Control_Is_Set_Per_Step_And_The_Plan_Changes_Inside_It.md)
 
 Source: S02E04 lesson (end of the multi-agent architectures part, figure 6), checked against vendor posts, papers and leaderboards on 2026-12-03. My starting view: the slide can be read as "agents are ready for open-ended problems", and we are not at that stage.
 

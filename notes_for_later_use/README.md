@@ -9,9 +9,9 @@ File names follow `date-topic-sNNeNN-note-NN.md`: the date I wrote it, a findabl
 ```mermaid
 flowchart LR
     E1["S02E01 reminders (18)"] --> L1["Week 2, Lecture 1: Agent primitives"]
-    E2["S02E02 reminders (17)"] --> L2["Week 2, Lecture 2: Building an agent"]
+    E2["S02E02 reminders (18)"] --> L2["Week 2, Lecture 2: Building an agent"]
     E3["S02E03 reminders (14)"] --> L3["Week 2, Lecture 3: MCP, resources and skills"]
-    E4["S02E04 reminders (7)"] --> L4["Week 2, Lecture 4: A2A and multi-agent collaboration"]
+    E4["S02E04 reminders (9)"] --> L4["Week 2, Lecture 4: A2A and multi-agent collaboration"]
     style E4 fill:#d44,stroke:#d44,color:#fff
 ```
 
@@ -63,6 +63,7 @@ Lecture README: [Week 2, Lecture 2](../Week2_Lecture_2_Building_an_Agent/README.
 | [2026-11-22-wake-and-reflect-on-the-market-s02e02-note-23.md](2026-11-22-wake-and-reflect-on-the-market-s02e02-note-23.md) | Wake and reflection against the market | An agent wakes on its own schedule, logs a journal, writes insights and reflects before the next wake-up | wake, reflection, journal, insights | 23 |
 | [2026-11-22-pi-durable-review-s02e02-note-24.md](2026-11-22-pi-durable-review-s02e02-note-24.md) | pi-durable review | Review how pi-durable supports long-running tasks that recover after failures and can pause | pi-durable, recovery, pause | 24 |
 | [2026-11-22-always-on-agents-leerob-s02e02-note-25.md](2026-11-22-always-on-agents-leerob-s02e02-note-25.md) | Always-on agents talk to reread | Read again the talk on agents that sleep, wake on an event, load state, work and sleep | always-on, sleep, wake, state | 25 |
+| [2026-12-04-extract-maker-million-step-insights-for-my-harness-s02e02-note-26.md](2026-12-04-extract-maker-million-step-insights-for-my-harness-s02e02-note-26.md) | Million-step mechanics for my harness | Measure per-step error on one real task and compare single sample, voting and discard against repair | maker, voting, error rate, harness | 26 |
 
 ## S02E03: MCP, resources and skills
 
@@ -98,3 +99,5 @@ Lecture README: [Week 2, Lecture 4](../Week2_Lecture_4_A2A_Multi+Agent+Collabora
 | [2026-12-03-read-what-my-agent-cards-expose-s02e04-note-13.md](2026-12-03-read-what-my-agent-cards-expose-s02e04-note-13.md) | Read what my cards expose | Fetch my own cards, find who builds them and what the caller uses | agent card, exposure, why and how | 13 |
 | [2026-12-03-expose-my-a2a-agent-behind-front-door-s02e04-note-15.md](2026-12-03-expose-my-a2a-agent-behind-front-door-s02e04-note-15.md) | Expose my agent behind Front Door | Revisit the lecture record and check timeouts, push, polling and WebSocket in my setup | front door, polling, push, SSE, websocket | 15 |
 | [2026-12-04-try-a-long-run-with-an-outside-check-s02e04-note-20.md](2026-12-04-try-a-long-run-with-an-outside-check-s02e04-note-20.md) | Try a long run with an outside check | Run one real task with a provable goal and a check the agent cannot edit, and compare with a counter alone | self-healing, long run, verifier, goal | 20 |
+| [2026-12-04-map-lanes-and-plan-changes-on-a-real-task-s02e04-note-21.md](2026-12-04-map-lanes-and-plan-changes-on-a-real-task-s02e04-note-21.md) | Map lanes and plan changes | Mark the lanes of one real task, log every plan change and check that rights, approvals and limits stayed fixed | lanes, replanning, approval, quorum | 21 |
+| [2026-12-04-hitl-as-dag-on-one-of-my-flows-s02e04-note-22.md](2026-12-04-hitl-as-dag-on-one-of-my-flows-s02e04-note-22.md) | HITL as a DAG on my flow | Redraw one approval flow as a graph, check version binding and the credential, and test branches beside a waiting interrupt | hitl, dag, approval node, interrupt | 22 |

@@ -1,6 +1,6 @@
 # Week 2, Lecture 4: A2A and multi-agent collaboration
 
-> When a task deserves its own agent, who judges its result and with which model, how fan-out and fan-in work, how leaders, coordinators and workers stack, how a team works through a shared workspace, what makes a swarm, when parallel agents can take an open problem and recover from errors, what the A2A contract and its Agent Card add to a plain call, which tools an agent may use for a caller, why client and server are roles in one task, how code and contracts protect the resources agents reach, and what keeps a long coding run recoverable.
+> When a task deserves its own agent, who judges its result and with which model, how fan-out and fan-in work, how leaders, coordinators and workers stack, how a team works through a shared workspace, what makes a swarm, when parallel agents can take an open problem and recover from errors, what the A2A contract and its Agent Card add to a plain call, which tools an agent may use for a caller, why client and server are roles in one task, how code and contracts protect the resources agents reach, what keeps a long coding run recoverable, who controls each step while the plan changes, and how approval fits a dependency graph.
 
 Source: the S02E04 written lesson and the audio transcript (a retail-agent demo with A2A and subagents), checked against vendor docs and the A2A spec from 2026-12-01 to 2026-12-03. Related: [Week 2, Lecture 3: MCP, resources and skills](../Week2_Lecture_3_MCP_MCP+Resources_Skills/README.md) · [Lecture 2: 12 Subagents vs. workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [root README](../README.md)
 
@@ -36,6 +36,9 @@ flowchart LR
         N20["20 Outside check says it worked"]
     end
     N10 --> N20
+    N18 --> N21["21 Control per step, plan changes"]
+    N20 --> N21
+    N21 --> N22["22 HITL as a DAG"]
     N7 -.->|"the shared workspace needs a gate"| N18
     N1 -.->|"the same test across a business boundary"| N4
     N2 -.->|"a worker or judge that needs a contract"| N4
@@ -84,6 +87,8 @@ flowchart LR
 | File | Name | What it covers | Keywords |
 |---|---|---|---|
 | [20_Loop_Counter_Stops_A_Run_Only_An_Outside_Check_Says_It_Worked.md](20_Loop_Counter_Stops_A_Run_Only_An_Outside_Check_Says_It_Worked.md) | Loop counter and outside check | A counter bounds a long run; a provable goal, commits, a progress file and a check the agent cannot edit make it recoverable | self-healing, long-running, goal, rollback, resume, claude code, codex, deepseek |
+| [21_Control_Is_Set_Per_Step_And_The_Plan_Changes_Inside_It.md](21_Control_Is_Set_Per_Step_And_The_Plan_Changes_Inside_It.md) | Control per step | Lanes by cost of error; vote, quorum, verifier and approval answer different questions; a rough plan is revised inside fixed rights | autonomy level, human in the loop, voting, quorum, approval, replanning |
+| [22_HITL_As_DAG_Directed_Acyclic_Graph.md](22_HITL_As_DAG_Directed_Acyclic_Graph.md) | HITL as a DAG (directed acyclic graph) | Approval is a node bound to one version; edits need a new approval; a gate in code enforces the graph | hitl, dag, directed acyclic graph, approval node, dependencies, interrupt, airflow |
 
 ## Related review reminders
 
@@ -98,3 +103,5 @@ All reminders for this episode, in note order. The index by episode is [notes_fo
 | [2026-12-03-read-what-my-agent-cards-expose-s02e04-note-13.md](../notes_for_later_use/2026-12-03-read-what-my-agent-cards-expose-s02e04-note-13.md) | Read what my cards expose | Fetch my own cards, find who builds them and what the caller uses | agent card, exposure, why and how |
 | [2026-12-03-expose-my-a2a-agent-behind-front-door-s02e04-note-15.md](../notes_for_later_use/2026-12-03-expose-my-a2a-agent-behind-front-door-s02e04-note-15.md) | Expose my agent behind Front Door | Revisit the lecture record and check timeouts, push, polling and WebSocket in my setup | front door, polling, push, SSE, websocket |
 | [2026-12-04-try-a-long-run-with-an-outside-check-s02e04-note-20.md](../notes_for_later_use/2026-12-04-try-a-long-run-with-an-outside-check-s02e04-note-20.md) | Try a long run with an outside check | Run one real task with a provable goal and a check the agent cannot edit, and compare with a counter alone | self-healing, long run, verifier, goal |
+| [2026-12-04-map-lanes-and-plan-changes-on-a-real-task-s02e04-note-21.md](../notes_for_later_use/2026-12-04-map-lanes-and-plan-changes-on-a-real-task-s02e04-note-21.md) | Map lanes and plan changes | Mark the lanes of one real task, log every plan change and check that rights, approvals and limits stayed fixed | lanes, replanning, approval, quorum |
+| [2026-12-04-hitl-as-dag-on-one-of-my-flows-s02e04-note-22.md](../notes_for_later_use/2026-12-04-hitl-as-dag-on-one-of-my-flows-s02e04-note-22.md) | HITL as a DAG on my flow | Redraw one approval flow as a graph, check version binding and the credential, and test branches beside a waiting interrupt | hitl, dag, approval node, interrupt |

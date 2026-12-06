@@ -17,6 +17,9 @@ flowchart LR
     N01 --> N02["02 Jev, the hosted model"]
     N02 --> N03["03 Jev as a first-stage judge"]
     N03 --> N04["04 Local eval stack"]
+    N04 --> N07["07 Strategy for a change"]
+    N07 --> N08["08 Campaign stages"]
+    N08 --> N09["09 Flaky cases"]
     style N01 fill:#2a7,stroke:#2a7,color:#fff
     style N02 fill:#d44,stroke:#d44,color:#fff
     style N05 fill:#2a7,stroke:#2a7,color:#fff
@@ -32,3 +35,16 @@ flowchart LR
 | [04_Local_Eval_Stack_With_Only_The_Judge_Endpoint_Exposed.md](04_Local_Eval_Stack_With_Only_The_Judge_Endpoint_Exposed.md) | Local eval stack | Phoenix, Langfuse, Opik, promptfoo and DeepEval run in my network and send only the judge call out; each telemetry, update and download default is switched off, and client data goes to a local judge | self-hosted, data residency, telemetry, judge endpoint, phoenix, langfuse, local judge, hugging face offline |
 | [05_Guardrails_Sit_At_Intervention_Points_Tool_Arguments_And_Egress_Matter_More_Than_Scanning_Output.md](05_Guardrails_Sit_At_Intervention_Points_Tool_Arguments_And_Egress_Matter_More_Than_Scanning_Output.md) | Guardrails by intervention point | Guardrails sit at input, tool call, tool response, output and render; I bind tool arguments and egress in code, keep cheap code checks on output, drop duplicate harm scans, and cut latency without cutting protection | guardrails, intervention points, content safety, prompt shields, spotlighting, egress, rule of two, latency |
 | [06_Keeping_Users_On_Topic_Is_A_Classifier_Gate_Plus_Scoped_Tools_Not_A_Guarantee.md](06_Keeping_Users_On_Topic_Is_A_Classifier_Gate_Plus_Scoped_Tools_Not_A_Guarantee.md) | Keeping users on topic | No mechanism guarantees topic scope; a small local classifier is the default gate, a decision model or LLM judge handles borderline cases, and capability scope carries the weight | topic scope, off-topic, decision model, classifier, task adherence, misuse, moderation |
+| [07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md) | Strategy for a change comparison | Runs per case follow the case count (3 above 100 cases), pairs are built by version and by condition inside scenarios, and a failing case is read from its repeats and its first divergent trace step | k per case, paired cases, scenarios, condition pairs, flaky case, trace diff, judge noise |
+| [08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md](08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md) | Campaign stages | A campaign runs in three stages: prepare with a preflight canary, run each case k times for both versions, and validate with a threshold to gate, scenarios to locate and cases to explain | campaign, preflight canary, repeats, pass^k, scenarios, thresholds, margin, must-pass cases |
+| [09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md](09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md) | Flaky cases | A flaky case has five causes; a same-context test at the first divergent step separates sampling from upstream variation, and the model's own explanation is a hypothesis I test by replay with one edit | flaky case, divergent step, replay, seed, system fingerprint, nondeterminism, failure taxonomy |
+
+## Related review reminders
+
+All reminders for this episode, in note order. The index by episode is [notes_for_later_use/README.md](../notes_for_later_use/README.md).
+
+| File | Name | What to review | Keywords |
+|---|---|---|---|
+| [2026-12-06-test-a-topic-gate-on-my-own-messages-s02e05-note-06.md](../notes_for_later_use/2026-12-06-test-a-topic-gate-on-my-own-messages-s02e05-note-06.md) | Test a topic gate on my own messages | Label my real messages, run a local classifier, a decision model and my judge, and compare false positives and negatives | topic gate, off-topic, decision model, classifier |
+| [2026-12-06-get-back-to-run-strategy-and-campaigns-s02e05-note-07-08.md](../notes_for_later_use/2026-12-06-get-back-to-run-strategy-and-campaigns-s02e05-note-07-08.md) | Get back to run strategy and campaigns | Apply the preflight canary, the k table and the three validation views to one real campaign | campaign, preflight canary, k per case, paired comparison, scenarios |
+| [2026-12-06-get-back-to-flaky-cases-and-step-replay-s02e05-note-09.md](../notes_for_later_use/2026-12-06-get-back-to-flaky-cases-and-step-replay-s02e05-note-09.md) | Get back to flaky cases and step replay | Align a failing and a passing trace, test the context at the divergent step, replay with one edit | flaky case, divergent step, replay, seed, fingerprint |

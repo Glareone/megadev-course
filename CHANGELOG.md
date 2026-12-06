@@ -14,9 +14,13 @@ Started: 2026-12-06. Folder: `Week2_Lecture_5_Agent_Reliability/`. Sources: the 
 - **04 Local eval stack with only the judge endpoint exposed** (`04_Local_Eval_Stack_With_Only_The_Judge_Endpoint_Exposed.md`, 2026-12-06) — my Phoenix, PostgreSQL and Azure OpenAI setup as the baseline, a data-flow diagram (inside my network, the judge exit, defaults that leak), Phoenix, Langfuse, Opik, MLflow, DeepEval, promptfoo and Braintrust compared, the telemetry and download switches per tool, and where the judge runs (Azure, a local model, Prometheus 2, hosted Jev) with a split by data sensitivity. Read: Phoenix, Langfuse, DeepEval and Ollama docs through Context7. Gaps: Opik, MLflow, promptfoo, Braintrust, Prometheus 2 and the Azure OpenAI retention wording are search summaries; `HF_HUB_OFFLINE=1` with `bert_score` is inferred, not tested; Inspect not checked; nothing installed or run. Folder README, root grid and back links updated.
 - **W2L2 04 hosting detail moved** (2026-12-06) — the hosting section added earlier moved into W2L5 03; W2L2 04 keeps a short pointer.
 
+- **05 Guardrails by intervention point** (`05_Guardrails_Sit_At_Intervention_Points_Tool_Arguments_And_Egress_Matter_More_Than_Scanning_Output.md`, 2026-12-06) — the lecturer's guardrails section set against my Azure Content Safety plus prompt rules; verdicts on my three assumptions (output scanning partly differs, untrusted wrapping is odds only, tool binding is strongest); intervention-point diagram; Rule of Two, egress, approval, task drift, regression gates; a latency-lever table. Read in full: Foundry intervention points, content filter and streaming, Prompt Shields, OpenAI Agents SDK guardrails, Meta Rule of Two, Willison, OWASP LLM05 and LLM06, Prompt Guard 2 cards, Anthropic defenses. Gaps: Azure default filter thresholds, Prompt Shields size limits, NeMo parallel rails, CaMeL numbers, OWASP LLM01 page (404).
+- **06 Keeping users on topic** (`06_Keeping_Users_On_Topic_Is_A_Classifier_Gate_Plus_Scoped_Tools_Not_A_Guarantee.md`, 2026-12-06) — four kinds of inappropriate use, industry options for topic gates, decision model compared with a local classifier and an LLM judge, misuse tracking. Mostly search summaries: Task Adherence, OpenAI Off Topic Prompts, NemoGuard Topic Control, the off-topic and routing papers are marked unverified.
+- **W2L2 06 open question closed** (2026-12-06) — whether content safety must cover tool results is answered in W2L5 05; Related links added in W2L2 06 and 17.
+
 ### Planned
 
-- Later: guardrails, observability and one gateway, offline and online evals, pass^k, datasets from real sessions.
+- Later: observability and one gateway, offline and online evals, pass^k, datasets from real sessions.
 
 ## Week 2 Lecture 4 — A2A and multi-agent collaboration (in progress)
 

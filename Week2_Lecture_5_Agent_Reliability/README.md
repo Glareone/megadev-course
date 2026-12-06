@@ -20,6 +20,8 @@ flowchart LR
     N04 --> N07["07 Strategy for a change"]
     N07 --> N08["08 Campaign stages"]
     N08 --> N09["09 Flaky cases"]
+    N05 --> N10["10 Tool call checks"]
+    N10 --> N11["11 Pydantic and tool boundary"]
     style N01 fill:#2a7,stroke:#2a7,color:#fff
     style N02 fill:#d44,stroke:#d44,color:#fff
     style N05 fill:#2a7,stroke:#2a7,color:#fff
@@ -38,6 +40,8 @@ flowchart LR
 | [07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md) | Strategy for a change comparison | Runs per case follow the case count (3 above 100 cases), pairs are built by version and by condition inside scenarios, and a failing case is read from its repeats and its first divergent trace step | k per case, paired cases, scenarios, condition pairs, flaky case, trace diff, judge noise |
 | [08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md](08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md) | Campaign stages | A campaign runs in three stages: prepare with a preflight canary, run each case k times for both versions, and validate with a threshold to gate, scenarios to locate and cases to explain | campaign, preflight canary, repeats, pass^k, scenarios, thresholds, margin, must-pass cases |
 | [09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md](09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md) | Flaky cases | A flaky case has five causes; a same-context test at the first divergent step separates sampling from upstream variation, and the model's own explanation is a hypothesis I test by replay with one edit | flaky case, divergent step, replay, seed, system fingerprint, nondeterminism, failure taxonomy |
+| [10_Every_Tool_Call_Passes_Four_Code_Checks_Shape_Value_State_And_Approval_Because_A_Model_Schema_Does_Not_Enforce_Ranges.md](10_Every_Tool_Call_Passes_Four_Code_Checks_Shape_Value_State_And_Approval_Because_A_Model_Schema_Does_Not_Enforce_Ranges.md) | 10 Four code checks per tool call | Shape, value, state and approval checks on a refund tool, which case is protected by what | tool call guardrails, refund, hard limit, approval threshold, velocity limit |
+| [11_Pydantic_Validates_The_Tool_Boundary_PydanticAI_Is_Not_Needed_And_It_Protects_Tool_Search_Code_Execution_Memory_And_MCP_Tools_Only_As_The_First_Layer.md](11_Pydantic_Validates_The_Tool_Boundary_PydanticAI_Is_Not_Needed_And_It_Protects_Tool_Search_Code_Execution_Memory_And_MCP_Tools_Only_As_The_First_Layer.md) | 11 Pydantic and the tool boundary | Pydantic vs PydanticAI vs LangGraph and FastMCP validation, applied to tool search, code execution, memory and MCP tools | pydantic, pydanticai, args_schema, fastmcp, mcp tools |
 
 ## Related review reminders
 

@@ -1,10 +1,12 @@
 # Get back to the Code Mode sandbox
 
 Date: 2026-12-07
-Topic: Notes 12 and 13. Code the agent writes sits in three nested isolations (network, execution, instructions), each guarantee has an owner (network control and egress proxy, runtime wall, my code), and Anthropic and OpenAI both start from an OS sandbox with the network off
+Topic: Notes 12 and 13. Code the agent writes sits in three nested isolations (network, execution, instructions), each guarantee has an owner (network control and egress proxy, runtime wall, my code), and Anthropic and OpenAI both start from an OS sandbox with its network closed
 Lecture: S02E05 Agent Reliability, part "Guardrails" (the security frame where integrations are the only exit)
 
-I want to come back to this and run the canary list from note 12 inside the sandbox I will really use. From inside it I try `curl` to the metadata address, to loopback and to a mapped IPv6 address, an allowed host that redirects to an internal address, a name that resolves to a private IP, an arbitrary DNS lookup, a POST where only GET is allowed, an environment read for keys and a write outside scratch. Each must be refused and logged. I also decide where Code Mode runs (agent process, Docker, a pod or Azure dynamic sessions), whether the agent may write shell or only scripts that call approved functions, and which control carries the egress rule in that placement.
+Related: [W2L5 12 Sandbox for Code Mode](../Week2_Lecture_5_Agent_Reliability/12_Sandbox_Code_Mode.md) · [W2L5 13 Anthropic and OpenAI sandboxes](../Week2_Lecture_5_Agent_Reliability/13_Sandbox_Anthropic_OpenAI_Sandbox_Thoughts.md) · [W2L3 20 Sandbox per tenant](../Week2_Lecture_3_MCP_MCP+Resources_Skills/20_Sandbox_Against_Jailbreak_And_Prompt_Injection_Per_Tenant.md) · [W2L2 12 Sandbox for agent code](../Week2_Lecture_2_Building_an_Agent/12_Sandbox_For_Agent_Code_Pi_And_Search_Execute.md) · [W2L5 05 Guardrails by intervention point](../Week2_Lecture_5_Agent_Reliability/05_Guardrails_Sit_At_Intervention_Points_Tool_Arguments_And_Egress_Matter_More_Than_Scanning_Output.md) · [Reminders index](README.md)
+
+I want to come back to this and run the canary list from note 12 inside the sandbox I will really use. From inside it I try `curl` to the metadata address, to loopback and to a mapped IPv6 address, an allowed host that redirects to an internal address, a name that resolves to a private IP, an arbitrary DNS lookup, a POST where only GET is allowed, a write outside scratch. Each call must be refused and logged, and the environment must hold no keys. In script-only mode the probes go through each injected function and an attempt to import a network module. I also decide where Code Mode runs (agent process, Docker, a pod or Azure dynamic sessions), whether the agent may write shell or only scripts that call approved functions, and which control carries the egress rule in that placement.
 
 ```mermaid
 flowchart LR

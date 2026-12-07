@@ -4,6 +4,8 @@ Date: 2026-11-22
 Topic: the agent reads events about my activity (busy, email opened, message read) and adjusts its behavior or stops some actions
 Lecture: S02E02 Building an Agent, closing section (figure 15)
 
+Related: [Lecture 2: 21](../Week2_Lecture_2_Building_an_Agent/21_Engagement_Signals_And_Proactive_Agents.md) · [Reminders index](README.md)
+
 | Idea | What others use | Match |
 |---|---|---|
 | Adjust behavior from opens and reads | LangChain ambient agents: notify, question, review with user feedback. ProactiveBench: accept or reject labels and a reward model | Differs: the sources use explicit signals |

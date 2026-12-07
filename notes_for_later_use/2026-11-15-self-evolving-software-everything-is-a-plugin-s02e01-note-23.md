@@ -4,6 +4,8 @@ Date: 2026-11-15
 Topic: software that changes its own components at runtime, and the "everything is a plugin" architecture behind it (OpenCode, the DeepSeek paper)
 Lecture: S02E01 Agentic Primitives, part "Configuration"
 
+Related: [23 Self-configuring harness](../Week2_Lecture_1_Agent_Primitives/23_Self_Configuring_Harness.md) · [19 Pi, LangGraph and the DeepSeek paper](../Week2_Lecture_1_Agent_Primitives/19_Pi_LangGraph_DeepSeek_Harnesses.md) · [17 Extend, adjust or leave the framework](../Week2_Lecture_1_Agent_Primitives/17_Extend_Adjust_Or_Leave_The_Framework.md) · [Reminders index](README.md)
+
 I want to come back and review this idea: applications that evolve themselves, built so that every part is a plugin.
 
 What the sources say so far:

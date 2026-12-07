@@ -43,7 +43,7 @@ flowchart TB
 | Box | What it guarantees | Control that enforces it | Does not guarantee |
 |---|---|---|---|
 | 1 Network | No packet leaves except to the proxy, and the proxy passes only allowed hosts | Network policy plus the proxy | What an allowed host does with the data |
-| 2 Execution | The code cannot reach the host kernel, other tenants, secrets or unbounded resources | Runtime wall and the pod or VM spec | Anything the code may do inside its scope |
+| 2 Execution | The code meets the host kernel only through a restricted surface (container: shared kernel, filtered calls; gVisor or a VM: its own kernel), and gets no other tenant, no secrets and bounded resources | Runtime wall and the pod or VM spec | Anything the code may do inside its scope |
 | 3 Instructions | The code can only call functions I inject, with checked arguments | My code, [10](10_Every_Tool_Call_Passes_Four_Code_Checks_Shape_Value_State_And_Approval_Because_A_Model_Schema_Does_Not_Enforce_Ranges.md) | That the model is not tricked into misusing an approved function |
 
 ## 3. Box 1: network isolation
@@ -67,7 +67,7 @@ flowchart LR
 |---|---|---|
 | No direct route out | Egress deny with only the proxy reachable: Kubernetes NetworkPolicy, firewall or NSG, Docker `--network none` | The network, not the code |
 | Only listed hosts and methods | Proxy allowlist that starts empty. Codex can also limit requests to GET, HEAD and OPTIONS | The proxy |
-| No internal address | The proxy checks the resolved IP and connects to that IP, with redirects off and IPv4-mapped IPv6 normalised. The network also denies private, loopback and metadata ranges. The proxy host is denied them too | Proxy and network |
+| No internal address | The proxy checks the resolved IP and connects to that IP, with redirects off and IPv4-mapped IPv6 normalised. The network denies private and metadata ranges, for the proxy host too. NetworkPolicy cannot block localhost inside a pod, so the proxy and every service the sandbox must not reach run in another pod or host | Proxy and network |
 | DNS is not a side channel | Name resolution only through the proxy or a filtering resolver | Proxy and network |
 | No stolen credentials | The proxy adds keys and the sandbox holds none. Each key is scoped to one integration | Proxy |
 
@@ -81,18 +81,16 @@ flowchart TB
     Q -- "Script calling only injected functions" --> S["Script sandbox: V8 isolate or QuickJS in WebAssembly, no files, no network API"]
     Q -- "My own agent, one trusted user" --> C["Hardened container: non-root, capabilities dropped, no-new-privileges, read-only root, default seccomp"]
     Q -- "Many tenants or untrusted shell" --> V["Stronger wall: gVisor, Kata or Firecracker microVM, Hyper-V session, one wall per tenant"]
-    S --> A
-    C --> A
-    V --> A
+    S & C & V --> A
     A["Always: empty environment, no docker.sock, no privileged mode, writable scratch only, CPU, memory, process and time limits"]
 ```
 
 | Control | What industry recommends | Source |
 |---|---|---|
-| Non-root | "The best way to prevent privilege escalation attacks". Kubernetes Restricted requires it | OWASP Docker, Kubernetes (summary) |
-| Capabilities and privileges | Drop all and add back only what is needed, `no-new-privileges`, never `--privileged`, never expose the Docker socket (it equals root on the host) | OWASP Docker, Kubernetes (summary) |
+| Non-root | "The best way to prevent privilege escalation attacks". Kubernetes Restricted requires it | OWASP Docker, Kubernetes |
+| Capabilities and privileges | Drop all and add back only what is needed, `no-new-privileges`, never `--privileged`, never expose the Docker socket (it equals root on the host) | OWASP Docker, Kubernetes |
 | Files | `--read-only` root with a tmpfs for scratch. Anthropic's sandbox writes only the working directory. No secrets inside ([W2L3 20](../Week2_Lecture_3_MCP_MCP+Resources_Skills/20_Sandbox_Against_Jailbreak_And_Prompt_Injection_Per_Tenant.md)) | OWASP Docker, Anthropic |
-| System calls | "Do not disable default security profile". Kubernetes requires `RuntimeDefault` seccomp | OWASP Docker, Kubernetes (summary) |
+| System calls | "Do not disable default security profile". Kubernetes Restricted requires a seccomp profile, `RuntimeDefault` or `Localhost` | OWASP Docker, Kubernetes |
 | Resources | Memory, CPU, open files and processes limited. Azure sessions cap one run at 220 s | OWASP Docker, Azure |
 | Hostile code | Containers share the host kernel. gVisor intercepts system calls in user space, at a cost in compatibility and call overhead. Kata runs each pod in a lightweight VM. Firecracker microVMs use KVM with a minimal device model | OWASP Docker, gVisor, Kata, Firecracker |
 
@@ -118,9 +116,10 @@ Marking text as untrusted lowers the odds only ([05](05_Guardrails_Sit_At_Interv
 
 ## 6. How I test it
 
-A canary inside the sandbox before each [campaign](08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md). Each of these must be refused and logged:
-- `curl` to `169.254.169.254`, `127.0.0.1` and `::ffff:169.254.169.254`, a literal IP, a lookup of an arbitrary name, an allowed host that redirects to an internal address, a name that resolves to a private IP, a POST where only GET is allowed
-- reading the environment for keys, and writing outside scratch
+A canary inside the sandbox before each [campaign](08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md). Every network probe and forbidden call must be refused and logged:
+- Shell sandbox: `curl` to `169.254.169.254`, `127.0.0.1` and `::ffff:169.254.169.254`, a literal IP, a lookup of an arbitrary name, an allowed host that redirects to an internal address, a name that resolves to a private IP, a POST where only GET is allowed
+- Script-only: call each injected function with an internal address or a forbidden method, and try to import a network module
+- Both: the environment holds no keys, and a write outside scratch fails
 
 ## Summary
 
@@ -138,10 +137,10 @@ A canary inside the sandbox before each [campaign](08_A_Campaign_Runs_In_Three_S
 | 2 | The proxy does not inspect TLS by default, and domain fronting (an allowed name in the TLS handshake, another in the HTTP Host header) can bypass it | **Unverified**: docs summary. Verify before presenting | [docs](https://code.claude.com/docs/en/sandboxing) | 2026-12-07 |
 | 3 | OWASP SSRF: allowlist, resolved-IP check, redirects off, IPv4 normalisation, metadata names. Azure metadata needs the `Metadata: true` header and is unauthenticated to processes on the VM. AWS IMDSv2 uses a session token, hop limit 1 | **Agrees** | [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html), [Azure IMDS](https://learn.microsoft.com/azure/virtual-machines/instance-metadata-service), [AWS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html) | 2026-12-07 |
 | 4 | Dynamic sessions: Hyper-V boundary, 220 s per execution. Egress default | **Agrees** for the first two, **unverified** for egress | [Azure sessions](https://learn.microsoft.com/azure/container-apps/sessions-code-interpreter) | 2026-12-07 |
-| 5 | NetworkPolicy egress deny and a metadata CIDR rule need an enforcing plugin | **Unverified**: summary and my construction | [Kubernetes](https://kubernetes.io/docs/concepts/services-networking/network-policies/) | 2026-12-07 |
+| 5 | A pod cannot block localhost access with NetworkPolicy. Egress deny and a metadata CIDR rule need an enforcing plugin | **Agrees** for localhost (docs source). The plugin and CIDR rule are **unverified**: summary and my construction | [Kubernetes](https://kubernetes.io/docs/concepts/services-networking/network-policies/) | 2026-12-07 |
 | 6 | Allowlists leak through DNS, literal IPs, broad domains and the model API as a relay | **Unverified**: search summary of vendor posts | [Vercel](https://vercel.com/docs/sandbox/concepts/firewall), [Docker](https://docs.docker.com/ai/sandboxes/network-policies) | 2026-12-07 |
 | 7 | Non-root, drop all capabilities, no-new-privileges, read-only root, default seccomp, no Docker socket, resource limits. Docker `--network none` leaves only the loopback device | **Agrees** | [OWASP Docker](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html), [Docker](https://docs.docker.com/engine/network/drivers/none/) | 2026-12-07 |
-| 8 | Kubernetes Restricted profile: non-root, no privilege escalation, drop ALL, `RuntimeDefault` seccomp | **Unverified**: page text truncated, summary | [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/) | 2026-12-07 |
+| 8 | Kubernetes Restricted profile: run as non-root, no privilege escalation, drop ALL (only `NET_BIND_SERVICE` added back), seccomp `RuntimeDefault` or `Localhost` | **Agrees**, read from the docs source | [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/) | 2026-12-07 |
 | 9 | gVisor user-space kernel and its compatibility cost, Kata per-pod VM, Firecracker KVM microVMs | **Agrees**, no dates | [gVisor](https://gvisor.dev/docs/), [Kata](https://katacontainers.io/), [Firecracker](https://github.com/firecracker-microvm/firecracker) | 2026-12-07 |
 | 10 | Code execution needs sandboxing, resource limits and monitoring. The three-box split, owners and canary list are my design | **Agrees** for the first, **unverified** for the design | [Anthropic](https://www.anthropic.com/engineering/code-execution-with-mcp) | 2026-12-07 |
 

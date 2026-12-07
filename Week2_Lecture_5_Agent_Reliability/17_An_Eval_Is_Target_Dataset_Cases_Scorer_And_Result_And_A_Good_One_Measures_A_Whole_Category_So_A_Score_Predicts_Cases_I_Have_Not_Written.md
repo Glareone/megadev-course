@@ -1,6 +1,6 @@
-# 17. An eval is target, dataset, cases, scorer and result, and a good one measures a whole category, so its score predicts cases I have not written
+# 17. An eval is target, dataset, cases, scorer and result, and a good one measures a whole category, so its score is evidence about cases I have not written
 
-> Four lecture examples (a skill, an MCP tool, an agent, a benchmark) show what each eval measures and why its scorer fits. The goal I keep for every eval is generalization: a score that holds for the category, not only for the cases I wrote.
+> Four lecture examples (a skill, an MCP tool, an agent, a benchmark) show what each eval measures and why its scorer fits. The goal I keep for every eval is generalization: a score that says something about the category, not only about the cases I wrote.
 
 Related: [01 G-Eval and metrics](01_GEval_Scores_Rubrics_Code_Checks_Come_First.md) · [08 Campaign stages](08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md) · [16 Multi-turn cases](16_Multi_Turn_Cases_Come_From_Generalized_Behaviors_Crossed_With_Environment_States_A_Selected_Grid_Not_A_Cross_Product_And_The_Late_Turn_Starts_From_A_Seeded_State.md) · [07 Strategy for a change comparison](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md) · [15 Findings from production data](15_An_LLM_Reads_Aggregates_And_Sampled_Traces_To_Propose_Findings_But_Code_Computes_The_Numbers_And_Every_Finding_Must_Pass_A_Check_Before_It_Becomes_A_Change.md)
 
@@ -18,9 +18,9 @@ Source: S02E05 lesson (the five-part eval definition and the figure of four exam
 | Scorer | The check that decides success: a code check, a model-graded check or a metric | Grader | The result |
 | Result | Pass or fail, score, reason, aggregates, side-by-side comparison | Outcome report | The environment's final state |
 | pass@1, pass^k | pass@1: one run succeeds. pass^k: all k runs succeed | Reliability metric | Average score |
-| recall@3 | A relevant item appears in the top 3 results. With one correct note per query it is a top-3 hit rate | Hit rate at 3 | Precision |
+| recall@3 | The share of the relevant items that appear in the top 3 results. With one correct note per query it equals a top-3 hit rate | Recall at 3 | Precision |
 | Saturated eval | An eval that nearly everything passes, so it shows no room to improve | Ceiling | A good eval |
-| Generalization | The score predicts behavior on cases of the same category that I have not written | Coverage of a category | Memorizing the dataset |
+| Generalization | The score is evidence about behavior on cases of the same category that I have not written | Coverage of a category | Memorizing the dataset |
 
 ## 1. The problem
 
@@ -50,6 +50,9 @@ flowchart LR
     style E2 fill:#d44,stroke:#d44,color:#fff
 ```
 
+- **Important:** the five parts repeat for every target, the scorer changes with what the target can prove, and the v1 against v2 result.
+- **Not important:** the exact percentages, counts and prices. They are examples.
+
 | Eval | What it measures | Why this scorer | How it can lie | Reading of the numbers |
 |---|---|---|---|---|
 | Skill `meeting-summary`, 30 transcripts | Does the skill find every decision and each action item with its owner | A checklist covers the fixed facts, and a judge reads the wording | A checklist misses a wrong but plausible summary. The judge needs calibration against human labels | 92% on one run, 78% on three in a row: consistency is the weak part |
@@ -59,16 +62,16 @@ flowchart LR
 
 ## 4. The goal I keep: generalization
 
-An eval answers "how will this behave on the next case of this kind?". The lecture says to start with 10 to 20 well-chosen cases that are general enough to cover the whole category and not only the planned scenarios. The `search_notes` v1 is the failure case: it scored 100% on cases that told me nothing.
+An eval answers "how will this behave on the next case of this kind?". A held-out score is evidence for that, only as good as the held-out set is representative, and never a guarantee. The lecture says to start with 10 to 20 well-chosen cases that are general enough to cover the whole category and not only the planned scenarios. The `search_notes` v1 is the failure case: it scored 100% on cases that told me nothing.
 
 The lecture links a runnable example for it, [too-easy-eval](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/too-easy-eval). Six fixed policy notes are searched by two versions, title-only and text-aware, on two datasets: exact-title queries and natural user questions. Code scores all four combinations with no model and no paid API. The README says both versions find all six notes on title queries, so a perfect score on copied titles does not show that users can find the notes. I read the README and did not run the example.
 
 ```mermaid
 flowchart TD
     N["Narrow cases: copy file names, one phrasing, one state"] --> H["High score"]
-    H --> X["Score does not predict the next case"]
+    H --> X["Score says nothing about the next case"]
     G["General cases: real phrasing, varied states, a held-out part"] --> L["Lower, honest score"]
-    L --> P["Score predicts the category"]
+    L --> P["Score is evidence about the category"]
     style X fill:#d44,stroke:#d44,color:#fff
     style P fill:#2a7,stroke:#2a7,color:#fff
 ```
@@ -85,9 +88,9 @@ flowchart TD
 
 ## 5. Reading the example numbers (my arithmetic on example values)
 
-- **0.92 cubed is 0.78.** The skill's pass^3 equals what independent runs at 92% give. So its failures look random across runs and are not piled on a few hard transcripts. If they were piled up, pass^3 would be higher.
+- **0.92 cubed is 0.78.** The skill's pass^3 equals what independent runs at 92% would give. That is a comparison, not a diagnosis. For example, of 100 cases run three times, 78 can pass every run, 20 fail once and 2 fail twice: that also gives 92% of runs and 78% pass^3, with all failures in 22 cases. Only the failure counts per case show where they sit.
 - **The harness table.** Each model gains from harness 2: A +14, B +9, C +17 points. The model order A, B, C holds in both harnesses. With 40 tasks, 48% has a 95% interval of about 33% to 62% (Wilson), and 62% about 47% to 76%. Unpaired intervals overlap, so I compare on the same tasks with paired differences, as in [07](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md).
-- **The run count.** The benchmark is 6 configurations x 40 tasks x 5 runs = 1,200 runs of 20 or more steps. The agent eval is 25 x 3 = 75 runs, about $2.25 if $0.03 is per run.
+- **The run count.** The benchmark is 6 configurations x 40 tasks x 5 runs = 1,200 runs of 20 or more steps. The agent eval is 25 x 3 = 75 runs if each scenario is one case. The figure prices per case and does not give cases per scenario or the price per run, so I do not compute a total.
 
 ## 6. How I apply it
 
@@ -120,7 +123,7 @@ flowchart TD
 | 4 | Harness and setup move scores. The post measured resource configuration, a 6 point gap on Terminal-Bench 2.0, and did not swap harness code | **Agrees** in direction. The 14 point example gap is **unverified** | [Anthropic, Feb 2026](https://www.anthropic.com/research/infrastructure-noise) | 2026-12-07 |
 | 5 | Start with 10 to 20 general cases. Deterministic graders first | **Lecture-specific**. Anthropic suggests 20 to 50 tasks from real failures | S02E05 lesson, Anthropic post | 2026-12-07 |
 | 6 | A query set that copies titles makes a weak search look reliable | **Lecture-specific**: shown by the lecturer's six-note example, README read, not run | [too-easy-eval](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/too-easy-eval) | 2026-12-07 |
-| 6b | recall@3 as a top-3 hit rate for one relevant note | **Unverified**: no primary source found | none | 2026-12-07 |
+| 6b | recall@3 as the share of relevant items in the top 3, a top-3 hit rate when one item is relevant | **Unverified**: the standard definition as I know it, no primary source read | none | 2026-12-07 |
 | 7 | The arithmetic in section 5 uses example values | **Unverified**: my calculation | none | 2026-12-07 |
 | 8 | The generalization habits | **Unverified**: my design | none | 2026-12-07 |
 

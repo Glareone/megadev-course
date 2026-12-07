@@ -4,6 +4,8 @@ Date: 2026-12-07
 Topic: Note 14. Replay is evidence only as a controlled experiment (one changed thing, a placebo edit, stubbed tools, counts), and the judge tells me what failed while replay tells me why
 Lecture: S02E05 Agent Reliability, part "Observability" (time travel, ask the model why)
 
+Related: [W2L5 14 Replay as evidence](../Week2_Lecture_5_Agent_Reliability/14_Replay_Is_Evidence_Only_As_A_Controlled_Experiment_One_Changed_Thing_A_Placebo_Edit_Stubbed_Tools_And_Counts_And_A_Confirmed_Fix_Becomes_A_Regression_Case.md) · [W2L5 09 Flaky cases](../Week2_Lecture_5_Agent_Reliability/09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md) · [W2L5 07 Strategy for a change comparison](../Week2_Lecture_5_Agent_Reliability/07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md) · [Reminders index](README.md)
+
 I want to come back to this and run the whole experiment on one real failing step. I replay the step as recorded, ask the model why with tools off, replay with the cause it names edited, and replay with a placebo edit that should change nothing. I count the outcome in each condition, fix the prompt or logic, rerun the whole case k times and keep it as a regression case. I also check whether Phoenix can export a span's request body so I can replay from my own script, whether my Azure deployment accepts `seed`, and which of my tools I must stub so a replay causes no side effect.
 
 ```mermaid

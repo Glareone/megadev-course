@@ -38,7 +38,11 @@ flowchart LR
     E["5 states"] --> G
     G --> K["11 cells kept = 48 cases"]
     K --> C["Example case: two sessions, environment changes between them, pass^3"]
+    style K fill:#2a7,stroke:#2a7,color:#fff
 ```
+
+- **Important:** the behavior by state grid, that only some cells are kept, the coverage scale, and an example case whose environment changes between sessions.
+- **Not important:** the dot cloud and the exact counts. They are examples.
 
 The grid as I read it from the figure. A filled cell means at least one case. Which cases sit in which cell is my reading of the picture.
 
@@ -67,18 +71,20 @@ The example case runs two sessions three days apart. Between them the environmen
 
 ```mermaid
 flowchart TD
-    C["A cell: behavior x state"] --> Q1{"Frequent in real sessions?"}
+    C["A cell: behavior x state"] --> Q1{"Frequent, likely, or costly if it fails?"}
     Q1 -- "Yes" --> K["Keep: 1 to 3 cases"]
-    Q1 -- "No" --> Q2{"State likely, or failure costly?"}
-    Q2 -- "Yes" --> K
-    Q2 -- "No" --> Q3{"Needed for pairwise coverage?"}
-    Q3 -- "Yes" --> K1["Keep: 1 case"]
-    Q3 -- "No" --> D["Drop the cell"]
+    Q1 -- "No" --> Q2{"Three or more factors, and needed for pairwise coverage?"}
+    Q2 -- "Yes" --> K1["Keep: 1 case"]
+    Q2 -- "No" --> D["Drop the cell"]
+    classDef good fill:#2a7,stroke:#2a7,color:#fff
+    classDef bad fill:#d44,stroke:#d44,color:#fff
+    class K,K1 good
+    class D bad
 ```
 
 - **The cross product grows fast.** Four behaviors and five states give 20 cells. Add plan type (3) and language (2) and it is 120. Each multi-turn case costs turns times runs.
-- **Pairwise coverage keeps it small.** NIST's combinatorial testing work found that failures are triggered by interactions of only a few factors, one to six, and most by one or two. So I cover every pair of values and not every combination of all of them. The studies are from 1999 to 2004 on conventional software. I have not shown that agents behave the same, so I treat it as a sizing guide.
-- **Two kinds of cells.** Cells from the lecture's example cross two factors, so all 20 are already the full pair set. I keep the cells that reflect real risk and cut the rest. With more factors I switch to pairwise selection.
+- **Pairwise coverage keeps it small.** NIST's combinatorial testing work found that failures are triggered by interactions of only a few factors, one to six, and most by one or two. So with three or more factors I cover every pair of values and not every combination. The studies are from 1999 to 2004 on conventional software. I have not shown that agents behave the same, so I treat it as a sizing guide.
+- **Two factors are chosen by risk.** With behavior and state only, the full pair set is all 20 cells, so keeping 11 gives up full pairwise coverage. I accept that for cells with no real risk.
 - **Budget.** The run count follows the case count and the stakes ([08](08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md)). Anthropic's agent evals post says 20 to 50 tasks drawn from real failures is a good start and gives (0.75)^3, about 42%, as the pass^3 of a task that succeeds 75% of the time.
 
 ## 5. Cutting the cost of a multi-turn case
@@ -86,22 +92,14 @@ flowchart TD
 ```mermaid
 flowchart LR
     subgraph F["Full run: every turn paid for"]
-        direction LR
         F1["Turn 1"] --> F2["Turn 2"] --> F3["Turn 3"] --> F4["Late turn"]
     end
     subgraph D["Seeded run: prepared state, one turn paid for"]
-        direction LR
         D1["Seed notes, memory, files as after turn 3"] --> D2["Late turn"]
     end
     F4 --> R["Score the end state in code"]
     D2 --> R
-```
-
-```mermaid
-flowchart LR
-    U{"Who writes the user turns?"} --> A["Scripted: recorded messages, cheap, reproducible"]
-    U --> B["Simulated: model plays a persona, realistic, noisy, needs a stop rule"]
-    U --> H["Hybrid: scripted opening, simulated follow-up"]
+    style D fill:#2a7,stroke:#2a7,color:#fff
 ```
 
 | Lever | How it works | Trade-off |

@@ -4,6 +4,8 @@ Date: 2026-11-23, first list at 23:01 CET, checks run later the same evening
 Topic: the first three Week 2 Lecture 3 notes (resources, plugins, policy text built from the check rules), and what is still open after the checks
 Lecture: S02E03 Agentic Capabilities, parts "Model Context Protocol" (resources) and the transcript passages on resources and eligibility checks
 
+Related: [01 MCP resources](../Week2_Lecture_3_MCP_MCP+Resources_Skills/01_MCP_Resources_Static_Context_And_Sampling.md) · [02 MCP resources and plugins](../Week2_Lecture_3_MCP_MCP+Resources_Skills/02_MCP_Resources_Plugins.md) · [07 Policy resource from the check rules](../Week2_Lecture_3_MCP_MCP+Resources_Skills/07_MCP_Resource_Policy_Text_From_The_Check_Rules.md) · [Lecture 1: 12 MCP resources and skills](../Lecture_1_Mechanics_Behind_Generative_AI/12_mcp_resources_and_skills.md) · [W2L1 08 Tool search instead of many tools](../Week2_Lecture_1_Agent_Primitives/08_Tool_Search_Instead_Of_Many_Tools.md) · [Reminders index](README.md)
+
 I want to come back to these three notes with a clear list. This file says which questions the notes touch, what the checks found, and what remains.
 
 ## What the three notes are about

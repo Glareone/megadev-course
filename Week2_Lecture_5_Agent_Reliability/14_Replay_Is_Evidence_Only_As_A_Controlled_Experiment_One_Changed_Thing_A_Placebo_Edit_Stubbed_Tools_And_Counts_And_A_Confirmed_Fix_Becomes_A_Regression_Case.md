@@ -2,7 +2,7 @@
 
 > Replaying a recorded step tests one hypothesis about one step. Tools offer replay for debugging and research uses it to attribute failures, but neither the model's own explanation nor one replay count is a verdict.
 
-Related: [09 Flaky cases](09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md) · [07 Strategy for a change comparison](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md) · [08 Campaign stages](08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md) · [W2L2 24 Pi durable recovery](../Week2_Lecture_2_Building_an_Agent/24_Pi_Durable_How_It_Recovers_Long_Running_Tasks.md) · [W2L2 08 Mastra workflow mapped to LangGraph](../Week2_Lecture_2_Building_an_Agent/08_Mastra_Workflow_Mapped_To_LangGraph.md) · [15 Findings from production data](15_An_LLM_Reads_Aggregates_And_Sampled_Traces_To_Propose_Findings_But_Code_Computes_The_Numbers_And_Every_Finding_Must_Pass_A_Check_Before_It_Becomes_A_Change.md)
+Related: [09 Flaky cases](09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md) · [07 Strategy for a change comparison](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md) · [08 Campaign stages](08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md) · [W2L2 24 Pi durable recovery](../Week2_Lecture_2_Building_an_Agent/24_Pi_Durable_How_It_Recovers_Long_Running_Tasks.md) · [W2L2 08 Mastra workflow mapped to LangGraph](../Week2_Lecture_2_Building_an_Agent/08_Mastra_Workflow_Mapped_To_LangGraph.md) · [15 Findings from production data](15_An_LLM_Reads_Aggregates_And_Sampled_Traces_To_Propose_Findings_But_Code_Computes_The_Numbers_And_Every_Finding_Must_Pass_A_Check_Before_It_Becomes_A_Change.md) · [16 Multi-turn cases](16_Multi_Turn_Cases_Come_From_Generalized_Behaviors_Crossed_With_Environment_States_A_Selected_Grid_Not_A_Cross_Product_And_The_Late_Turn_Starts_From_A_Seeded_State.md)
 
 Source: S02E05 lesson and transcript (step replay), the lecturer's [step-replay example repository](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/step-replay) (replay.ts, api.ts, index.ts, README), LangGraph, Phoenix, Langfuse and Temporal docs, five arXiv abstracts. Read 2026-12-07. See [Fact-check](#fact-check).
 
@@ -19,7 +19,7 @@ Source: S02E05 lesson and transcript (step replay), the lecturer's [step-replay 
 | Self-report | The model's own answer to "why did you do that" | Explanation | Evidence |
 | Span | One recorded step in a trace, such as one LLM call | Observation | A whole run |
 | Stubbed tool | A tool replaced by its recorded result, so a replay causes no side effect | Recorded result | A behaviour mock |
-| Regression case | A case added to the eval set after a fix, so the fault cannot return | Eval case | A replay |
+| Regression case | A case added to the eval set after a fix, so the fault is detected if it returns | Eval case | A replay |
 
 ## 1. The problem
 
@@ -78,7 +78,7 @@ Green is what I add. In the example a replay resends the saved request body and 
 | [ReplayRCA 2610.41025](https://arxiv.org/abs/2610.41025), 2026-10 | Scores a diagnosis by repair: continuation success minus a paired placebo. The top eight of 13 models are indistinguishable | One generated environment |
 | [2611.05650](https://arxiv.org/abs/2611.05650), 2026-11 | A claim about history needs an executed counterfactual from a frozen state. Snapshots identical by hash still diverged until the random-stream position was restored | Position paper, workshop, non-archival |
 | [2609.06445](https://arxiv.org/abs/2609.06445), 2026-09 | Common estimands can credit an inert step like the decisive one | Abstract says no empirical result is claimed |
-| [Who&When](https://arxiv.org/abs/2505.00212), 2025-04 | Best method: 53.5% on the responsible agent, 14.2% on the failing step | Read from a search listing |
+| [Who&When](https://arxiv.org/abs/2505.00212), 2025-04 | Best method: 53.5% on the responsible agent, 14.2% on the failing step (verify before presenting) | Read from a search listing |
 
 ## 6. What I recommend (my synthesis)
 
@@ -87,9 +87,9 @@ Green is what I add. In the example a replay resends the saved request body and 
 | 1 | Replay the first divergent step ([09](09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md)) with one change, and record model, parameters, tools and input | A second change makes the result unreadable |
 | 2 | Add a placebo edit | The example has none, and ReplayRCA uses a placebo as its baseline |
 | 3 | Report counts per condition and raise n before a decision, not the verdict sentence | 0 of 5 against 5 of 5 is a strong lead, 4 against 1 is weak |
-| 4 | Run the LLM step live and stub the tools with their recorded results | LangGraph replay re-fires API calls and interrupts. Temporal reuses recorded results |
+| 4 | Run the LLM step live and stub the tools with their recorded results. A live replay sends the recorded input to the model, so use an in-network or approved deployment, or a sanitized trace ([09](09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md)) | LangGraph replay re-fires API calls and interrupts. Temporal reuses recorded results |
 | 5 | Treat the model's "why" as the hypothesis. Never let a judge name the root cause | It is a self-report, and judges reach 14.2% on steps |
-| 6 | After a lead, fix and rerun the whole case k times ([07](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md)), then add it as a regression case | A step replay is local, and only the full case shows the fix holds |
+| 6 | After a lead, fix and rerun the whole case k times ([07](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md)), with isolated test resources or substitute tools for steps with side effects, then add it as a regression case | A step replay is local, and only the full case shows the fix holds |
 | 7 | Pin the model version and seed where offered. The example reruns the recorded side because the chosen model may differ | A different model is a second change |
 
 ## 7. How this differs from my judge evaluation
@@ -108,7 +108,7 @@ The judge tells me what failed and replay tells me why. Replay does not score co
 ## Cautions
 
 - Reading only the first output item says nothing about later steps.
-- A step whose output feeds a side effect must never reach a real tool during a replay.
+- A step whose output feeds a side effect must never reach a real tool, in a step replay or in a full-case rerun.
 
 ## Summary
 
@@ -130,7 +130,8 @@ The judge tells me what failed and replay tells me why. Replay does not score co
 | 3 | Phoenix Span Replay, Langfuse playground rerun | **Agrees**, no dates. Langfuse experiments from production traces **unverified** | [Phoenix](https://arize.com/docs/phoenix), [Langfuse](https://langfuse.com/docs/prompt-management/features/playground) | 2026-12-07 |
 | 4 | LangSmith replay from a trace | **Unverified**: page 404 | [LangSmith](https://docs.langchain.com/langsmith/playground) | 2026-12-07 |
 | 5 | Temporal replay reuses recorded activity results | **Agrees**, updated 2026-08-18 | [Temporal](https://docs.temporal.io/workflows) | 2026-12-07 |
-| 6 | The four 2026 papers and Who&When | **Agrees** for the abstracts. Full texts not read, Who&When from a listing | arXiv ids in the table | 2026-12-07 |
+| 6 | The four 2026 papers | **Agrees** for the abstracts. Full texts not read | arXiv ids in the table | 2026-12-07 |
+| 6b | Who&When: 53.5% on the agent, 14.2% on the step | **Unverified**: search listing. Verify before presenting | [arXiv 2505.00212](https://arxiv.org/abs/2505.00212) | 2026-12-07 |
 | 7 | The recommendation table and the comparison with my judge setup | **Unverified**: my synthesis | none | 2026-12-07 |
 
 ## Sources

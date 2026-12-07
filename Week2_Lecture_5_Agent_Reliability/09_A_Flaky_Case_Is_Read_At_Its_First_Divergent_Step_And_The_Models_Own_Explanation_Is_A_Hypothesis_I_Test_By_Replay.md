@@ -4,7 +4,7 @@
 
 Related: [07 Strategy for a change comparison](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md) · [08 Campaign stages](08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md) · [03 Jev as a first-stage judge](03_Jev_As_A_Cheap_First_Stage_Judge_Validated_Against_My_Labels.md) · [W2L1 16 Behaviour evals after every change](../Week2_Lecture_1_Agent_Primitives/16_Evals_For_Agent_Changes.md) · [14 Replay as evidence](14_Replay_Is_Evidence_Only_As_A_Controlled_Experiment_One_Changed_Thing_A_Placebo_Edit_Stubbed_Tools_And_Counts_And_A_Confirmed_Fix_Becomes_A_Regression_Case.md) · [15 Findings from production data](15_An_LLM_Reads_Aggregates_And_Sampled_Traces_To_Propose_Findings_But_Code_Computes_The_Numbers_And_Every_Finding_Must_Pass_A_Check_Before_It_Becomes_A_Change.md)
 
-Source: S02E05 lesson and transcript (observability, replay, "ask the model why"), the lecturer's step-replay example, Anthropic's eval post, the nondeterminism post, Azure reproducibility docs, failure-taxonomy papers, LangGraph docs. Read 2026-12-06. See [Fact-check](#fact-check).
+Source: S02E05 lesson and transcript (observability, replay, "ask the model why"), the lecturer's [step-replay example](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/step-replay), Anthropic's eval post, the nondeterminism post, Azure reproducibility docs, failure-taxonomy papers, LangGraph docs. Read 2026-12-06. See [Fact-check](#fact-check).
 
 ## Glossary
 
@@ -64,7 +64,7 @@ flowchart TD
     style E fill:#888,stroke:#888,color:#fff
 ```
 
-**The lecturer's method.** His step-replay example records one run, asks the agent why it took step 1 (tools stay in the request but are not run), then sends that step's request five times as recorded and five times with edited instructions, and compares the counts. In his run the "why" blamed the instructions in 8 of 10 answers. He says the explanation "isn't proof of the cause": I check it against recorded inputs and tool results, then generalize it into a prompt fix or a new eval.
+**The lecturer's method.** His [step-replay example](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/step-replay) records one run, asks the agent why it took step 1 (tools stay in the request but are not run), then sends that step's request five times as recorded and five times with edited instructions, and compares the counts. In his run the "why" blamed the instructions in 8 of 10 answers. He says the explanation "isn't proof of the cause": I check it against recorded inputs and tool results, then generalize it into a prompt fix or a new eval.
 
 **Replay is not a read.** In LangGraph a replay re-executes the nodes after a checkpoint, so LLM calls may give other results. A fork branches from a checkpoint with a modified state and keeps the original history.
 

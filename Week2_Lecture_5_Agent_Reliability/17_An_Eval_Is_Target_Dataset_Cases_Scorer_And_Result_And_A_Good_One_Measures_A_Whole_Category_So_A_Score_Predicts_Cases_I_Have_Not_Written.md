@@ -4,7 +4,7 @@
 
 Related: [01 G-Eval and metrics](01_GEval_Scores_Rubrics_Code_Checks_Come_First.md) · [08 Campaign stages](08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md) · [16 Multi-turn cases](16_Multi_Turn_Cases_Come_From_Generalized_Behaviors_Crossed_With_Environment_States_A_Selected_Grid_Not_A_Cross_Product_And_The_Late_Turn_Starts_From_A_Seeded_State.md) · [07 Strategy for a change comparison](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md) · [15 Findings from production data](15_An_LLM_Reads_Aggregates_And_Sampled_Traces_To_Propose_Findings_But_Code_Computes_The_Numbers_And_Every_Finding_Must_Pass_A_Check_Before_It_Becomes_A_Change.md)
 
-Source: S02E05 lesson (the five-part eval definition and the figure of four example evals), Anthropic's agent evals post and infrastructure-noise post. Read 2026-12-07. See [Fact-check](#fact-check).
+Source: S02E05 lesson (the five-part eval definition and the figure of four example evals), Anthropic's agent evals post and infrastructure-noise post, the lecturer's too-easy-eval example. Read 2026-12-07. See [Fact-check](#fact-check).
 
 ## Glossary
 
@@ -60,6 +60,8 @@ flowchart LR
 ## 4. The goal I keep: generalization
 
 An eval answers "how will this behave on the next case of this kind?". The lecture says to start with 10 to 20 well-chosen cases that are general enough to cover the whole category and not only the planned scenarios. The `search_notes` v1 is the failure case: it scored 100% on cases that told me nothing.
+
+The lecture links a runnable example for it, [too-easy-eval](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/too-easy-eval). Six fixed policy notes are searched by two versions, title-only and text-aware, on two datasets: exact-title queries and natural user questions. Code scores all four combinations with no model and no paid API. The README says both versions find all six notes on title queries, so a perfect score on copied titles does not show that users can find the notes. I read the README and did not run the example.
 
 ```mermaid
 flowchart TD
@@ -117,10 +119,11 @@ flowchart TD
 | 3 | An eval at 100% gives no signal for improvement. A 0% pass rate usually means a broken task | **Agrees** | same | 2026-12-07 |
 | 4 | Harness and setup move scores. The post measured resource configuration, a 6 point gap on Terminal-Bench 2.0, and did not swap harness code | **Agrees** in direction. The 14 point example gap is **unverified** | [Anthropic, Feb 2026](https://www.anthropic.com/research/infrastructure-noise) | 2026-12-07 |
 | 5 | Start with 10 to 20 general cases. Deterministic graders first | **Lecture-specific**. Anthropic suggests 20 to 50 tasks from real failures | S02E05 lesson, Anthropic post | 2026-12-07 |
-| 6 | recall@3 as a top-3 hit rate for one relevant note, and the query-copies-title leak | **Unverified**: no primary source found | none | 2026-12-07 |
+| 6 | A query set that copies titles makes a weak search look reliable | **Lecture-specific**: shown by the lecturer's six-note example, README read, not run | [too-easy-eval](https://github.com/MEGA-DOT-DEV/examples/tree/main/examples/too-easy-eval) | 2026-12-07 |
+| 6b | recall@3 as a top-3 hit rate for one relevant note | **Unverified**: no primary source found | none | 2026-12-07 |
 | 7 | The arithmetic in section 5 uses example values | **Unverified**: my calculation | none | 2026-12-07 |
 | 8 | The generalization habits | **Unverified**: my design | none | 2026-12-07 |
 
 ## Sources
 
-- The pages in the table. My own reasoning: sections 4 to 6.
+- The pages in the table, and the lecturer's too-easy-eval example. My own reasoning: sections 4 to 6.

@@ -2,7 +2,7 @@
 
 > Jev (TypeSafe) and Microsoft-Decision-1 return typed answers with per-option probabilities for $0.042 per million input tokens; Decision-1 is a Qwen3.5-9B post-trained by Microsoft and in preview, Jev is closed and hosted, and an independent benchmark finds Jev wording-sensitive and underconfident.
 
-Related: [01 LLM vs classification](01_LLM_vs_Classification.md) · [02 Classification model vs decision model](02_ClassificationModel_vs_DecisionModel.md) · [03 Classification options](03_Classification_Options_Market.md) · [W2L1 16 Evals](../Week2_Lecture_1_Agent_Primitives/16_Evals_For_Agent_Changes.md)
+Related: [01 LLM vs classification](01_LLM_vs_Classification.md) · [02 Classification model vs decision model](02_ClassificationModel_vs_DecisionModel.md) · [03 Classification options](03_Classification_Options_Market.md) · [W2L1 16 Evals](../Week2_Lecture_1_Agent_Primitives/16_Evals_For_Agent_Changes.md) · [W2L5 01 G-Eval and the metrics around it](../Week2_Lecture_5_Agent_Reliability/01_GEval_Scores_Rubrics_Code_Checks_Come_First.md) · [W2L5 03 Jev as a first-stage judge](../Week2_Lecture_5_Agent_Reliability/03_Jev_As_A_Cheap_First_Stage_Judge_Validated_Against_My_Labels.md) · [W2L5 04 Local eval stack](../Week2_Lecture_5_Agent_Reliability/04_Local_Eval_Stack_With_Only_The_Judge_Endpoint_Exposed.md) · [W2L5 02 Jev, the TypeSafe model](../Week2_Lecture_5_Agent_Reliability/02_Jev_TypeSafe_Model_Hosted_Only_Cheap_And_Fast_But_Not_A_Replacement_For_An_LLM_Judge.md) · [W2L5 06 Keeping users on topic](../Week2_Lecture_5_Agent_Reliability/06_Keeping_Users_On_Topic_Is_A_Classifier_Gate_Plus_Scoped_Tools_Not_A_Guarantee.md)
 
 Source: vendor docs, integrator posts and one preprint, read on 2026-11-18, listed in [Sources](#sources). Tags below: vendor claim, integrator (Microsoft or TrueFoundry, not the maker), independent (TypedBench). I did not open TypeSafe's own site.
 
@@ -78,6 +78,10 @@ flowchart LR
 
 A wording check means rewriting each option description two ways and seeing whether the answer moves. This is the same test set that note 01 needs. It must use abstracted or synthetic messages, with no customer data.
 
+## 6. Where each one can run
+
+Hosting routes, Docker, CPU or GPU and Azure for Jev and for open decision models are in [W2L5 02](../Week2_Lecture_5_Agent_Reliability/02_Jev_TypeSafe_Model_Hosted_Only_Cheap_And_Fast_But_Not_A_Replacement_For_An_LLM_Judge.md). In short, Jev is a US-hosted API with no documented self-hosting route, and Decision-1 is a Foundry Datazone API.
+
 ## Cautions
 
 - Pricing, limits and rate limits (250,000 tokens per second and 1,200 requests per minute for Jev, per Microsoft) are stated "subject to change".
@@ -91,7 +95,7 @@ Both are hosted typed-answer models at the same input price. Decision-1 is on Az
 
 ## Open questions
 
-- What is Jev's base model and license?
+- What is Jev's base model and license, and will TypeSafe run it in my own VPC?
 - Is Decision-1 a competitor to Jev or built on it?
 - Do the Decision-1 response fields match the Jev ones?
 
@@ -105,6 +109,8 @@ Both are hosted typed-answer models at the same input price. Decision-1 is on Az
 | 4 | Jev is available in the Azure catalog | **Differs**: not found; Microsoft would not comment on roadmap | Microsoft Jev post, comments | 2026-11-18 |
 | 5 | Decision-1 is 80 to 100 times faster than GPT-5 at similar quality | **Unverified**: vendor claim, methodology page not read. Verify before presenting | Decision-1 blog | 2026-11-18 |
 | 6 | Jev is open-weight | **Differs**: TypedBench calls it closed-source | TypedBench | 2026-11-18 |
+| 7 | Jev is a US-hosted API with no documented Docker or on-premises route (Azure can only call it) | **Agrees** for US hosting, **unverified** for self-hosting (nothing documented, enterprise FAQ unanswered). Verify before presenting | [Privacy](https://typesafe.ai/legal/privacy-policy), [data processing](https://typesafe.ai/legal/data-processing) | 2026-12-06 |
+| 8 | Decision-1 deploys as a US or EU Datazone API in Foundry | **Agrees** | [Catalog](https://ai.azure.com/catalog/models/Microsoft-Decision-1) | 2026-11-18 |
 
 ## Sources
 

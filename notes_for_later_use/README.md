@@ -12,7 +12,8 @@ flowchart LR
     E2["S02E02 reminders (18)"] --> L2["Week 2, Lecture 2: Building an agent"]
     E3["S02E03 reminders (14)"] --> L3["Week 2, Lecture 3: MCP, resources and skills"]
     E4["S02E04 reminders (11)"] --> L4["Week 2, Lecture 4: A2A and multi-agent collaboration"]
-    style E4 fill:#d44,stroke:#d44,color:#fff
+    E5["S02E05 reminders (3)"] --> L5["Week 2, Lecture 5: Agent reliability"]
+    style E5 fill:#d44,stroke:#d44,color:#fff
 ```
 
 ## S02E01: agent primitives
@@ -103,3 +104,13 @@ Lecture README: [Week 2, Lecture 4](../Week2_Lecture_4_A2A_Multi+Agent+Collabora
 | [2026-12-04-try-a-long-run-with-an-outside-check-s02e04-note-20.md](2026-12-04-try-a-long-run-with-an-outside-check-s02e04-note-20.md) | Try a long run with an outside check | Run one real task with a provable goal and a check the agent cannot edit, and compare with a counter alone | self-healing, long run, verifier, goal | 20 |
 | [2026-12-04-map-lanes-and-plan-changes-on-a-real-task-s02e04-note-21.md](2026-12-04-map-lanes-and-plan-changes-on-a-real-task-s02e04-note-21.md) | Map lanes and plan changes | Mark the lanes of one real task, log every plan change and check that rights, approvals and limits stayed fixed | lanes, replanning, approval, quorum | 21 |
 | [2026-12-04-hitl-as-dag-on-one-of-my-flows-s02e04-note-22.md](2026-12-04-hitl-as-dag-on-one-of-my-flows-s02e04-note-22.md) | HITL as a DAG on my flow | Redraw one approval flow as a graph, check version binding and the credential, and test branches beside a waiting interrupt | hitl, dag, approval node, interrupt | 22 |
+
+## S02E05: agent reliability
+
+Lecture README: [Week 2, Lecture 5](../Week2_Lecture_5_Agent_Reliability/README.md)
+
+| File | Name | What to review | Keywords | Note |
+|---|---|---|---|---|
+| [2026-12-06-test-a-topic-gate-on-my-own-messages-s02e05-note-06.md](2026-12-06-test-a-topic-gate-on-my-own-messages-s02e05-note-06.md) | Test a topic gate on my own messages | Label my real messages, run a local classifier, a decision model and my judge, and compare false positives and negatives | topic gate, off-topic, decision model, classifier | 06 |
+| [2026-12-06-get-back-to-run-strategy-and-campaigns-s02e05-note-07-08.md](2026-12-06-get-back-to-run-strategy-and-campaigns-s02e05-note-07-08.md) | Get back to run strategy and campaigns | Apply the preflight canary, the k table and the three validation views to one real campaign | campaign, preflight canary, k per case, paired comparison, scenarios | 07, 08 |
+| [2026-12-06-get-back-to-flaky-cases-and-step-replay-s02e05-note-09.md](2026-12-06-get-back-to-flaky-cases-and-step-replay-s02e05-note-09.md) | Get back to flaky cases and step replay | Align a failing and a passing trace, test the context at the divergent step, replay with one edit | flaky case, divergent step, replay, seed, fingerprint | 09 |

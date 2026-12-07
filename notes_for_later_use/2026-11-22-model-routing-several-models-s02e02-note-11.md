@@ -4,6 +4,8 @@ Date: 2026-11-22
 Topic: model routing (the model that fits the task) and using several models together in one run, with LangGraph
 Lecture: S02E02 Building an Agent, part "Providers and configuration" (figure 8)
 
+Related: [Lecture 2: 11](../Week2_Lecture_2_Building_an_Agent/11_Model_Routing_In_LangGraph.md) · [Reminders index](README.md)
+
 | My suspicion | What the sources say | Match |
 |---|---|---|
 | After compile I cannot adjust the graph or the `call_model` node | The docs do not say a compiled graph can be edited. The model is chosen per call: `wrap_model_call` middleware, configurable models, runtime context, Deep Agents subagent `model` | Partly: the shape is fixed, the model is not |

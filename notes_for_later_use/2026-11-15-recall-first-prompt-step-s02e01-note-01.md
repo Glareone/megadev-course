@@ -4,6 +4,8 @@ Date: 2026-11-15
 Topic: asking the model to recall what it knows, which methods apply and what the answer must satisfy, before it acts or answers (latent space activation)
 Lecture: S02E01 Agentic Primitives, part "Personality and Environmental Awareness"
 
+Related: [01 Advanced prompt techniques](../Week2_Lecture_1_Agent_Primitives/01_Advanced_Prompt_Techniques.md) · [16 Evals for agent changes](../Week2_Lecture_1_Agent_Primitives/16_Evals_For_Agent_Changes.md) · [Reminders index](README.md)
+
 I have not used this approach yet. I want to remember it and try it on one of my agents.
 
 The idea in three steps, from the repository the lecturer cites:

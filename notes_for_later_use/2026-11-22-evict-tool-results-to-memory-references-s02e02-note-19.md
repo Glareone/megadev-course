@@ -4,6 +4,8 @@ Date: 2026-11-22
 Topic: my agent piles up reasoning and tool results and I summarize at 75%; my idea is to evict old results to my own Runtime and Redis store and keep references
 Lecture: S02E02 Building an Agent, part "Context management" (my own agent)
 
+Related: [Lecture 2: 19](../Week2_Lecture_2_Building_an_Agent/19_Evict_Tool_Results_To_Memory_By_Reference.md) · [Reminders index](README.md)
+
 | My approach | What the industry does | Match |
 |---|---|---|
 | Evict old tool results, keep a reference | Manus: restorable compression (URL or path stays). Anthropic: tool result clearing with a placeholder. Deep Agents: results over 20,000 tokens offloaded with a path and a 10-line preview | Same idea, in production |

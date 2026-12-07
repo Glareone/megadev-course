@@ -4,6 +4,8 @@ Date: 2026-11-22
 Topic: an agent that wakes on a schedule it set, logs actions in a journal, writes insights to documents and reflects on both before the next wake-up
 Lecture: S02E02 Building an Agent, closing section (figure 14)
 
+Related: [Lecture 2: 23](../Week2_Lecture_2_Building_an_Agent/23_Wake_And_Reflect_Agents_On_The_Market.md) · [Reminders index](README.md)
+
 | Idea | What the market and research show | Match |
 |---|---|---|
 | Scheduled wake with memory and feedback | ChatGPT Pulse: nightly research from memory, chat history and feedback, once a day, preview | Close, fixed cadence |

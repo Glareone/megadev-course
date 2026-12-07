@@ -4,6 +4,8 @@ Date: 2026-11-23
 Topic: long guidance for my tools (the OData contract, usage guides, supporting files) can sit in a tool description, server instructions, a resource or a tool result; hosts read resources unevenly, so I want to decide where mine goes
 Lecture: S02E03 Agentic Capabilities, parts "Model Context Protocol" (resources, server instructions) and "Designing a custom MCP"
 
+Related: [01 MCP resources](../Week2_Lecture_3_MCP_MCP+Resources_Skills/01_MCP_Resources_Static_Context_And_Sampling.md) · [02 MCP resources and plugins](../Week2_Lecture_3_MCP_MCP+Resources_Skills/02_MCP_Resources_Plugins.md) · [W2L2 15 Tool navigation and flexibility](../Week2_Lecture_2_Building_an_Agent/15_Tool_Navigation_And_Flexibility.md) · [W2L1 08 Tool search instead of many tools](../Week2_Lecture_1_Agent_Primitives/08_Tool_Search_Instead_Of_Many_Tools.md) · [Reminders index](README.md)
+
 I want to review which guidance my agent really needs, and test where it arrives. VS Code's developer guide says to return content in a tool result when the agent needs it, rather than rely on resource discovery. Claude Code has model tools for resources and cuts server instructions at 4,096 characters. I do not know which hosts my users run.
 
 Where the topic already appears:

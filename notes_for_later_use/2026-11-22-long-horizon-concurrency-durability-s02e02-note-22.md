@@ -4,6 +4,8 @@ Date: 2026-11-22
 Topic: parallel updates that may lose data, queues or versioning, pi-durable for recovery and pause, pi-until for watchers and recurring wake-ups
 Lecture: S02E02 Building an Agent, closing section
 
+Related: [Lecture 2: 22](../Week2_Lecture_2_Building_an_Agent/22_Long_Horizon_Runs_Concurrency_Durability_Watchers.md) · [Reminders index](README.md)
+
 | Idea | What the sources say | Match |
 |---|---|---|
 | Parallel updates need queues or versioning | Redis `WATCH` check-and-set; one writer per entity in Durable Objects | Agrees |

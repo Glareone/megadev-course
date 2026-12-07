@@ -4,6 +4,8 @@ Date: 2026-11-15
 Topic: letting the agent write and run code (Python, CLI) in a sandbox, so it can do complex tasks on its own without getting out of control
 Lecture: S02E01 Agentic Primitives, part "Tools" (sandboxing)
 
+Related: [04 HITL and execution isolation](../Week2_Lecture_1_Agent_Primitives/04_HITL_And_Execution_Isolation.md) · [07 Tools: awareness, discovery, gateway](../Week2_Lecture_1_Agent_Primitives/07_Context_Tool_Awareness_Avoids_Compression.md) · [Lecture 4: 14 What agent fleets need beyond spawning](../Lecture_4_Harness/14_What_Agent_Fleets_Need_Beyond_Spawning.md) · [W2L3 17](../Week2_Lecture_3_MCP_MCP+Resources_Skills/17_Workspaces_And_Code_Sandboxes_In_Frameworks.md) · [Reminders index](README.md)
+
 I find sandboxing very promising for my agents. Today code runs through an MCP tool on servers outside the agent. The dedicated note is [Lecture 2: 12](../Week2_Lecture_2_Building_an_Agent/12_Sandbox_For_Agent_Code_Pi_And_Search_Execute.md). It still waits for my answers on who writes the code, multi-tenancy, network needs, state and hosting.
 
 Where the topic already appears:

@@ -4,6 +4,8 @@ Date: 2026-11-22
 Topic: my tools use an OData contract, parameter validation on the MCP side, a docstring and a Pydantic annotation on each parameter; each failed tool call adds a whole step to the run, so I want a low error rate with supervised freedom for the model
 Lecture: S02E02 Building an Agent, part "Designing tools"
 
+Related: [Lecture 2: 20](../Week2_Lecture_2_Building_an_Agent/20_Repair_Tool_Calls_Before_A_Step_Is_Spent.md) · [Lecture 2: 15, section 6](../Week2_Lecture_2_Building_an_Agent/15_Tool_Navigation_And_Flexibility.md) · [Reminders index](README.md)
+
 | Layer | My setup | What others use | Gap |
 |---|---|---|---|
 | Shape the call | Structured, typed input and output on the MCP tools, with variable validation | The same: JSON Schema input, an optional output schema the client validates (MCP) | Same |

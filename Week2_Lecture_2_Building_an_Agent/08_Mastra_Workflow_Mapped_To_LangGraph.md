@@ -2,7 +2,7 @@
 
 > A Mastra step with `suspend()` and `resumeData` corresponds to a LangGraph node with `interrupt()` and `Command(resume=…)`, `runId` to `thread_id` and snapshots to checkpoints, and LangGraph reruns the interrupted node from its start (Mastra does not state it), so the exchange flow needs the same split (assess, confirm, then act with an idempotency key) in either engine.
 
-Related: [06 Workflow vs LangGraph](06_Workflow_vs_LangGraph.md) · [07 Workflows on the fly and todo lists](07_Workflows_On_The_Fly_And_Todo_Lists.md) · [W2L1 14 Approval and durable waits](../Week2_Lecture_1_Agent_Primitives/14_Tool_Approval_Durable_Waits.md) · [W2L1 17 Extend, adjust, leave](../Week2_Lecture_1_Agent_Primitives/17_Extend_Adjust_Or_Leave_The_Framework.md)
+Related: [06 Workflow vs LangGraph](06_Workflow_vs_LangGraph.md) · [07 Workflows on the fly and todo lists](07_Workflows_On_The_Fly_And_Todo_Lists.md) · [W2L1 14 Approval and durable waits](../Week2_Lecture_1_Agent_Primitives/14_Tool_Approval_Durable_Waits.md) · [W2L1 17 Extend, adjust, leave](../Week2_Lecture_1_Agent_Primitives/17_Extend_Adjust_Or_Leave_The_Framework.md) · [W2L5 14 Replay as evidence](../Week2_Lecture_5_Agent_Reliability/14_Replay_Is_Evidence_Only_As_A_Controlled_Experiment_One_Changed_Thing_A_Placebo_Edit_Stubbed_Tools_And_Counts_And_A_Confirmed_Fix_Becomes_A_Regression_Case.md)
 
 Source: S02E02 audio transcript (the workflow part) and the Mastra and LangGraph docs read on 2026-11-18, listed in [Sources](#sources). The code blocks are my own sketches in the docs' API shapes, not run. The mapping table's "my reading" cells are my reasoning.
 

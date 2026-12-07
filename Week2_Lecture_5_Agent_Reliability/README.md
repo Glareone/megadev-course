@@ -22,6 +22,9 @@ flowchart LR
     N08 --> N09["09 Flaky cases"]
     N05 --> N10["10 Tool call checks"]
     N10 --> N11["11 Pydantic and tool boundary"]
+    N05 --> N12["12 Sandbox isolations for agent code"]
+    N12 --> N13["13 Anthropic and OpenAI sandboxes"]
+    N09 --> N14["14 Replay as evidence"]
     style N01 fill:#2a7,stroke:#2a7,color:#fff
     style N02 fill:#d44,stroke:#d44,color:#fff
     style N05 fill:#2a7,stroke:#2a7,color:#fff
@@ -42,6 +45,9 @@ flowchart LR
 | [09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md](09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md) | Flaky cases | A flaky case has five causes; a same-context test at the first divergent step separates sampling from upstream variation, and the model's own explanation is a hypothesis I test by replay with one edit | flaky case, divergent step, replay, seed, system fingerprint, nondeterminism, failure taxonomy |
 | [10_Every_Tool_Call_Passes_Four_Code_Checks_Shape_Value_State_And_Approval_Because_A_Model_Schema_Does_Not_Enforce_Ranges.md](10_Every_Tool_Call_Passes_Four_Code_Checks_Shape_Value_State_And_Approval_Because_A_Model_Schema_Does_Not_Enforce_Ranges.md) | 10 Four code checks per tool call | Shape, value, state and approval checks on a refund tool, which case is protected by what | tool call guardrails, refund, hard limit, approval threshold, velocity limit |
 | [11_Pydantic_Validates_The_Tool_Boundary_PydanticAI_Is_Not_Needed_And_It_Protects_Tool_Search_Code_Execution_Memory_And_MCP_Tools_Only_As_The_First_Layer.md](11_Pydantic_Validates_The_Tool_Boundary_PydanticAI_Is_Not_Needed_And_It_Protects_Tool_Search_Code_Execution_Memory_And_MCP_Tools_Only_As_The_First_Layer.md) | 11 Pydantic and the tool boundary | Pydantic vs PydanticAI vs LangGraph and FastMCP validation, applied to tool search, code execution, memory and MCP tools | pydantic, pydanticai, args_schema, fastmcp, mcp tools |
+| [12_Sandbox_Code_Mode.md](12_Sandbox_Code_Mode.md) | 12 Three nested isolations for agent code | Network, execution and instructions isolation as nested boxes: which control (network policy, egress proxy, runtime wall, my code) guarantees what, SSRF and metadata endpoint, canary tests | code mode, sandbox, egress proxy, network policy, ssrf, metadata endpoint, runtime wall, injected functions |
+| [13_Sandbox_Anthropic_OpenAI_Sandbox_Thoughts.md](13_Sandbox_Anthropic_OpenAI_Sandbox_Thoughts.md) | 13 Anthropic and OpenAI sandboxes | What Claude Code, the Agent SDK guide, the code execution tool, Codex local and cloud and the code interpreter do for execution isolation: wall strength ladder, per-product table, where they agree and differ, the hardened container recipe | claude code sandbox, codex sandbox, bubblewrap, seatbelt, gvisor, firecracker, hardened container, approvals |
+| [14_Replay_Is_Evidence_Only_As_A_Controlled_Experiment_One_Changed_Thing_A_Placebo_Edit_Stubbed_Tools_And_Counts_And_A_Confirmed_Fix_Becomes_A_Regression_Case.md](14_Replay_Is_Evidence_Only_As_A_Controlled_Experiment_One_Changed_Thing_A_Placebo_Edit_Stubbed_Tools_And_Counts_And_A_Confirmed_Fix_Becomes_A_Regression_Case.md) | 14 Replay as evidence | Replay as a controlled experiment on one step: four meanings of replay, how LangGraph, Phoenix, Langfuse and Temporal do it, the lecturer's step-replay example, research on counterfactual replay, my rules (one change, placebo edit, stubbed tools, counts, regression case) | replay, counterfactual, placebo edit, span replay, time travel, failure attribution, regression case |
 
 ## Related review reminders
 

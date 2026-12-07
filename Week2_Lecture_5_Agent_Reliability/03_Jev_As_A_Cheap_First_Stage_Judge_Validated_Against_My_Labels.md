@@ -2,7 +2,7 @@
 
 > Jev answers a rubric as typed yes/no probabilities, choices or ordered scores, so it can sit before my G-Eval judge as a cheap screen; early evidence says it matches a large judge on some failure types and trails on others, and the service is hosted by TypeSafe outside my network, so I send it only abstracted or synthetic cases.
 
-Related: [01 G-Eval and the metrics around it](01_GEval_Scores_Rubrics_Code_Checks_Come_First.md) · [02 Jev as a hosted model](02_Jev_TypeSafe_Model_Hosted_Only_Cheap_And_Fast_But_Not_A_Replacement_For_An_LLM_Judge.md) · [04 Local eval stack](04_Local_Eval_Stack_With_Only_The_Judge_Endpoint_Exposed.md) · [W2L2 04 Jev and Microsoft-Decision-1](../Week2_Lecture_2_Building_an_Agent/04_Jev_And_Microsoft_Decision_1.md) · [W2L1 16 Evals for agent changes](../Week2_Lecture_1_Agent_Primitives/16_Evals_For_Agent_Changes.md) · [W2L4 02 Worker and judge](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) · [06 Keeping users on topic](06_Keeping_Users_On_Topic_Is_A_Classifier_Gate_Plus_Scoped_Tools_Not_A_Guarantee.md) · [07 Strategy for a change comparison](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md)
+Related: [01 G-Eval and the metrics around it](01_GEval_Scores_Rubrics_Code_Checks_Come_First.md) · [02 Jev as a hosted model](02_Jev_TypeSafe_Model_Hosted_Only_Cheap_And_Fast_But_Not_A_Replacement_For_An_LLM_Judge.md) · [04 Local eval stack](04_Local_Eval_Stack_With_Only_The_Judge_Endpoint_Exposed.md) · [W2L2 04 Jev and Microsoft-Decision-1](../Week2_Lecture_2_Building_an_Agent/04_Jev_And_Microsoft_Decision_1.md) · [W2L1 16 Evals for agent changes](../Week2_Lecture_1_Agent_Primitives/16_Evals_For_Agent_Changes.md) · [W2L4 02 Worker and judge](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) · [06 Keeping users on topic](06_Keeping_Users_On_Topic_Is_A_Classifier_Gate_Plus_Scoped_Tools_Not_A_Guarantee.md) · [07 Strategy for a change comparison](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md) · [08 Campaign stages](08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md) · [09 Flaky cases](09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md)
 
 Source: S02E05 transcript (the exchange-judging demo) and lesson (Jev named as a guardrail model). The Microsoft Jev post and TypeSafe's launch post, read through a fetch agent, Phoenix and DeepEval docs through Context7, and preprint abstracts as search summaries, all on 2026-12-06. See [Fact-check](#fact-check).
 
@@ -21,6 +21,10 @@ Source: S02E05 transcript (the exchange-judging demo) and lesson (Jev named as a
 | Span annotation | A score attached to one traced step in Phoenix | Evaluation result | A human comment |
 | Data residency | Where my data is stored and processed | Data location | Encryption |
 | Datazone | Microsoft's deployment scope for Decision-1, US or EU, wider than one Azure region | US or EU Datazone | A single region |
+| DeepEval | A Python evaluation library with G-Eval metrics | Eval library | A judge model |
+| Docker | Software that runs an app in an isolated container | Container runtime | A virtual machine |
+| OpenAPI tool | A tool an agent calls through an OpenAPI file, the standard description of a web API | API tool | A tool the model wrote |
+| Foundry | Microsoft's Azure AI Foundry, a service to deploy and call models and agents | Azure AI Foundry | Azure OpenAI alone |
 
 ## 1. The problem
 
@@ -43,10 +47,10 @@ The mapping is my design. The answer shapes (`noul`, `choice` with probabilities
 
 | Finding | Source | Reading |
 |---|---|---|
-| Decision models matched a large judge on context inconsistency, came within 3 points on factual errors, trailed by 4 to 8 on logical and instruction inconsistency | [Decision models as judges](https://arxiv.org/abs/2610.37229) | Failure type decides |
-| A confidence cascade matched or beat the generative judge at about 1 to 3% of its cost | same | Supports a first stage |
+| Decision models matched a large judge on context inconsistency, came within 3 points on factual errors, trailed by 4 to 8 on logical and instruction inconsistency | [Decision models as judges](https://arxiv.org/abs/2610.37229) | Failure type decides. Unverified, verify before presenting |
+| A confidence cascade matched or beat the generative judge at about 1 to 3% of its cost | same | Supports a first stage. Unverified, verify before presenting |
 | Hosted Jev is wording-sensitive and underconfident | [TypedBench](https://arxiv.org/abs/2610.11392) | Test my wording |
-| Models follow the option name more than its definition, with 0% type errors | [Type-safe is not error-free](https://arxiv.org/abs/2609.26758) | Name options neutrally |
+| Models follow the option name more than its definition, with 0% type errors | [Type-safe is not error-free](https://arxiv.org/abs/2609.26758) | Name options neutrally. Unverified, verify before presenting |
 | No general accuracy gain from the typed readout, best use is a cheap first stage | [Early evidence audit](https://arxiv.org/abs/2609.32160) | Same conclusion |
 
 Calibration points both ways: TypedBench finds underconfidence, the judge paper finds overconfidence in its five decision models. TypeSafe's launch post says "calibrated" without a curve, and its reference answers are the average of two large models, not human labels. I treat calibration as unknown until I measure it.

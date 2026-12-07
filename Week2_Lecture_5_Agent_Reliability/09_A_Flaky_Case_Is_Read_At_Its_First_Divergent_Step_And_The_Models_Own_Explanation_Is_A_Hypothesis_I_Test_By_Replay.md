@@ -22,6 +22,12 @@ Source: S02E05 lesson and transcript (observability, replay, "ask the model why"
 | Decisive error | An error whose correction would recover the outcome | Root cause | The first error |
 | Grader failure | A low score from a rigid or wrong grader, not from the agent | Unfair grading | A flaky agent |
 | Quarantine | Taking a flaky case out of the gate with an owner and an expiry | Muting | Deleting |
+| LangGraph | A library that builds agents as graphs with state and checkpoints | Agent graph framework | LangChain |
+| Phoenix | Arize Phoenix, an open-source tracing and evaluation tool | Observability tool | A model |
+| pass^k | The share of cases that pass on all k repeats | All-k pass rate | pass@k |
+| pass@k | The share of cases that pass at least once in k repeats | Any-of-k rate | pass^k |
+| Foundry | Microsoft's Azure AI Foundry, a service to deploy and call models and agents | Azure AI Foundry | Azure OpenAI alone |
+| MAST | A failure taxonomy for multi-agent systems from a paper | Failure taxonomy | A framework |
 
 ## 1. The problem
 
@@ -89,10 +95,15 @@ Failure taxonomies give names to look for. MAST groups multi-agent failures into
 
 I never retry until it passes, because the failure rate is the signal. A gap between `pass@k` and `pass^k` shows flakiness: a 0.75 success per trial gives about 42% over three if trials are independent. A harness or grader flake may be quarantined with an owner and an expiry.
 
+## Summary
+
+- A flaky case is read at its first divergent step, not at its final answer.
+- The model's own explanation is a hypothesis I test by replay with one edit, and replay counts are leads, not proof.
+
 ## Cautions
 
 - Counts from 5 replays are coarse. A step with 4 of 5 against 1 of 5 is a lead, not proof.
-- Replays cost tokens, and the lecturer's own check cost about $0.0004 on a small model.
+- Replays cost tokens, and the lecturer's own check cost about $0.0004 on a small model (lecture figure).
 - A recorded trace holds user data, so it stays inside my network.
 
 ## Open questions

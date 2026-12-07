@@ -21,6 +21,10 @@ Source: S02E05 lesson figure "refund order #4821" (observability, evals, guardra
 | Idempotency key | A request id that makes a repeated call run once | Dedup key | A retry budget |
 | Freshness check | A check that the policy file in context is the current version | Version check | A content check |
 | Retry budget | How many times the model may correct a rejected call | Max retries | A rate limit |
+| MCP | Model Context Protocol, an open protocol that gives agents tools and data | Tool protocol | A model |
+| LangGraph | A library that builds agents as graphs with state and checkpoints | Agent graph framework | LangChain |
+| `interrupt()` | A LangGraph call that pauses a run for a human answer and resumes later | Pause point | An exception |
+| Stripe | A payment service whose refund rules I cite as an example | Payment provider | My refund tool |
 
 ## 1. The problem
 
@@ -51,7 +55,7 @@ flowchart TD
     style H fill:#888,stroke:#888,color:#fff
 ```
 
-Your Pydantic idea covers checks 1 and 2: the tool never runs with a value outside the range, even if the model proposes it. It is the right first layer. Checks 3 and 4 need live data and a human, which a static `le=200` cannot hold.
+A Pydantic `le` or `ge` constraint covers checks 1 and 2: the tool never runs with a value outside the range, even if the model proposes it. It is the right first layer. Checks 3 and 4 need live data and a human, which a static limit cannot hold. In the lecture's figure the $200 is the approval threshold, so I set my own hard limit above it.
 
 ## 4. Which case is protected by what
 
@@ -59,7 +63,7 @@ Your Pydantic idea covers checks 1 and 2: the tool never runs with a value outsi
 |---|---|
 | Amount above the hard limit | Value check, reject |
 | Amount above the approval threshold | Approval, then re-validation |
-| Amount above what the order paid minus refunds | State check. Stripe's refund docs state the same rule (search summary) |
+| Amount above what the order paid minus refunds | State check. Stripe's refund docs state the same rule (search summary, unverified) |
 | Many small refunds | Velocity limit per order, customer and day |
 | Someone else's order | Injected identity, never a model argument |
 | Refund under an outdated policy | Freshness check, plus an eval case |
@@ -72,7 +76,7 @@ Your Pydantic idea covers checks 1 and 2: the tool never runs with a value outsi
 
 | Source | What it says |
 |---|---|
-| Azure OpenAI structured outputs, 2026-08-24 | Strict mode does not support `minimum`, `maximum`, `minLength`, `maxLength`, `pattern`, `format` or `minItems`. A range in the schema I send is not enforced |
+| Azure OpenAI structured outputs, 2026-08-24 | Strict mode does not support `minimum`, `maximum`, `minLength`, `maxLength`, `pattern`, `format` or `minItems`. I do not rely on the schema I send for the range |
 | OpenAI structured outputs | A summary lists `minimum` and `maximum` as supported, two summaries disagree on length keywords. I do not rely on either |
 | MCP tools spec 2026-07-28 | Servers MUST validate all tool inputs. Clients SHOULD show inputs to the user and validate results |
 
@@ -94,6 +98,11 @@ So the schema I give the model describes the call, and the real limit lives in c
 - **Unit tests for checks, not evals.** Amounts at 199.99, 200, 200.01, 0, negative, NaN, a string and a huge value must give the expected verdict every time.
 - **Evals for the model.** Cases built from the exceptions in the rules, such as gifts, show whether the model proposes within policy. A failing money case blocks, as a must-pass case ([08](08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md)).
 - **Guardrail hits as a signal.** Many rejections at one limit point to stale context or a bad prompt, so each hit is logged with its trace.
+
+## Summary
+
+- Every tool call passes four code checks: shape, value, state and approval.
+- A model-side schema does not enforce ranges, so limits, atomic state checks and approvals live in code at the tool and its service.
 
 ## Cautions
 

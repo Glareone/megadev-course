@@ -1,6 +1,6 @@
 # 04. A local eval stack keeps traces, datasets and scores in my network and exposes only the judge endpoint, if I switch off telemetry and downloads
 
-> Phoenix with PostgreSQL, Langfuse, Opik, promptfoo and DeepEval all run inside my network and send only the judge call out; each still has default telemetry, update or download calls to turn off, except that a Langfuse Enterprise license key always reports telemetry, and the judge endpoint itself is where client data can leave. The switches are a first layer: an egress allowlist is the control that enforces it.
+> Phoenix with PostgreSQL, Langfuse, Opik, promptfoo and DeepEval run inside my network and send only the judge call out (Opik and promptfoo rest on search summaries and one telemetry page each); each still has default telemetry, update or download calls to turn off, except that a Langfuse Enterprise license key always reports telemetry, and the judge endpoint itself is where client data can leave. The switches are a first layer: an egress allowlist is the control that enforces it.
 
 Related: [01 G-Eval and the metrics around it](01_GEval_Scores_Rubrics_Code_Checks_Come_First.md) · [02 Jev as a hosted model](02_Jev_TypeSafe_Model_Hosted_Only_Cheap_And_Fast_But_Not_A_Replacement_For_An_LLM_Judge.md) · [03 Jev as a first-stage judge](03_Jev_As_A_Cheap_First_Stage_Judge_Validated_Against_My_Labels.md) · [W2L2 04 Jev and Microsoft-Decision-1](../Week2_Lecture_2_Building_an_Agent/04_Jev_And_Microsoft_Decision_1.md) · [W2L2 13 LLM adapters and gateway](../Week2_Lecture_2_Building_an_Agent/13_LLM_Adapters_And_Gateway.md) · [W2L1 16 Evals for agent changes](../Week2_Lecture_1_Agent_Primitives/16_Evals_For_Agent_Changes.md)
 
@@ -20,6 +20,9 @@ Source: S02E05 lesson (observability, one gateway, Langfuse and Braintrust, "car
 | Offline mode | A switch (`HF_HUB_OFFLINE=1`) that stops Hugging Face Hub calls | Local files only | A model on my disk by default |
 | Abuse monitoring | Azure OpenAI's storage and review of prompts to detect misuse | Content filtering log | Training on my data |
 | Data residency | Where my data is stored and processed | Data location | Encryption |
+| Phoenix | Arize Phoenix, an open-source tracing and evaluation tool | Observability tool | A model |
+| DeepEval | A Python evaluation library with G-Eval metrics | Eval library | A judge model |
+| Docker | Software that runs an app in an isolated container | Container runtime | A virtual machine |
 
 ## 1. The problem
 
@@ -72,16 +75,16 @@ Braintrust and Langfuse are the lecture's two examples for production observabil
 | Langfuse | `TELEMETRY_ENABLED=false` on every app container, `LANGFUSE_DISABLE_SIGNUP_ONBOARDING=true` | Stops usage reports and the newsletter step. An Enterprise license key always reports telemetry |
 | DeepEval | `DEEPEVAL_TELEMETRY_OPT_OUT=1` | Stops PostHog events (event and metric names, anonymous ID, IP). Confident AI cloud is a separate opt-in |
 | Opik | `OPIK_USAGE_REPORT_ENABLED=false` on the server | Stops the daily usage report. The page names no setting for the Python SDK, so I treat SDK traffic as unchecked |
-| promptfoo | `PROMPTFOO_DISABLE_TELEMETRY=1`, `PROMPTFOO_DISABLE_UPDATE=1`, `PROMPTFOO_DISABLE_REMOTE_GENERATION=true`, my own judge key, no sharing or Cloud sync | The remote-generation switch is not network isolation: it does not stop telemetry, account checks, sharing, Cloud sync or red-team target requests, and remote-only plugins still call hosted inference. I block `api.promptfoo.app`, `api.promptfoo.dev` and `a.promptfoo.app` at egress |
+| promptfoo | `PROMPTFOO_DISABLE_TELEMETRY=1`, `PROMPTFOO_DISABLE_UPDATE=1`, `PROMPTFOO_DISABLE_REMOTE_GENERATION=true`, my own judge key, no sharing or Cloud sync | The remote-generation switch is not network isolation: it does not stop telemetry, account checks, sharing, Cloud sync or red-team target requests, and remote-only plugins still call hosted inference. I would block `api.promptfoo.app`, `api.promptfoo.dev` and `a.promptfoo.app` at egress |
 | Hugging Face models | `HF_HUB_OFFLINE=1` after caching the model | No Hub calls. For BERTScore I infer it works and have not tested it |
 
 ## 5. Where the judge runs
 
 | Judge | Data leaves my network | Note |
 |---|---|---|
-| gpt-5.4-mini on Azure OpenAI | To my Azure tenant | Microsoft says prompts are not used for training. A Q&A answer says they are kept up to 30 days for abuse monitoring unless Modified abuse monitoring is approved. Official wording not confirmed |
+| gpt-5.4-mini on Azure OpenAI | To my Azure tenant | Microsoft says prompts are not used for training (unverified). A Q&A answer says they are kept up to 30 days for abuse monitoring unless Modified abuse monitoring is approved. Official wording not confirmed |
 | A local model behind Ollama or vLLM | No | Weaker judges and no logprobs: DeepEval's TypeScript README says Ollama falls back to integer scores |
-| Prometheus 2 (7B or 8x7B open evaluator) | No | On FLASK the 8x7B reaches 0.555 correlation with humans against 0.679 for GPT-4 |
+| Prometheus 2 (7B or 8x7B open evaluator) | No | On FLASK the 8x7B reaches 0.555 correlation with humans against 0.679 for GPT-4 (search summary, unverified) |
 | Hosted Jev | Yes, to TypeSafe in the US | See [02](02_Jev_TypeSafe_Model_Hosted_Only_Cheap_And_Fast_But_Not_A_Replacement_For_An_LLM_Judge.md) |
 
 My take, not a vendor claim: I split by data. Abstracted or synthetic cases can go to Azure or hosted Jev. Real client conversations get a local judge or an Azure setting my security team approved. The lecture's gateway idea helps here: one place where context is redacted before it reaches the trace store or the judge.

@@ -22,6 +22,9 @@ Source: S02E05 lesson and transcript (the broken-zipper case, repeated runs, the
 | Harness error | A timeout or outage that stops a run, not a behavior result | Infrastructure error | A failed case |
 | Judge noise | The spread when the same saved output is judged twice | Judge variance | Model spread |
 | Confidence interval | Range around a difference that likely holds the true change | Interval | A guarantee |
+| Phoenix | Arize Phoenix, an open-source tracing and evaluation tool | Observability tool | A model |
+| pass^k | The share of cases that pass on all k repeats | All-k pass rate | pass@k |
+| Bootstrap | Resampling the cases many times to get an interval for a score | Bootstrap interval | A training step |
 
 ## 1. The problem
 
@@ -40,7 +43,7 @@ Repeats remove only the model's spread inside a case. With many cases that sprea
 | Must-pass cases | 5 | Zero failures | Any failure blocks, at any case count |
 | Preflight canary | 1 | The harness works | Not a behavior result |
 
-To see a change d when per-case differences have spread s, I need about 7.84 × s² / d² cases at 80% power and 95% confidence. For scores from 0 to 1, s = 0.3 and d = 0.05, that is about 280.
+To see a change d when per-case differences have spread s, I need about 7.84 × s² / d² cases at 80% power and 95% confidence. For scores from 0 to 1, s = 0.3 and d = 0.05, that is about 280 (my derivation).
 
 ## 3. Pairs inside scenarios
 
@@ -112,6 +115,11 @@ flowchart TD
 | Cases compared only by version | Version pairs and condition pairs inside scenarios |
 | A fail is read from the final answer | The first divergent step and the pattern across repeats |
 | A flaky pass hides a reliability drop | `pass^k` per version beside the mean |
+
+## Summary
+
+- Runs per case follow the case count: 5 up to 100 cases and for must-pass cases, 3 above 100, 1 or 2 above about 1,000.
+- Pairs are built inside scenarios, and a failing case is read from its repeats and its first divergent step.
 
 ## Cautions
 

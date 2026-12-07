@@ -2,7 +2,7 @@
 
 > A model-side scan only changes the odds, so the controls that hold are the ones code enforces: who the tool acts for, which links leave, and what one session may combine.
 
-Related: [10 Four code checks](10_Every_Tool_Call_Passes_Four_Code_Checks_Shape_Value_State_And_Approval_Because_A_Model_Schema_Does_Not_Enforce_Ranges.md) · [11 Pydantic](11_Pydantic_Validates_The_Tool_Boundary_PydanticAI_Is_Not_Needed_And_It_Protects_Tool_Search_Code_Execution_Memory_And_MCP_Tools_Only_As_The_First_Layer.md) · [06 Keeping users on topic](06_Keeping_Users_On_Topic_Is_A_Classifier_Gate_Plus_Scoped_Tools_Not_A_Guarantee.md) · [02 Jev as a hosted model](02_Jev_TypeSafe_Model_Hosted_Only_Cheap_And_Fast_But_Not_A_Replacement_For_An_LLM_Judge.md) · [L2 9 Tools and prompt injection](../Lecture_2_Context_Agents_md_Skills_Tools/9_tools_prompt_injection.md) · [W2L2 17 Automated red teaming](../Week2_Lecture_2_Building_an_Agent/17_Auto_Penetration_Testing_Of_My_Agent.md) · [W2L3 10 Instruction hierarchy](../Week2_Lecture_3_MCP_MCP+Resources_Skills/10_Sys_Prompt_vs_Skills_Content_And_Threats.md) · [W2L3 20 Sandbox per tenant](../Week2_Lecture_3_MCP_MCP+Resources_Skills/20_Sandbox_Against_Jailbreak_And_Prompt_Injection_Per_Tenant.md) · [W2L1 14 Tool approval](../Week2_Lecture_1_Agent_Primitives/14_Tool_Approval_Durable_Waits.md) · [07 Strategy for a change comparison](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md)
+Related: [10 Four code checks](10_Every_Tool_Call_Passes_Four_Code_Checks_Shape_Value_State_And_Approval_Because_A_Model_Schema_Does_Not_Enforce_Ranges.md) · [11 Pydantic](11_Pydantic_Validates_The_Tool_Boundary_PydanticAI_Is_Not_Needed_And_It_Protects_Tool_Search_Code_Execution_Memory_And_MCP_Tools_Only_As_The_First_Layer.md) · [06 Keeping users on topic](06_Keeping_Users_On_Topic_Is_A_Classifier_Gate_Plus_Scoped_Tools_Not_A_Guarantee.md) · [02 Jev as a hosted model](02_Jev_TypeSafe_Model_Hosted_Only_Cheap_And_Fast_But_Not_A_Replacement_For_An_LLM_Judge.md) · [L2 9 Tools and prompt injection](../Lecture_2_Context_Agents_md_Skills_Tools/9_tools_prompt_injection.md) · [W2L2 17 Automated red teaming](../Week2_Lecture_2_Building_an_Agent/17_Auto_Penetration_Testing_Of_My_Agent.md) · [W2L3 10 Instruction hierarchy](../Week2_Lecture_3_MCP_MCP+Resources_Skills/10_Sys_Prompt_vs_Skills_Content_And_Threats.md) · [W2L3 20 Sandbox per tenant](../Week2_Lecture_3_MCP_MCP+Resources_Skills/20_Sandbox_Against_Jailbreak_And_Prompt_Injection_Per_Tenant.md) · [W2L1 14 Tool approval](../Week2_Lecture_1_Agent_Primitives/14_Tool_Approval_Durable_Waits.md) · [07 Strategy for a change comparison](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md) · [08 Campaign stages](08_A_Campaign_Runs_In_Three_Stages_And_I_Validate_With_A_Threshold_To_Gate_Scenarios_To_Locate_And_Cases_To_Explain.md) · [W2L2 06 Workflow vs LangGraph](../Week2_Lecture_2_Building_an_Agent/06_Workflow_vs_LangGraph.md)
 
 Source: S02E05 lesson and transcript, vendor docs, OWASP, papers; read 2026-12-06. See [Fact-check](#fact-check).
 
@@ -94,32 +94,33 @@ flowchart LR
     style G3 fill:#888,stroke:#888,color:#fff
 ```
 
-Green points are code. Grey only lowers the odds. Foundry's tool points are in preview and cover supported tools only.
+Green points are code. Grey only lowers the odds. Azure AI Foundry's tool points are in preview and cover supported tools only. They add about 50 to 100 ms per intervention point, a vendor figure that varies with content length.
 
 ## 5. What I miss
 
 | Gap | What the sources say |
 |---|---|
 | Limits per session | Meta's Rule of Two: no more than two of untrusted input, sensitive data or systems, and state change or outside contact. With all three, a human approves or the session restarts with a fresh context |
-| Egress | EchoLeak and ForcedLeak exfiltrated data through links and images. Salesforce fixed it with a trusted-URL list and a corrected CSP. Image markdown is the cheap channel to remove |
+| Egress | EchoLeak and ForcedLeak exfiltrated data through links and images. Salesforce fixed it with a trusted-URL list and a corrected CSP (content security policy, the browser rule for which hosts a page may load from). Image markdown is the cheap channel to remove |
 | Approval | OWASP LLM06 asks for human approval of high-impact actions and says logging and rate limits only reduce damage. See [W2L1 14](../Week2_Lecture_1_Agent_Primitives/14_Tool_Approval_Durable_Waits.md) |
-| Task drift | Foundry Task Adherence flags a tool call that does not match the user's intent (preview) |
-| Who sent it | The lecturer wants each input tied to a user, because input can get the account banned |
+| Task drift, sender | Foundry Task Adherence flags a tool call that does not match the user's intent (preview). The lecturer wants each input tied to a user, because input can get the account banned |
 | Detection ceiling | Anthropic reports 1.4 to 2.4% ASR with classifiers and training against its own adaptive attacker, and calls the problem "far from solved" |
 
 ## 6. Cutting latency without cutting protection
 
 | Lever | What I give up | Protection kept |
 |---|---|---|
-| Code checks first: regex, Luhn, allowlists | Only known patterns | Full for those patterns |
+| Code checks first: regex, Luhn (a card-number checksum), allowlists | Only known patterns | Full for those patterns |
 | Scan untrusted spans, not the whole context | Nothing, if the user's own text is still checked | Full |
 | Run the input check parallel to the model | Tokens may be spent before the cancel. The SDK default is parallel | Full only if tools wait for the check (mine) |
 | Azure asynchronous filter | Text can be shown before removal, the signal lags by about 1,000 characters | Only where the app can retract |
-| Small local classifier | Prompt Guard 2 22M took 19.3 ms and 86M took 92.4 ms on an A100 for 512 tokens; no CPU figure | Weaker multilingual coverage for 22M |
+| Small local classifier | Prompt Guard 2 22M took 19.3 ms and 86M took 92.4 ms on an A100 for 512 tokens; no CPU (general processor) figure | Weaker multilingual coverage for 22M |
 | Datamarking or delimiters, not encoding | Weaker than encoding on the paper's tests | Odds only. Base64 spotlighting adds document tokens |
 | Cache a verdict by content hash, policy version and classifier version | A key with the content hash alone returns a stale verdict after a policy change | Full only if the key carries the policy version (mine) |
 
-Foundry adds about 50 to 100 ms per intervention point, a vendor figure that varies with content length.
+## Summary
+
+- Guardrails sit at intervention points: code at tool arguments and egress outweighs scanning output, cheap code checks stay on output, and I cut latency without cutting protection.
 
 ## Open questions
 

@@ -21,6 +21,12 @@ Source: Pydantic, PydanticAI, LangChain, LangGraph and FastMCP docs through Cont
 | Tool boundary | The point where model-written arguments enter my code | Tool entry | The service behind it |
 | Service layer | The code that owns the resource and checks state and authorization | Backend | The agent wrapper |
 | Egress policy | Which hosts and paths running code may reach | Network policy | A schema |
+| LangGraph | A library that builds agents as graphs with state and checkpoints | Agent graph framework | LangChain |
+| `interrupt()` | A LangGraph call that pauses a run for a human answer and resumes later | Pause point | An exception |
+| ToolNode | LangGraph's prebuilt node that runs the tools the model called | Tool executor | A tool |
+| Zod | A TypeScript validation library, the counterpart of Pydantic | Schema validator | Pydantic |
+| Instructor | A library that validates model output and retries | Output validator | An agent framework |
+| MCP | Model Context Protocol, an open protocol that gives agents tools and data | Tool protocol | A model |
 
 ## 1. The problem
 
@@ -92,6 +98,11 @@ flowchart LR
 | Third-party MCP servers | A client wrapper validates arguments against my own stricter model before forwarding, and results against `outputSchema` | Whether the server is honest: approvals, sandbox, a pinned hash of the whole tool definition (OWASP MCP cheat sheet, search summary) |
 
 **MCP rules.** The spec says servers MUST validate all tool inputs, and clients SHOULD show inputs to the user and validate results before they reach the model. Invalid values are reported as an `isError` result, so the model can correct itself.
+
+## Summary
+
+- Pydantic already validates tool arguments in LangChain, LangGraph and FastMCP, and PydanticAI is not needed.
+- It is the first layer for tool search, code execution, memory and MCP tools; state, identity and sandboxing need other controls.
 
 ## Cautions
 

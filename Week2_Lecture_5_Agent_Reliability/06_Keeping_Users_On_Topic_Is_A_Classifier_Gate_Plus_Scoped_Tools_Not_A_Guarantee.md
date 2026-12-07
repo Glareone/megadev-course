@@ -58,7 +58,7 @@ A routing benchmark found an MLP on embeddings reached about 88% at under 4 ms, 
 | Cost per check | $0.042 per million input tokens | My hardware | Output tokens too |
 | Needs my labeled examples | No | Yes | No |
 | Handles new topics | By rewriting the question | Needs retraining | By rewriting the rule |
-| Known weakness | Option names outweigh definitions. One unverified opinion flips 12.1% of decisions | Narrow to its training data | Slower, wording drift |
+| Known weakness | Option names outweigh definitions. One unverified opinion flips 12.1% of decisions (abstract fragment, unverified) | Narrow to its training data | Slower, wording drift |
 
 **My answer.** The shape fits, because "on topic or not" is a closed question. The hosting does not: user messages are the most sensitive text I handle, and Jev has no documented local route. So the default is a small local classifier with my labeled examples, a decision model or an LLM judge for borderline scores, and a human sample for the rest. I found no study of Jev on topic control, so I measure it on my own cases.
 
@@ -86,6 +86,11 @@ flowchart TD
 - **Build a test set** of on-topic, off-topic and borderline messages plus rewordings, and report false positives and false negatives per threshold. Rerun it when the model or prompt changes, as the lecturer does with security evals.
 - **Decide the refusal.** Refuse, redirect or hand over to a person. A wrong refusal costs a real user.
 
+## Summary
+
+- No mechanism guarantees topic scope, so capability scope in code carries the weight.
+- A small local classifier gates the message, a decision model or LLM judge handles borderline cases, and I watch the misuse rate.
+
 ## Cautions
 
 - A topic gate is a probabilistic filter. Adaptive attackers broke 12 published defenses above 90% for most ([05](05_Guardrails_Sit_At_Intervention_Points_Tool_Arguments_And_Egress_Matter_More_Than_Scanning_Output.md)), and those were injection and jailbreak defenses, not topic gates. I assume a determined user gets through, so capability scope carries the weight.
@@ -108,7 +113,7 @@ flowchart TD
 | 5 | NemoGuard 8B Topic Control: input only, on-topic or off-topic | **Unverified**: search summary. Verify before presenting | [NVIDIA tutorial](https://docs.nvidia.com/nemo/guardrails/latest/get-started/tutorials/nemoguard-topiccontrol-deployment) | 2026-12-06 |
 | 6 | Fine-tuned embedding and cross-encoder models cut false positives | **Unverified**: abstract through a search summary | [arXiv 2411.12946](https://arxiv.org/abs/2411.12946) | 2026-12-06 |
 | 7 | MLP 88% under 4 ms against LLM 91% at 62 ms or 669 ms | **Unverified**: search summary, a routing task | [arXiv 2505.14524](https://arxiv.org/abs/2505.14524) | 2026-12-06 |
-| 8 | Jev hosting, price and weaknesses | **Agrees** with [02](02_Jev_TypeSafe_Model_Hosted_Only_Cheap_And_Fast_But_Not_A_Replacement_For_An_LLM_Judge.md) | TypeSafe pages, JevAdvBench abstract | 2026-12-06 |
+| 8 | Jev hosting, price and weaknesses | **Unverified** for the attack and wording figures, as in [02](02_Jev_TypeSafe_Model_Hosted_Only_Cheap_And_Fast_But_Not_A_Replacement_For_An_LLM_Judge.md) | TypeSafe pages, JevAdvBench abstract | 2026-12-06 |
 | 9 | No guarantee for a natural-language topic scope | **Unverified**: my inference from classifier error rates and adaptive attacks | [arXiv 2510.09023](https://arxiv.org/abs/2510.09023) | 2026-12-06 |
 
 ## Sources

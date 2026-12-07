@@ -23,6 +23,8 @@ Source: S02E05 lesson and transcript (fresh start per case, repeated runs, `pass
 | Flip | A case that changed between pass and fail | Regression or fix | A score change |
 | Paired difference | Candidate score minus baseline score on the same case | Per-case delta | A difference of averages |
 | Confidence interval | Range around a difference that likely holds the true change | Interval | A guarantee |
+| Phoenix | Arize Phoenix, an open-source tracing and evaluation tool | Observability tool | A model |
+| Bootstrap | Resampling the cases many times to get an interval for a score | Bootstrap interval | A training step |
 
 ## 1. The problem
 
@@ -86,6 +88,11 @@ flowchart TD
 | Case | Why did it move | Traces show the cause: agent, tool, judge or a bad case | Slow, so I read flips only |
 
 **My rule.** The threshold gates, scenarios locate and cases explain. An absolute bar says whether the candidate is good enough, and a margin against the baseline says whether it got worse. I use both per criterion, with the lower end of the interval compared to the margin. Must-pass cases get no tolerance, in the lecturer's spirit of rerunning security cases after every change. A bare above-or-below check on one average is the weakest option.
+
+## Summary
+
+- A campaign runs in three stages: prepare with a canary, run and compare, validate.
+- I gate on a threshold, locate by scenario and explain by case.
 
 ## Cautions
 

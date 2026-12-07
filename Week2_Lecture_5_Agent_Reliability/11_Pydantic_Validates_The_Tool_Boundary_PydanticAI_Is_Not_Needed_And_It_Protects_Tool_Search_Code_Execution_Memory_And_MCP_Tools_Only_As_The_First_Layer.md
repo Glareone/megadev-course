@@ -43,7 +43,7 @@ My W2L2 15 note records a docstring and a Pydantic annotation on each parameter 
 
 | Need | Why Pydantic |
 |---|---|
-| Enforce a range | Azure strict mode ignores `minimum`, `maximum`, `minLength` and `pattern`, so the limit must run in my code ([10](10_Every_Tool_Call_Passes_Four_Code_Checks_Shape_Value_State_And_Approval_Because_A_Model_Schema_Does_Not_Enforce_Ranges.md)) |
+| Enforce a range | Azure strict mode does not support `minimum`, `maximum`, `minLength` or `pattern`, and the page does not say whether such a request fails or drops them, so I strip them from the schema I send and the limit runs in my code ([10](10_Every_Tool_Call_Passes_Four_Code_Checks_Shape_Value_State_And_Approval_Because_A_Model_Schema_Does_Not_Enforce_Ranges.md)) |
 | One source for two jobs | The same model gives the schema the model sees and the validation my code runs |
 | Control coercion | Lax mode repairs harmless slips, and `Field(strict=True)` rejects them. I would use strict for amounts (my choice) |
 | An error the model can use | LangChain's example returns "Input should be less than or equal to 5" and the model corrects itself |
@@ -112,7 +112,7 @@ flowchart LR
 | 2 | PydanticAI is an agent framework with `args_validator`, `ModelRetry`, `ApprovalRequired` | **Agrees** | [PydanticAI docs](https://ai.pydantic.dev) through Context7 | 2026-12-06 |
 | 3 | LangChain `args_schema`, hidden `ToolRuntime`, ge/le error returned to the model | **Agrees** | [LangChain tools](https://docs.langchain.com/oss/python/langchain/tools) | 2026-12-06 |
 | 4 | FastMCP validates with a Pydantic type adapter first, `strict_input_validation` default off | **Agrees** | [FastMCP](https://gofastmcp.com) through Context7 | 2026-12-06 |
-| 5 | Azure strict mode ignores range, length and pattern keywords | **Agrees** | [Azure structured outputs](https://learn.microsoft.com/azure/ai-services/openai/how-to/structured-outputs) | 2026-12-06 |
+| 5 | Azure strict mode lists range, length and pattern keywords as unsupported; fail or drop behaviour is not stated | **Agrees** for the list, **unverified** for the behaviour | [Azure structured outputs](https://learn.microsoft.com/azure/ai-services/openai/how-to/structured-outputs) | 2026-12-06 |
 | 6 | MCP: servers MUST validate, `isError` for value errors, clients SHOULD validate results | **Agrees** | [MCP tools spec](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) | 2026-12-06 |
 | 7 | `ToolNode` default handling of a validation error | **Unverified**: not found in the docs read | [LangGraph docs](https://docs.langchain.com/oss/python/langgraph/workflows-agents) | 2026-12-06 |
 | 8 | Zod, Instructor, JSON Schema validators as alternatives | **Unverified** except Instructor, which [W2L2 20](../Week2_Lecture_2_Building_an_Agent/20_Repair_Tool_Calls_Before_A_Step_Is_Spent.md) read | none | 2026-12-06 |

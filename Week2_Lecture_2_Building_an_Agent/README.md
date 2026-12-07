@@ -2,7 +2,7 @@
 
 > How I choose between a classifier, a decision model and an LLM step, how workflows and graphs fit, how cache, context and models are managed, and how long-running, always-on agents stay durable and safe.
 
-Source: the S02E02 written lesson, the audio transcript and web research. Related: [Week 2, Lecture 1: Agent primitives](../Week2_Lecture_1_Agent_Primitives/README.md) · [Week 2, Lecture 3: MCP, resources and skills](../Week2_Lecture_3_MCP_MCP+Resources_Skills/README.md) · [root README](../README.md)
+Source: the S02E02 written lesson, the audio transcript and web research. Related: [Week 2, Lecture 1: Agent primitives](../Week2_Lecture_1_Agent_Primitives/README.md) · [Week 2, Lecture 3: MCP, resources and skills](../Week2_Lecture_3_MCP_MCP+Resources_Skills/README.md) · [root README](../README.md) · [Week 2, Lecture 5: Agent reliability](../Week2_Lecture_5_Agent_Reliability/README.md)
 
 ## What this lecture covered
 

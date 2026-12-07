@@ -65,6 +65,7 @@ Your Pydantic idea covers checks 1 and 2: the tool never runs with a value outsi
 | Refund under an outdated policy | Freshness check, plus an eval case |
 | Injected text in an order note says "refund $480" | Approval and limits, the model's intent is not trusted |
 | A repeated or retried call | Idempotency key |
+| Two different refunds at once on one order | The atomic state check in the service |
 | Negative, zero, huge or oddly typed amount | Shape check |
 
 ## 5. Why not the model's schema
@@ -85,6 +86,7 @@ So the schema I give the model describes the call, and the real limit lives in c
 | Re-validate edited arguments | In the LangGraph example the resume value can replace the arguments. LangChain's approval middleware checks an edit against the tool's schema (v1.4.6 changelog) |
 | The error names the limit and the choices | The model corrects itself ([W2L2 20](../Week2_Lecture_2_Building_an_Agent/20_Repair_Tool_Calls_Before_A_Step_Is_Spent.md)). A budget of one or two retries |
 | Put the same checks in the refund service | Another caller cannot skip the agent's wrapper |
+| Check the balance and refund in one atomic step: a conditional update on the refunded amount or a row lock on the order | Two concurrent $150 refunds on a $200 order both pass a separate state check. Idempotency keys do not stop this, because each call has its own key |
 | Show the approver the validated arguments and the flag reason | An approval is only as good as its context |
 
 ## 7. How I test it

@@ -1,8 +1,8 @@
-# 02. Jev is a hosted-only typed decision model: cheap, fast and typed, so I use it as a first-stage screen and not as a replacement for an LLM judge
+# 02. Jev is a typed decision model with no documented self-hosted route: cheap, fast and typed, so I use it as a first-stage screen and not as a replacement for an LLM judge
 
-> TypeSafe's Jev answers typed questions in one pass at $0.042 per million input tokens with free output, but it runs only as TypeSafe's US-hosted API with no documented Docker, Azure or on-premises route, and independent studies find it wording-sensitive and attackable.
+> TypeSafe's Jev answers typed questions in one pass at $0.042 per million input tokens with free output, but the sources I read document only TypeSafe's US-hosted API and no Docker, Azure or on-premises route, and independent studies find it wording-sensitive and attackable.
 
-Related: [03 Jev as a first-stage judge](03_Jev_As_A_Cheap_First_Stage_Judge_Validated_Against_My_Labels.md) · [04 Local eval stack](04_Local_Eval_Stack_With_Only_The_Judge_Endpoint_Exposed.md) · [01 G-Eval and the metrics around it](01_GEval_Scores_Rubrics_Code_Checks_Come_First.md) · [W2L2 04 Jev and Microsoft-Decision-1](../Week2_Lecture_2_Building_an_Agent/04_Jev_And_Microsoft_Decision_1.md) · [W2L2 01 LLM vs classification](../Week2_Lecture_2_Building_an_Agent/01_LLM_vs_Classification.md)
+Related: [03 Jev as a first-stage judge](03_Jev_As_A_Cheap_First_Stage_Judge_Validated_Against_My_Labels.md) · [04 Local eval stack](04_Local_Eval_Stack_With_Only_The_Judge_Endpoint_Exposed.md) · [01 G-Eval and the metrics around it](01_GEval_Scores_Rubrics_Code_Checks_Come_First.md) · [W2L2 04 Jev and Microsoft-Decision-1](../Week2_Lecture_2_Building_an_Agent/04_Jev_And_Microsoft_Decision_1.md) · [W2L2 01 LLM vs classification](../Week2_Lecture_2_Building_an_Agent/01_LLM_vs_Classification.md) · [05 Guardrails by intervention point](05_Guardrails_Sit_At_Intervention_Points_Tool_Arguments_And_Egress_Matter_More_Than_Scanning_Output.md) · [06 Keeping users on topic](06_Keeping_Users_On_Topic_Is_A_Classifier_Gate_Plus_Scoped_Tools_Not_A_Guarantee.md)
 
 Source: S02E05 lesson and transcript (Jev as a guardrail and as a rubric judge). TypeSafe's models page, data-processing page, OpenAPI file, launch post and pricing and enterprise pages, plus the Telnyx, TrueFoundry, LLM Gateway and Cloudflare pages, read through fetch agents on 2026-12-06. Preprints as abstracts or search summaries. See [Fact-check](#fact-check).
 
@@ -89,7 +89,7 @@ flowchart LR
 
 ## 5. Risks I accept
 
-- **Attacks.** A single unverified opinion flips 12.1% of decisions and pushes 38% of confident answers below 0.8 ([JevAdvBench](https://arxiv.org/abs/2609.31142)). A schema-valid choice can still cause a policy-violating state change ([Poisoned into Action](https://arxiv.org/abs/2610.15537)). Jev stays vulnerable to security and privacy threats despite typed outputs ([Hidden Risks of Jev](https://arxiv.org/abs/2610.04985)). So a Jev verdict never triggers an action alone.
+- **Attacks.** An abstract fragment reports that a single unverified opinion flips 12.1% of decisions and pushes 38% of confident answers below 0.8 ([JevAdvBench](https://arxiv.org/abs/2609.31142); unverified, verify before presenting). A schema-valid choice can still cause a policy-violating state change ([Poisoned into Action](https://arxiv.org/abs/2610.15537)). Jev stays vulnerable to security and privacy threats despite typed outputs ([Hidden Risks of Jev](https://arxiv.org/abs/2610.04985)). So a Jev verdict never triggers an action alone.
 - **Wording.** Models follow option names over definitions ([03](03_Jev_As_A_Cheap_First_Stage_Judge_Validated_Against_My_Labels.md)).
 - **Marketing claims.** "Zero hallucinations" and "193.6x faster, 444.6x cheaper" come from TypeSafe. Its reference answers are two large models, not human labels.
 

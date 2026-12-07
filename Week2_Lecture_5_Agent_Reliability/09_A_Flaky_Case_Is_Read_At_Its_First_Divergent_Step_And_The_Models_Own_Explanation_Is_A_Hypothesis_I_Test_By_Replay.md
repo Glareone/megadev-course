@@ -51,8 +51,8 @@ flowchart TD
     G --> H["Ask the model why, keep it as a hypothesis"]
     H --> I["Replay n times with one counterfactual edit"]
     I --> J{"Did the counts move?"}
-    J -- "Yes" --> K["Cause found: fix the prompt, tool description or tool"]
-    J -- "No" --> L["Reject the hypothesis, test the next"]
+    J -- "Yes" --> K["Strong lead: fix the prompt, tool description or tool, then confirm with more replays"]
+    J -- "No" --> L["Weak evidence: test the next hypothesis or raise n"]
     style K fill:#2a7,stroke:#2a7,color:#fff
     style Q fill:#888,stroke:#888,color:#fff
     style E fill:#888,stroke:#888,color:#fff
@@ -87,7 +87,7 @@ Failure taxonomies give names to look for. MAST groups multi-agent failures into
 | Agent | Keep the case, report the pass rate over k and `pass^k`, fix the prompt or tool |
 | Accepted noise | Raise k, see [07](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md) |
 
-I never retry until it passes, because the failure rate is the signal. A gap between `pass@k` and `pass^k` shows flakiness: a 0.75 success per trial gives about 42% over three. A harness or grader flake may be quarantined with an owner and an expiry.
+I never retry until it passes, because the failure rate is the signal. A gap between `pass@k` and `pass^k` shows flakiness: a 0.75 success per trial gives about 42% over three if trials are independent. A harness or grader flake may be quarantined with an owner and an expiry.
 
 ## Cautions
 

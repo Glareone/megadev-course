@@ -1,6 +1,6 @@
 # 04. A local eval stack keeps traces, datasets and scores in my network and exposes only the judge endpoint, if I switch off telemetry and downloads
 
-> Phoenix with PostgreSQL, Langfuse, Opik, promptfoo and DeepEval all run inside my network and send only the judge call out; each still has default telemetry, update or download calls to turn off, and the judge endpoint itself is where client data can leave.
+> Phoenix with PostgreSQL, Langfuse, Opik, promptfoo and DeepEval all run inside my network and send only the judge call out; each still has default telemetry, update or download calls to turn off, except that a Langfuse Enterprise license key always reports telemetry, and the judge endpoint itself is where client data can leave. The switches are a first layer: an egress allowlist is the control that enforces it.
 
 Related: [01 G-Eval and the metrics around it](01_GEval_Scores_Rubrics_Code_Checks_Come_First.md) · [02 Jev as a hosted model](02_Jev_TypeSafe_Model_Hosted_Only_Cheap_And_Fast_But_Not_A_Replacement_For_An_LLM_Judge.md) · [03 Jev as a first-stage judge](03_Jev_As_A_Cheap_First_Stage_Judge_Validated_Against_My_Labels.md) · [W2L2 04 Jev and Microsoft-Decision-1](../Week2_Lecture_2_Building_an_Agent/04_Jev_And_Microsoft_Decision_1.md) · [W2L2 13 LLM adapters and gateway](../Week2_Lecture_2_Building_an_Agent/13_LLM_Adapters_And_Gateway.md) · [W2L1 16 Evals for agent changes](../Week2_Lecture_1_Agent_Primitives/16_Evals_For_Agent_Changes.md)
 
@@ -11,7 +11,8 @@ Source: S02E05 lesson (observability, one gateway, Langfuse and Braintrust, "car
 | Term | What it means here | Same thing elsewhere | Not to be confused with |
 |---|---|---|---|
 | Judge endpoint | The HTTP address my evals call to reach the judge model | LLM connection, provider | The eval tool itself |
-| Self-hosted | I run the tool on my own servers and keep its data | On-premises, air-gapped (no outside network) | A vendor's private cloud |
+| Self-hosted | I run the tool on my own servers and keep its data | On-premises | A vendor's private cloud |
+| Air-gapped | A network with no outside connection at all. My stack is not, because the judge call leaves | Isolated network | Self-hosted |
 | Telemetry | Usage events a tool sends to its maker | Analytics | My traces |
 | Backing store | A database, cache or file store a tool needs: PostgreSQL, ClickHouse (analytics database), Redis (cache), S3-compatible blob storage | Dependency | The eval dataset |
 | Control plane, data plane | The vendor's management layer and the part that holds my data | Hybrid deployment | A Kubernetes node |
@@ -70,7 +71,8 @@ Braintrust and Langfuse are the lecture's two examples for production observabil
 | Phoenix | `PHOENIX_TELEMETRY_ENABLED=false`, `PHOENIX_ALLOW_EXTERNAL_RESOURCES=false` | No analytics, fonts, update or price checks. Providers I configure still work |
 | Langfuse | `TELEMETRY_ENABLED=false` on every app container, `LANGFUSE_DISABLE_SIGNUP_ONBOARDING=true` | Stops usage reports and the newsletter step. An Enterprise license key always reports telemetry |
 | DeepEval | `DEEPEVAL_TELEMETRY_OPT_OUT=1` | Stops PostHog events (event and metric names, anonymous ID, IP). Confident AI cloud is a separate opt-in |
-| promptfoo | `PROMPTFOO_DISABLE_TELEMETRY=1`, `PROMPTFOO_DISABLE_UPDATE=1`, `PROMPTFOO_DISABLE_REMOTE_GENERATION=true` | Stops usage events, update checks and red-team calls to its servers |
+| Opik | `OPIK_USAGE_REPORT_ENABLED=false` on the server | Stops the daily usage report. The page names no setting for the Python SDK, so I treat SDK traffic as unchecked |
+| promptfoo | `PROMPTFOO_DISABLE_TELEMETRY=1`, `PROMPTFOO_DISABLE_UPDATE=1`, `PROMPTFOO_DISABLE_REMOTE_GENERATION=true`, my own judge key, no sharing or Cloud sync | The remote-generation switch is not network isolation: it does not stop telemetry, account checks, sharing, Cloud sync or red-team target requests, and remote-only plugins still call hosted inference. I block `api.promptfoo.app`, `api.promptfoo.dev` and `a.promptfoo.app` at egress |
 | Hugging Face models | `HF_HUB_OFFLINE=1` after caching the model | No Hub calls. For BERTScore I infer it works and have not tested it |
 
 ## 5. Where the judge runs
@@ -86,7 +88,7 @@ My take, not a vendor claim: I split by data. Abstracted or synthetic cases can 
 
 ## Cautions
 
-- Nothing here was installed or run. The Opik, MLflow, promptfoo and Braintrust rows are search summaries.
+- Nothing here was installed or run. The MLflow and Braintrust rows and the Opik and promptfoo tool-comparison rows are search summaries; only the telemetry pages named in the fact-check were read.
 - `PROMPTFOO_DISABLE_SHARING` appeared only in a third-party fork's FAQ, so I did not list it.
 - A local judge changes the score. I re-measure agreement with human labels after any judge swap, as in [03](03_Jev_As_A_Cheap_First_Stage_Judge_Validated_Against_My_Labels.md).
 
@@ -109,7 +111,8 @@ My take, not a vendor claim: I split by data. Abstracted or synthetic cases can 
 | 1 | Phoenix runs in Docker with PostgreSQL, takes a custom judge `base_url` and has the switches above | **Agrees** | Phoenix docs through Context7 | 2026-12-06 |
 | 2 | Langfuse reports telemetry unless `TELEMETRY_ENABLED=false`, Enterprise key always reports, and LLM connections take Azure or a custom base URL | **Agrees** | [Telemetry](https://langfuse.com/self-hosting/security/telemetry), docs through Context7 | 2026-12-06 |
 | 3 | DeepEval sends PostHog events unless opted out | **Agrees** | [Data privacy](https://github.com/confident-ai/deepeval/blob/main/docs/content/docs/data-privacy.mdx) | 2026-12-06 |
-| 4 | promptfoo telemetry, update and remote-generation variables | **Agrees**, search summary of official docs. Verify before presenting | [Telemetry docs](https://www.promptfoo.dev/docs/configuration/telemetry/) | 2026-12-06 |
+| 4 | promptfoo: the remote-generation switch is not network isolation and does not stop telemetry, sharing, Cloud sync or target requests; hosted domains listed | **Agrees**, page read. The telemetry and update variables remain a search summary, verify before presenting | [Data handling](https://www.promptfoo.dev/docs/red-team/troubleshooting/data-handling/), [Telemetry docs](https://www.promptfoo.dev/docs/configuration/telemetry/) | 2026-12-07 |
+| 4b | Opik usage report is on by default and `OPIK_USAGE_REPORT_ENABLED=false` stops it. No SDK setting on the page | **Agrees**, page read | [Opik usage statistics](https://www.comet.com/docs/opik/self-host/configure/anonymous_usage_statistics) | 2026-12-07 |
 | 5 | Braintrust hybrid needs Terraform and the Enterprise plan | **Unverified**: search summary. Verify before presenting | [Self-hosting](https://www.braintrust.dev/docs/admin/self-hosting) | 2026-12-06 |
 | 6 | Opik is Apache-2.0 and self-hostable, and MLflow judges default to Databricks | **Unverified**: search summaries | [Opik](https://github.com/comet-ml/opik), [MLflow judges](https://docs.databricks.com/gcp/mlflow3/genai/eval-monitor/concepts/judges) | 2026-12-06 |
 | 7 | Prometheus 2: 0.555 correlation with humans against 0.679 for GPT-4 on FLASK | **Unverified**: search summary | [arXiv 2405.01535](https://arxiv.org/abs/2405.01535) | 2026-12-06 |

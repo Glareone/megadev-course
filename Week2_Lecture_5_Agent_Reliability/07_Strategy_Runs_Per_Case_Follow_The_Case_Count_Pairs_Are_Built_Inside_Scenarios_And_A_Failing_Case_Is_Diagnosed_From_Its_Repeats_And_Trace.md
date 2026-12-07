@@ -97,7 +97,8 @@ flowchart TD
 |---|---|---|
 | Baseline passes k of k, candidate fails k of k | Deterministic regression | Diff the traces |
 | Baseline passes k of k, candidate fails some | Reliability dropped | Compare a failing and a passing repeat |
-| Both fail some | Unchanged flakiness | Not my change, but a weak spot |
+| Both fail some, similar failure rate | Unchanged flakiness | Not my change, but a weak spot |
+| Both fail some, candidate rate higher (1 of 5 vs 4 of 5) | Reliability dropped | Compare the rates with their interval, then read a failing repeat |
 | Same output, scores move on a judge rerun | Judge noise | Fix the rubric or the judge, see [03](03_Jev_As_A_Cheap_First_Stage_Judge_Validated_Against_My_Labels.md) |
 | Passes every time, but the case copies file names | A case too easy | Rebuild the case from real phrasing |
 

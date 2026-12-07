@@ -2,7 +2,7 @@
 
 > Prepare so a broken tool is never scored, run each case a few times for both versions, and judge the result at three levels: a gate for the decision, scenarios for where, cases for why.
 
-Related: [09 Flaky cases](09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md) · [07 Strategy for a change comparison](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md) · [01 G-Eval and the metrics around it](01_GEval_Scores_Rubrics_Code_Checks_Come_First.md) · [03 Jev as a first-stage judge](03_Jev_As_A_Cheap_First_Stage_Judge_Validated_Against_My_Labels.md) · [05 Guardrails by intervention point](05_Guardrails_Sit_At_Intervention_Points_Tool_Arguments_And_Egress_Matter_More_Than_Scanning_Output.md) · [W2L1 16 Behaviour evals after every change](../Week2_Lecture_1_Agent_Primitives/16_Evals_For_Agent_Changes.md)
+Related: [09 Flaky cases](09_A_Flaky_Case_Is_Read_At_Its_First_Divergent_Step_And_The_Models_Own_Explanation_Is_A_Hypothesis_I_Test_By_Replay.md) · [07 Strategy for a change comparison](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md) · [01 G-Eval and the metrics around it](01_GEval_Scores_Rubrics_Code_Checks_Come_First.md) · [03 Jev as a first-stage judge](03_Jev_As_A_Cheap_First_Stage_Judge_Validated_Against_My_Labels.md) · [05 Guardrails by intervention point](05_Guardrails_Sit_At_Intervention_Points_Tool_Arguments_And_Egress_Matter_More_Than_Scanning_Output.md) · [W2L1 16 Behaviour evals after every change](../Week2_Lecture_1_Agent_Primitives/16_Evals_For_Agent_Changes.md) · [10 Four code checks per tool call](10_Every_Tool_Call_Passes_Four_Code_Checks_Shape_Value_State_And_Approval_Because_A_Model_Schema_Does_Not_Enforce_Ranges.md)
 
 Source: S02E05 lesson and transcript (fresh start per case, repeated runs, `pass^k`, scenario grid, deterministic checks first), the error-bar paper, Phoenix docs. Read 2026-12-06. See [Fact-check](#fact-check).
 
@@ -58,7 +58,7 @@ flowchart TD
     G --> H["Per case: mean over repeats, pass^k, paired difference"]
 ```
 
-**How many runs per case.** It follows the case count and the stakes: 3 above 100 cases, 5 below that and for must-pass cases. The table and the reasoning are in [07](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md). The bill is cases × k × 2 versions of agent runs plus runs × criteria judge calls: 100 cases, k = 3 and four criteria give 600 agent runs and 2,400 judge calls (my arithmetic).
+**How many runs per case.** It follows the case count and the stakes: 5 at 100 cases or fewer and for must-pass cases, 3 above 100, 1 or 2 above about 1,000. The table and the reasoning are in [07](07_Strategy_Runs_Per_Case_Follow_The_Case_Count_Pairs_Are_Built_Inside_Scenarios_And_A_Failing_Case_Is_Diagnosed_From_Its_Repeats_And_Trace.md). The bill is cases × k × 2 versions of agent runs plus runs × criteria judge calls: 100 cases, k = 5 and four criteria give 1,000 agent runs and 4,000 judge calls (my arithmetic).
 
 ## 4. Stage 3: validate the results
 

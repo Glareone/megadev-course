@@ -1,4 +1,4 @@
-# 06. Keeping users on topic is a classifier gate plus scoped tools, not a guarantee, and a small local classifier beats a hosted decision model as the default
+# 06. Keeping users on topic is a classifier gate plus scoped tools, not a guarantee, and a small local classifier is my default for privacy and cost, until I compare it with a decision model on my labels
 
 > No mechanism guarantees that a user only talks about allowed topics. I can gate the message cheaply, limit what the agent can do off topic, and watch the rate of misuse.
 

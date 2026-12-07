@@ -109,6 +109,8 @@ Both are hosted typed-answer models at the same input price. Decision-1 is on Az
 | 4 | Jev is available in the Azure catalog | **Differs**: not found; Microsoft would not comment on roadmap | Microsoft Jev post, comments | 2026-11-18 |
 | 5 | Decision-1 is 80 to 100 times faster than GPT-5 at similar quality | **Unverified**: vendor claim, methodology page not read. Verify before presenting | Decision-1 blog | 2026-11-18 |
 | 6 | Jev is open-weight | **Differs**: TypedBench calls it closed-source | TypedBench | 2026-11-18 |
+| 7 | Jev is a US-hosted API with no documented Docker, Azure or on-premises route | **Agrees** for US hosting, **unverified** for self-hosting (nothing documented, enterprise FAQ unanswered). Verify before presenting | [Privacy](https://typesafe.ai/legal/privacy-policy), [data processing](https://typesafe.ai/legal/data-processing) | 2026-12-06 |
+| 8 | Decision-1 deploys as a US or EU Datazone API in Foundry | **Agrees** | [Catalog](https://ai.azure.com/catalog/models/Microsoft-Decision-1) | 2026-11-18 |
 
 ## Sources
 

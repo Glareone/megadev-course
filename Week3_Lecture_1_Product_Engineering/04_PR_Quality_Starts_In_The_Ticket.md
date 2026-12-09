@@ -138,7 +138,7 @@ Quality in: a testable ticket. Catch: the same intent given to two reviewers, ev
 | 2 | Pre-merge checks warn by default and block only in `error` mode with Automatic Approvals | **Agrees** | [Pre-merge checks](https://docs.coderabbit.ai/pr-reviews/pre-merge-checks) | 2026-12-09 |
 | 3 | The Superpowers review takes requirements and two commits, and names no model | **Agrees** | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md), [reviewer prompt](https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/code-reviewer.md) | 2026-12-09 |
 | 4 | Small changes are reviewed more thoroughly | **Agrees** for human review | [Google, small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html) | 2026-12-09 |
-| 5 | Quality in, catch, contain is the order of work (Kent) | **Lecture-specific** | `s03e01-transcript.md`, the closing part on the week's three phases | 2026-12-09 |
+| 5 | Quality in, catch, contain is the order of work (Kent) | **Lecture-specific**, verify before presenting | `s03e01-transcript.md`, the closing part on the week's three phases | 2026-12-09 |
 | 6 | My two-reviewer setup improves PR quality | **Unverified**: my experience, not measured | Own observation | 2026-12-09 |
 
 ## Sources

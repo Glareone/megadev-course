@@ -112,7 +112,7 @@ State what someone can do, verify it before merge, and look after release.
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | The question moves from ticket done to what the user can do (lesson) | **Lecture-specific** | `s03e01-mechanics-behind-product-engineering.md`, "The Shift" | 2026-12-09 |
+| 1 | The question moves from ticket done to what the user can do (lesson) | **Lecture-specific**, verify before presenting | `s03e01-mechanics-behind-product-engineering.md`, "The Shift" | 2026-12-09 |
 | 2 | Without a user-centric focus, AI adoption can hurt team performance | **Agrees** | [DORA AI Capabilities Model](https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model) | 2026-12-09 |
 
 ## Sources

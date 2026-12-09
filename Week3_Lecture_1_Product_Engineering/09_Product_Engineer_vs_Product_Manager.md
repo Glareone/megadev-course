@@ -120,12 +120,12 @@ PM: which problem and why. PE: what the product must do. Shared rows need a name
 |---|---|---|---|---|
 | 1 | PM decides which problem and why, PE decides what the product must do (lesson) | **Differs** in part: SVPG gives the PM outcome accountability and splits by risk, with a designer | [SVPG](https://www.svpg.com/four-big-risks/), 2017 | 2026-12-09 |
 | 2 | Engineers can take on much of product work | **Agrees** as one company's practice | [PostHog](https://posthog.com/blog/product-engineer-vs-product-manager), 2023 | 2026-12-09 |
-| 3 | The ownership levels in the figure | **Lecture-specific**: examples | [lesson figure 5](https://hq.mega.dev/figures/s03e01/artifacts/lesson/figure-5/frame.html) | 2026-12-09 |
+| 3 | The ownership levels in the figure | **Lecture-specific**: examples, verify before presenting | lesson figure 5 | 2026-12-09 |
 
 ## Sources
 
 - [SVPG, The four big risks](https://www.svpg.com/four-big-risks/)
 - [PostHog, Product engineer vs product manager](https://posthog.com/blog/product-engineer-vs-product-manager)
-- Figure: [lesson figure 5](https://hq.mega.dev/figures/s03e01/artifacts/lesson/figure-5/frame.html) (`s03e01-mechanics-behind-product-engineering.md`), copied to `img/`
+- Figure: lesson figure 5 (`s03e01-mechanics-behind-product-engineering.md`), copied to `img/`
 
 The pages were read through a fetch agent. The grouped diagram, the Discord example, the sequence and "My take" are my own reasoning.

@@ -130,6 +130,6 @@ Hooks control the loop from inside. Subscriptions start it from outside. One pri
 
 - [AI Engineer, Is the agent harness dead? (Jediah Katz)](https://ai.engineer/talks/7Y4sbZgBdnc-is-agent-harness-dead)
 - [Grok Bot, routine triggers](https://docs.grok.com/grok-bot/routine-triggers) and [approvals, security and privacy](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
-- Figure: [lesson figure 3](https://hq.mega.dev/figures/s03e01/artifacts/lesson/figure-3/frame.html) (`s03e01-mechanics-behind-product-engineering.md`), copied to `img/`
+- Figure: lesson figure 3 (`s03e01-mechanics-behind-product-engineering.md`), copied to `img/`
 
 The pages were read through a fetch agent. The comparison with hooks, the diagrams, the build list and "My take" are my own reasoning.

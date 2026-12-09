@@ -119,4 +119,4 @@ Map to find the gaps, explain to test the knowledge, and keep the explaining min
 
 ## Sources
 
-The links in sections 4 and 5. The three study figures come from search summaries, so verify them before presenting. The figure is [lesson figure 8](https://hq.mega.dev/figures/s03e01/artifacts/lesson/figure-8/frame.html) (`s03e01-mechanics-behind-product-engineering.md`), copied to `img/`. The loop (read, repeat, rephrase, say something else, granny test) is my own practice.
+The links in sections 4 and 5. The three study figures come from search summaries, so verify them before presenting. The figure is lesson figure 8 (`s03e01-mechanics-behind-product-engineering.md`), copied to `img/`. The loop (read, repeat, rephrase, say something else, granny test) is my own practice.

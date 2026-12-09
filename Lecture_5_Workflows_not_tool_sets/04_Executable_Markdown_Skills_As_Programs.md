@@ -193,7 +193,7 @@ Why each choice:
 - **The cap protects me.** Fifty debt PRs a night is a new gap, in my review queue. The lecturer's "eight or fewer" is the shape: a short list I can read. The cap rises only when merged PRs stay clean.
 - **Where it runs:** on a remote seat, as in [note 06](06_Run_The_Fleet_On_A_Remote_Seat.md), which also says what the docs do not provide (a timer, a cap on jobs in flight).
 - **Tests come first.** An agent refactoring code with no tests has nothing to check against. Areas without tests start with a test-writing item, and a human reads those tests.
-- **A way back for every PR.** Small, single-purpose PRs revert alone ([note 02, section 7](12_The_Way_Back_After_The_Merge.md#2-the-other-side-of-the-button-the-way-back)).
+- **A way back for every PR.** Small, single-purpose PRs revert alone ([note 12](12_The_Way_Back_After_The_Merge.md#2-the-other-side-of-the-button-the-way-back)).
 - **A trend I can see.** Open debt items, PRs merged and PRs reverted tell me whether the fleet shrinks the debt or only moves it. A night that fails must say so, or it is the silent agent from note 03. Keeping the job file itself fit as models change is [note 05](05_Agents_Maintain_The_Tools_I_Review.md).
 
 ### Scaling to several sub-agents

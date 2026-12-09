@@ -39,7 +39,7 @@ Note 04 gives me the design of a nightly fleet that prepares tech-debt fixes. A 
 **The story.** Everything that controls the agents sits inside the red frame. Desktop and phone reach the seat only over Tailscale. Exactly one arrow crosses the frame: the agents' work, as PRs, into GitHub.
 
 **Important:**
-- **One exit, and it is the PR.** The agents do not push to main. A person merges ([note 02, section 7](12_The_Way_Back_After_The_Merge.md#2-the-other-side-of-the-button-the-way-back)).
+- **One exit, and it is the PR.** The agents do not push to main. A person merges ([note 12](12_The_Way_Back_After_The_Merge.md#2-the-other-side-of-the-button-the-way-back)).
 - **The phone arrow goes both ways:** I reach in, and the seat asks for me. That answers the "agent that fails silently" from [note 03](03_The_Gap_Build_Speed_Vs_Keeping_Up.md#5-what-the-gap-does-to-one-person-the-agent-fleet).
 
 **Not important:** the frame colors and the example repo names.

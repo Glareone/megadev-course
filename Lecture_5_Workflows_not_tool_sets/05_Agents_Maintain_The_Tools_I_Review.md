@@ -83,7 +83,7 @@ Letting agents change their own instructions is a loop with a risk in it.
 | The agent loosens a safety rule because it "looks stale" | Protected files and rules the review agent may not change. A human reviews every change to them |
 | A change looks fine and degrades results | No change merges without the with-and-without scenario run. The result is in the PR |
 | The review runs on a hunch, not on use | The agent cites the evidence (log lines, scenario results) for each verdict, as the reviewer agent does in [note 02](02_Merge_Review_Second_Pair_Of_Eyes.md) |
-| A bad change is hard to undo | Skills live in git. Each change is one small PR, so one revert undoes it ([note 02, section 7](12_The_Way_Back_After_The_Merge.md#2-the-other-side-of-the-button-the-way-back)) |
+| A bad change is hard to undo | Skills live in git. Each change is one small PR, so one revert undoes it ([note 12](12_The_Way_Back_After_The_Merge.md#2-the-other-side-of-the-button-the-way-back)) |
 | Session history holds secrets or customer data | Redact before the review reads it, and keep the history inside approved tools |
 | The review itself grows into more work for me | A cap on proposals per run, and a short digest. I read a list, not every skill |
 

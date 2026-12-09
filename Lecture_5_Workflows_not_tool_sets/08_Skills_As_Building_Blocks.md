@@ -90,7 +90,7 @@ flowchart LR
 | Used for | Small, clear changes: a screenshot of misaligned CSS, "fix it, full send" | Hairy ones: data flow from UI to harness, a database that does not persist, a memory leak |
 | The thread after | Archived on merge: "I'm mentally prepared to never see the thread again unless it asks me a question" | I read it |
 
-For a design discussion he uses a different block, Matt Pocock's grilling skill, to go back and forth until he knows what he wants. The two endings are the merge-button question from [note 02, section 7](12_The_Way_Back_After_The_Merge.md#2-the-other-side-of-the-button-the-way-back) turned into a switch I set per task: Full Send needs a revertable change and strong verification.
+For a design discussion he uses a different block, Matt Pocock's grilling skill, to go back and forth until he knows what he wants. The two endings are the merge-button question from [note 12](12_The_Way_Back_After_The_Merge.md#2-the-other-side-of-the-button-the-way-back) turned into a switch I set per task: Full Send needs a revertable change and strong verification.
 
 ## 6. Writing a block from a real annoyance
 

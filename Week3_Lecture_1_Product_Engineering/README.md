@@ -21,6 +21,9 @@ flowchart TB
         direction LR
         N07["07 Subscriptions"] --> N08["08 Primitive vs adapters"]
     end
+    N01 --> N09["09 Product engineer<br/>vs product manager"]
+    N01 --> N10["10 Map the topic,<br/>explain it back"]
+    N09 --> N11["11 Books"]
     N01 --> D
     N01 --> Q
     N01 --> P
@@ -41,6 +44,9 @@ flowchart TB
 | [06](06_Done_Means_The_User_Can.md) | Done means the user can do what they need | Two checks per ticket, merged against verified against done, tickets without an end user | outcome, definition of done, ticket, user can, check date |
 | [07](07_Grokbot_Subscriptions_Primitive.md) | Grok Bot Subscriptions primitive | The Grok Bot idea, primitive against adapters, subscriptions against hooks, what is documented | subscriptions, triggers, wake, events, routines, hooks, primitive, Grok Bot |
 | [08](08_Primitive_vs_Adapters.md) | Primitive against adapters: build the general block on evidence | Cost over time, why connectors remain, when generalizing is premature | primitive, adapters, gateway, publish-subscribe, YAGNI, wrong abstraction |
+| [09](09_Product_Engineer_vs_Product_Manager.md) | Product engineer vs product manager: which problem and why, against what the product must do | The ownership figure, shared rows, comparison with SVPG and PostHog | product manager, product engineer, ownership, scope, user impact, usability |
+| [10](10_Mind_Map_And_Explain_It_Back.md) | Map the topic to find what I miss, explain it back to check what I know | Live mind map, read-repeat-rephrase loop, granny test, evidence and the crutch effect | mind map, unknown unknowns, explain it back, Feynman, learning, skill |
+| [11](11_Books_For_Product_Engineers.md) | Four books for product engineers, each answering a different question | Getting Real, Shape Up, The Mom Test, Empowered, a reading order | books, Getting Real, Shape Up, Mom Test, Empowered, reading |
 
 ## Related review reminders
 
@@ -49,3 +55,4 @@ All reminders for this episode. The index by episode is [notes_for_later_use/REA
 | File | What to review | Note |
 |---|---|---|
 | [2026-12-09-put-the-user-can-question-on-every-ticket-s03e01-note-06.md](../notes_for_later_use/2026-12-09-put-the-user-can-question-on-every-ticket-s03e01-note-06.md) | Add the two outcome lines to real tickets and check them after release | 06 |
+| [2026-12-09-read-the-product-engineer-books-s03e01-note-11.md](../notes_for_later_use/2026-12-09-read-the-product-engineer-books-s03e01-note-11.md) | Read the four books and make one change after each | 11 |

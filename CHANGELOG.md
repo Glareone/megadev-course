@@ -16,8 +16,11 @@ Started: 2026-12-07. Folder: `Week3_Lecture_1_Product_Engineering/`. Sources: th
 - **06 A ticket is done when the user can do it** (2026-12-09) — two outcome checks per ticket, with a review reminder in `notes_for_later_use/` under S03E01.
 - **07 Subscriptions** (2026-12-09) — the lesson figure, primitive against adapters, subscriptions against lifecycle hooks, Grok Bot routine triggers. The talk was read as a written summary, not a transcript.
 - **08 Primitive against adapters** (2026-12-09) — the lesson figure, a cost chart, connectors that remain, when to choose which. Fowler (YAGNI), Metz and two Enterprise Integration Patterns pages read (the latter as summaries). Section 3 of 07 shortened to point here.
+- **09 Product engineer vs product manager** (2026-12-09) — the lesson figure, shared rows, SVPG and PostHog compared. PostHog's "What is a product engineer" page could not be read.
+- **10 Map the topic, explain it back** (2026-12-09) — the lesson figure, my read-repeat-rephrase loop with the granny test, the unknown-unknowns skill (instructions read, not run). Study figures from search summaries; SAGE and PNAS pages were blocked.
+- **11 Books for product engineers** (2026-12-09) — the four books from the lesson, with a reading reminder under S03E01. Only web pages read, not the books.
 - **Consistency pass** (2026-12-09) — shorter file names and headings for the Week 3 notes, two-way links with earlier lectures where topics overlap, a new overview diagram, topic rows in the root README, a state diagram in 06 and fuller diagrams in 07 and 08.
-- **Diagrams redrawn in 01 to 05** (2026-12-09) — more detail, including a quadrant chart for the two axes. Not re-rendered after the redraw.
+- **Diagrams redrawn in 01 to 05** (2026-12-09) — more detail, including a quadrant chart for the two axes. All 21 diagrams in the Week 3 folder render with mermaid-cli.
 - **Concept diagrams added to 01 to 04** (2026-12-09) — why and how loops, just-in-time retrieval sequence, enforcement layers, what each reviewer reads.
 
 ### Gaps

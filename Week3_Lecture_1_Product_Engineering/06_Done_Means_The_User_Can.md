@@ -2,7 +2,7 @@
 
 > Every feature or ticket states what someone can do after it, and how I will know. I check the first before merge and the second after release.
 
-Related: [05 What others recommend](05_Change_Quality_Recommendations.md) · [04 PR quality starts in the ticket](04_PR_Quality_Starts_In_The_Ticket.md) · [01 Factory and ownership](01_Coder_Engineer_Product_Engineer.md) · [Reminder: get back to this](../notes_for_later_use/2026-12-09-put-the-user-can-question-on-every-ticket-s03e01-note-06.md) · [07 Subscriptions](07_Grokbot_Subscriptions_Primitive.md) · [08 Primitive against adapters](08_Primitive_vs_Adapters.md)
+Related: [05 What others recommend](05_Change_Quality_Recommendations.md) · [04 PR quality starts in the ticket](04_PR_Quality_Starts_In_The_Ticket.md) · [01 Factory and ownership](01_Coder_Engineer_Product_Engineer.md) · [Reminder: get back to this](../notes_for_later_use/2026-12-09-put-the-user-can-question-on-every-ticket-s03e01-note-06.md) · [07 Subscriptions](07_Grokbot_Subscriptions_Primitive.md) · [08 Primitive against adapters](08_Primitive_vs_Adapters.md) · [09 Product engineer vs product manager](09_Product_Engineer_vs_Product_Manager.md) · [11 Books](11_Books_For_Product_Engineers.md)
 
 Source: the S03E01 written lesson, Kent's talk and the page in Sources. Checked 2026-12-09.
 

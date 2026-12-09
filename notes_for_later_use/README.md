@@ -13,7 +13,7 @@ flowchart LR
     E3["S02E03 reminders (14)"] --> L3["Week 2, Lecture 3: MCP, resources and skills"]
     E4["S02E04 reminders (11)"] --> L4["Week 2, Lecture 4: A2A and multi-agent collaboration"]
     E5["S02E05 reminders (5)"] --> L5["Week 2, Lecture 5: Agent reliability"]
-    E6["S03E01 reminders (1)"] --> L6["Week 3, Lecture 1: Product engineering"]
+    E6["S03E01 reminders (2)"] --> L6["Week 3, Lecture 1: Product engineering"]
     style E5 fill:#d44,stroke:#d44,color:#fff
 ```
 
@@ -125,3 +125,4 @@ Lecture README: [Week 3, Lecture 1](../Week3_Lecture_1_Product_Engineering/READM
 | File | Name | What to review | Keywords | Note |
 |---|---|---|---|---|
 | [2026-12-09-put-the-user-can-question-on-every-ticket-s03e01-note-06.md](2026-12-09-put-the-user-can-question-on-every-ticket-s03e01-note-06.md) | Put the user-can question on every ticket | Add the two outcome lines to five real tickets, set check dates, and see what they showed | outcome, ticket, definition of done, check date | 06 |
+| [2026-12-09-read-the-product-engineer-books-s03e01-note-11.md](2026-12-09-read-the-product-engineer-books-s03e01-note-11.md) | Read the product engineer books | Start with Getting Real and make one change after each book | books, Getting Real, Mom Test, Shape Up, Empowered | 11 |

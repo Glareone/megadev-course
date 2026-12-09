@@ -2,7 +2,7 @@
 
 > A software factory moves me away from writing and reading code, but I become a product engineer only when I also own whether the thing should exist and whether the user can now do the job.
 
-Related: [Lecture 5: 02 Merge review](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md) · [Lecture 5: 05 Agents maintain the tools, I review](../Lecture_5_Workflows_not_tool_sets/05_Agents_Maintain_The_Tools_I_Review.md) · [Week 3, Lecture 1 README](README.md) · [02 Connect the data](02_Connecting_Agent_To_The_Data.md) · [03 Act, ask or advise](03_Risks_Of_Delegating_Work_to_Agent.md) · [04 PR quality starts in the ticket](04_PR_Quality_Starts_In_The_Ticket.md) · [06 A ticket is done when the user can do it](06_Done_Means_The_User_Can.md)
+Related: [Lecture 5: 02 Merge review](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md) · [Lecture 5: 05 Agents maintain the tools, I review](../Lecture_5_Workflows_not_tool_sets/05_Agents_Maintain_The_Tools_I_Review.md) · [Week 3, Lecture 1 README](README.md) · [02 Connect the data](02_Connecting_Agent_To_The_Data.md) · [03 Act, ask or advise](03_Risks_Of_Delegating_Work_to_Agent.md) · [04 PR quality starts in the ticket](04_PR_Quality_Starts_In_The_Ticket.md) · [06 A ticket is done when the user can do it](06_Done_Means_The_User_Can.md) · [09 Product engineer vs product manager](09_Product_Engineer_vs_Product_Manager.md) · [10 Mind map and explain it back](10_Mind_Map_And_Explain_It_Back.md) · [11 Books](11_Books_For_Product_Engineers.md)
 
 Source: the S03E01 written lesson, the transcript of Kent's talk that opens the week, and the pages in Sources. Checked 2026-12-09.
 

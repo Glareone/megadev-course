@@ -1,8 +1,8 @@
-# 4. PR quality starts in the ticket, because reviewers check only the intent they are given
+# 4. PR quality starts in the ticket
 
 > I write testable acceptance criteria in the ticket, hand the same text to both reviewers, show evidence per criterion in a small PR, and keep for myself the question of whether the ticket was right.
 
-Related: [01 Factory and ownership](01_A_Factory_Raises_The_Level_I_Work_At_Owning_The_Outcome_Is_A_Separate_Step.md) · [03 Act, ask or advise](03_Risks_Of_Delegating_Work_to_Agent.md) · [Lecture 5: 02 Before the merge](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md) · [Lecture 5: 02, the way back](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md#7-the-other-side-of-the-button-the-way-back) · [05 What others recommend](05_Small_Changes_Short_Concrete_Comments_And_A_Real_Human_Gate_Are_What_Others_Recommend_For_Change_Quality.md)
+Related: [01 Factory and ownership](01_Coder_Engineer_Product_Engineer.md) · [03 Act, ask or advise](03_Risks_Of_Delegating_Work_to_Agent.md) · [Lecture 5: 02 Before the merge](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md) · [Lecture 5: 02, the way back](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md#7-the-other-side-of-the-button-the-way-back) · [05 What others recommend](05_Change_Quality_Recommendations.md) · [06 A ticket is done when the user can do it](06_Done_Means_The_User_Can.md)
 
 Source: my own review setup (CodeRabbit, plus Claude Code on a Haiku model with the Superpowers review skill), Kent's talk, and the pages in Sources. Checked 2026-12-09.
 

@@ -1,5 +1,7 @@
 # 3. Lifecycle hooks
 
+Related: [W3L1 07 Subscriptions](../Week3_Lecture_1_Product_Engineering/07_Grokbot_Subscriptions_Primitive.md)
+
 > Hooks attach **our own logic** to nearly every step of the agent's loop. Instructions in AGENTS.md are *requests* the model may ignore. A hook is **deterministic**: it always runs.
 > AI can write hooks for us, but we still need to know what is possible and when the default setup is enough.
 

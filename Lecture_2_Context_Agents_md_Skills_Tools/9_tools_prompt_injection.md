@@ -1,6 +1,6 @@
 # 9. Tools and prompt injection
 
-Related: [W3L1 02 Connect the agent to the data](../Week3_Lecture_1_Product_Engineering/02_Connect_The_Agent_To_The_Data_And_Let_It_Fetch_What_Each_Step_Needs.md)
+Related: [W3L1 02 Connect the agent to the data](../Week3_Lecture_1_Product_Engineering/02_Connecting_Agent_To_The_Data.md)
 
 > **Warning (lecture):** models can make mistakes or be tricked into **extracting data from one tool and exposing it through another**. This is related to **prompt injection**, which remains an **open problem**. All models are still vulnerable, as Pliny the Liberator shows on his profile ([@elder_plinius](https://x.com/elder_plinius); the page did not load for us, so we have not read it).
 

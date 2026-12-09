@@ -1,8 +1,8 @@
-# 2. Connect the agent to the data and let it fetch what each step needs
+# 2. Connecting the agent to the data: access to much, context for one step
 
 > I give the agent access to past, present, user and business data, let it load on demand, and limit what it can change or send out.
 
-Related: [01 Factory and ownership](01_A_Factory_Raises_The_Level_I_Work_At_Owning_The_Outcome_Is_A_Separate_Step.md) · [03 Act, ask or advise](03_Risks_Of_Delegating_Work_to_Agent.md) · [W2L5 15 Findings from production data](../Week2_Lecture_5_Agent_Reliability/15_An_LLM_Reads_Aggregates_And_Sampled_Traces_To_Propose_Findings_But_Code_Computes_The_Numbers_And_Every_Finding_Must_Pass_A_Check_Before_It_Becomes_A_Change.md) · [Lecture 2: 9 Tools and prompt injection](../Lecture_2_Context_Agents_md_Skills_Tools/9_tools_prompt_injection.md)
+Related: [01 Factory and ownership](01_Coder_Engineer_Product_Engineer.md) · [03 Act, ask or advise](03_Risks_Of_Delegating_Work_to_Agent.md) · [W2L5 15 Findings from production data](../Week2_Lecture_5_Agent_Reliability/15_An_LLM_Reads_Aggregates_And_Sampled_Traces_To_Propose_Findings_But_Code_Computes_The_Numbers_And_Every_Finding_Must_Pass_A_Check_Before_It_Becomes_A_Change.md) · [Lecture 2: 9 Tools and prompt injection](../Lecture_2_Context_Agents_md_Skills_Tools/9_tools_prompt_injection.md) · [07 Subscriptions](07_Grokbot_Subscriptions_Primitive.md) · [W2L5 05 Guardrails by intervention point](../Week2_Lecture_5_Agent_Reliability/05_Guardrails_Sit_At_Intervention_Points_Tool_Arguments_And_Egress_Matter_More_Than_Scanning_Output.md)
 
 Source: the S03E01 written lesson, Kent's talk, and the pages in Sources. Checked 2026-12-09.
 

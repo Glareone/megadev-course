@@ -13,11 +13,16 @@ Started: 2026-12-07. Folder: `Week3_Lecture_1_Product_Engineering/`. Sources: th
 - **03 Act, ask or advise** (2026-12-09) — three autonomy levels from my AI workbook, a factor diagram, enforcement layers. Claude Code permissions and memory docs (read in part) and OWASP LLM06 read. A `Related:` line added to Lecture 2 note 9.
 - **04 PR quality starts in the ticket** (2026-12-09) — my CodeRabbit and Superpowers setup, what each reviewer reads, ticket criteria, evidence per criterion, PR size. CodeRabbit, Superpowers and Google pages read. Atlassian's acceptance-criteria page could not be read.
 - **05 What others recommend for change quality** (2026-12-09) — Google, DORA, Bacchelli and Bird, three 2026 papers, one 2024 industrial case, Faros and GitClear. Abstracts and landing pages only for the papers and vendor reports.
+- **06 A ticket is done when the user can do it** (2026-12-09) — two outcome checks per ticket, with a review reminder in `notes_for_later_use/` under S03E01.
+- **07 Subscriptions** (2026-12-09) — the lesson figure, primitive against adapters, subscriptions against lifecycle hooks, Grok Bot routine triggers. The talk was read as a written summary, not a transcript.
+- **08 Primitive against adapters** (2026-12-09) — the lesson figure, a cost chart, connectors that remain, when to choose which. Fowler (YAGNI), Metz and two Enterprise Integration Patterns pages read (the latter as summaries). Section 3 of 07 shortened to point here.
+- **Consistency pass** (2026-12-09) — shorter file names and headings for the Week 3 notes, two-way links with earlier lectures where topics overlap, a new overview diagram, topic rows in the root README, a state diagram in 06 and fuller diagrams in 07 and 08.
+- **Diagrams redrawn in 01 to 05** (2026-12-09) — more detail, including a quadrant chart for the two axes. Not re-rendered after the redraw.
 - **Concept diagrams added to 01 to 04** (2026-12-09) — why and how loops, just-in-time retrieval sequence, enforcement layers, what each reviewer reads.
 
 ### Gaps
 
-- Not covered yet: Review and Recommend, primitives against adapters, ownership, leverage foundations, contain.
+- Not covered yet: Review and Recommend, ownership, leverage foundations, contain.
 - DORA 2025 on AI as an amplifier: search summaries only, not used in a note.
 - The Anthropic study page was read in part.
 - The example permission rules in 03 were not run. Harnesses other than Claude Code not checked.

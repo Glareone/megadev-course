@@ -1,8 +1,8 @@
-# 5. Small changes, short concrete comments and a real human gate are what others recommend for change quality
+# 5. Change quality: what others recommend
 
 > Across the sources I read, the recurring advice is to keep changes small, fix quality while the code is written, make review comments short and actionable, and not to count agent review as human oversight.
 
-Related: [04 PR quality starts in the ticket](04_PR_Quality_Starts_In_The_Ticket_Because_Reviewers_Check_Only_The_Intent_They_Are_Given.md) · [03 Risks of delegating](03_Risks_Of_Delegating_Work_to_Agent.md) · [Lecture 5: 02 Before the merge](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md)
+Related: [04 PR quality starts in the ticket](04_PR_Quality_Starts_In_The_Ticket.md) · [03 Risks of delegating](03_Risks_Of_Delegating_Work_to_Agent.md) · [Lecture 5: 02 Before the merge](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md) · [06 A ticket is done when the user can do it](06_Done_Means_The_User_Can.md)
 
 Source: the pages in Sources, read through a fetch agent. Checked 2026-12-09.
 

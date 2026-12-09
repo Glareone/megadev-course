@@ -1,8 +1,8 @@
-# 3. Risks of delegating work to an agent: it acts, asks or only advises, and code enforces the level
+# 3. Risks of delegating work to an agent: act, ask or advise
 
 > I sort agent work into three levels by risk, write the levels down for the agent, and enforce the dangerous ones with permissions and credentials, because a written rule only guides.
 
-Related: [01 Factory and ownership](01_A_Factory_Raises_The_Level_I_Work_At_Owning_The_Outcome_Is_A_Separate_Step.md) · [02 Connect the data](02_Connect_The_Agent_To_The_Data_And_Let_It_Fetch_What_Each_Step_Needs.md) · [W2L1 14 Tool approval](../Week2_Lecture_1_Agent_Primitives/14_Tool_Approval_Durable_Waits.md) · [W2L5 10 Four code checks](../Week2_Lecture_5_Agent_Reliability/10_Every_Tool_Call_Passes_Four_Code_Checks_Shape_Value_State_And_Approval_Because_A_Model_Schema_Does_Not_Enforce_Ranges.md) · [Lecture 5: 10 Fleet lab threat model](../Lecture_5_Workflows_not_tool_sets/10_Fleet_Lab_Threat_Model.md) · [04 PR quality starts in the ticket](04_PR_Quality_Starts_In_The_Ticket_Because_Reviewers_Check_Only_The_Intent_They_Are_Given.md) · [05 What others recommend](05_Small_Changes_Short_Concrete_Comments_And_A_Real_Human_Gate_Are_What_Others_Recommend_For_Change_Quality.md)
+Related: [01 Factory and ownership](01_Coder_Engineer_Product_Engineer.md) · [02 Connect the data](02_Connecting_Agent_To_The_Data.md) · [W2L1 14 Tool approval](../Week2_Lecture_1_Agent_Primitives/14_Tool_Approval_Durable_Waits.md) · [W2L5 10 Four code checks](../Week2_Lecture_5_Agent_Reliability/10_Every_Tool_Call_Passes_Four_Code_Checks_Shape_Value_State_And_Approval_Because_A_Model_Schema_Does_Not_Enforce_Ranges.md) · [Lecture 5: 10 Fleet lab threat model](../Lecture_5_Workflows_not_tool_sets/10_Fleet_Lab_Threat_Model.md) · [04 PR quality starts in the ticket](04_PR_Quality_Starts_In_The_Ticket.md) · [05 What others recommend](05_Change_Quality_Recommendations.md) · [W2L5 05 Guardrails by intervention point](../Week2_Lecture_5_Agent_Reliability/05_Guardrails_Sit_At_Intervention_Points_Tool_Arguments_And_Egress_Matter_More_Than_Scanning_Output.md)
 
 Source: my own agent setup (a risk section in my AI workbook), Kent's talk, and the pages in Sources. Checked 2026-12-09.
 
@@ -100,7 +100,7 @@ It is the same as production access for a new engineer: the onboarding page says
 ## Cautions
 
 - A level can be wrong in both directions. Too many approvals get clicked through.
-- Reading is not harmless: see the lethal trifecta in [02](02_Connect_The_Agent_To_The_Data_And_Let_It_Fetch_What_Each_Step_Needs.md).
+- Reading is not harmless: see the lethal trifecta in [02](02_Connecting_Agent_To_The_Data.md).
 - Permission behavior differs between harnesses and versions. I checked Claude Code only.
 
 ## Summary

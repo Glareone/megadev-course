@@ -7,27 +7,45 @@ Source: the S03E01 written lesson and the transcript of Kent's talk that opens t
 ## What this lecture covered
 
 ```mermaid
-flowchart LR
-    S["Shift: output to outcome"] --> W["Ownership"]
-    W --> J["Judgment"]
-    J --> T["Systems thinking:<br/>primitives"]
-    T --> L["Leverage:<br/>telemetry, feedback, environment"]
-    S --> N01["01 Factory and ownership"]
-    L --> N02["02 Connect the data"]
-    N01 --> N03["03 Act, ask or advise"]
-    N02 --> N03
-    L --> N04["04 PR quality and the ticket"]
-    N03 --> N04
-    N04 --> N05["05 What others recommend"]
+flowchart TB
+    S["The shift: from output to outcome"] --> N01["01 Coder, engineer,<br/>product engineer"]
+    subgraph D["Delegating safely"]
+        direction LR
+        N02["02 Connect the data"] --> N03["03 Act, ask or advise"]
+    end
+    subgraph Q["Quality of changes"]
+        direction LR
+        N04["04 Start in the ticket"] --> N05["05 What others recommend"] --> N06["06 Done means the user can"]
+    end
+    subgraph P["Building blocks"]
+        direction LR
+        N07["07 Subscriptions"] --> N08["08 Primitive vs adapters"]
+    end
+    N01 --> D
+    N01 --> Q
+    N01 --> P
+    N06 -.->|"time trigger for the check date"| N07
     style N01 fill:#d44,stroke:#d44,color:#fff
+    style N06 fill:#2a7,stroke:#2a7,color:#fff
 ```
 
 ## Notes
 
 | File | Name | What it covers | Keywords |
 |---|---|---|---|
-| [01](01_A_Factory_Raises_The_Level_I_Work_At_Owning_The_Outcome_Is_A_Separate_Step.md) | A factory raises the level I work at, owning the outcome is a separate step | Coder to engineer to product engineer, the two axes of "moving up", what industry sources delegate and keep | product engineer, software factory, dark factory, delegation, abstraction, harness |
-| [02](02_Connect_The_Agent_To_The_Data_And_Let_It_Fetch_What_Each_Step_Needs.md) | Connect the agent to the data and let it fetch what each step needs | Four moments of data, access against context, the lethal trifecta | connections, context, just-in-time, telemetry, production data, lethal trifecta |
-| [03](03_Risks_Of_Delegating_Work_to_Agent.md) | Risks of delegating work to an agent: it acts, asks or only advises, and code enforces the level | Three autonomy levels, the factors that set them, what actually blocks an action | risk, autonomy levels, approval, permissions, hooks, sandbox, credentials |
-| [04](04_PR_Quality_Starts_In_The_Ticket_Because_Reviewers_Check_Only_The_Intent_They_Are_Given.md) | PR quality starts in the ticket, because reviewers check only the intent they are given | Ticket criteria, what each reviewer reads, evidence per criterion, PR size | pull request, code review, CodeRabbit, Superpowers, Haiku, Jira, acceptance criteria |
-| [05](05_Small_Changes_Short_Concrete_Comments_And_A_Real_Human_Gate_Are_What_Others_Recommend_For_Change_Quality.md) | Small changes, short concrete comments and a real human gate are what others recommend for change quality | Review guidance, studies of AI review, vendor measurements, a loop to measure my own | code quality, small batches, DORA, review comments, churn, human gate |
+| [01](01_Coder_Engineer_Product_Engineer.md) | Coder, engineer, product engineer: a factory raises the level, owning the outcome is my step | Coder to engineer to product engineer, the two axes of "moving up", what industry sources delegate and keep | product engineer, software factory, dark factory, delegation, abstraction, harness |
+| [02](02_Connecting_Agent_To_The_Data.md) | Connecting the agent to the data: access to much, context for one step | Four moments of data, access against context, the lethal trifecta | connections, context, just-in-time, telemetry, production data, lethal trifecta |
+| [03](03_Risks_Of_Delegating_Work_to_Agent.md) | Risks of delegating work to an agent: act, ask or advise | Three autonomy levels, the factors that set them, what actually blocks an action | risk, autonomy levels, approval, permissions, hooks, sandbox, credentials |
+| [04](04_PR_Quality_Starts_In_The_Ticket.md) | PR quality starts in the ticket | Ticket criteria, what each reviewer reads, evidence per criterion, PR size | pull request, code review, CodeRabbit, Superpowers, Haiku, Jira, acceptance criteria |
+| [05](05_Change_Quality_Recommendations.md) | Change quality: what others recommend | Review guidance, studies of AI review, vendor measurements, a loop to measure my own | code quality, small batches, DORA, review comments, churn, human gate |
+| [06](06_Done_Means_The_User_Can.md) | Done means the user can do what they need | Two checks per ticket, merged against verified against done, tickets without an end user | outcome, definition of done, ticket, user can, check date |
+| [07](07_Grokbot_Subscriptions_Primitive.md) | Grok Bot Subscriptions primitive | The Grok Bot idea, primitive against adapters, subscriptions against hooks, what is documented | subscriptions, triggers, wake, events, routines, hooks, primitive, Grok Bot |
+| [08](08_Primitive_vs_Adapters.md) | Primitive against adapters: build the general block on evidence | Cost over time, why connectors remain, when generalizing is premature | primitive, adapters, gateway, publish-subscribe, YAGNI, wrong abstraction |
+
+## Related review reminders
+
+All reminders for this episode. The index by episode is [notes_for_later_use/README.md](../notes_for_later_use/README.md).
+
+| File | What to review | Note |
+|---|---|---|
+| [2026-12-09-put-the-user-can-question-on-every-ticket-s03e01-note-06.md](../notes_for_later_use/2026-12-09-put-the-user-can-question-on-every-ticket-s03e01-note-06.md) | Add the two outcome lines to real tickets and check them after release | 06 |

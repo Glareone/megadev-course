@@ -5,7 +5,24 @@ Related: [13 Hooks in practice](13_hooks_in_practice.md) · [W3L1 07 Subscriptio
 > Hooks attach **our own logic** to nearly every step of the agent's loop. Instructions in AGENTS.md are *requests* the model may ignore. A hook is **deterministic**: it always runs.
 > AI can write hooks for us, but we still need to know what is possible and when the default setup is enough.
 
-See also: [W2L3 13 MCP events and lifecycle hooks](../Week2_Lecture_3_MCP_MCP+Resources_Skills/13_MCP_Events_And_Lifecycle_Hooks.md), where external MCP events enter before the loop and hooks stay the control points.
+## Scope
+
+**Problem here:** which points of the loop I can control, and when a hook is the right tool.
+
+```mermaid
+flowchart LR
+    subgraph IN["Discussed here"]
+        i1["Events and handlers"] ~~~ i2["What to build, and when"]
+    end
+    subgraph OUT["Out of scope, see links"]
+        o1["Hooks in practice"] ~~~ o2["Hooks in other harnesses"] ~~~ o3["External events"] ~~~ o4["Waking the agent"] ~~~ o5["Risk and permissions"]
+    end
+    IN -.-> OUT
+    style IN fill:none,stroke:#2a7
+    style OUT fill:none,stroke:#888,stroke-dasharray:4
+```
+
+Out of scope here: [Hooks in practice](13_hooks_in_practice.md) · [Hooks in other harnesses](../Week2_Lecture_1_Agent_Primitives/20_Loop_Hooks_Declared.md) · [External events](../Week2_Lecture_3_MCP_MCP+Resources_Skills/13_MCP_Events_And_Lifecycle_Hooks.md) · [Waking the agent](../Week3_Lecture_1_Product_Engineering/07_Grokbot_Subscriptions_Primitive.md) · [Risk and permissions](../Week3_Lecture_1_Product_Engineering/03_Risks_Of_Delegating_Work_to_Agent.md).
 
 ## Where hooks sit in the harness
 
@@ -75,22 +92,11 @@ Matching hooks run **in parallel**. A `matcher` narrows when one fires (e.g. `"B
 Example: block destructive commands (`.claude/settings.json`):
 
 ```json
-{
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "if": "Bash(rm *)",
-            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh"
-          }
-        ]
-      }
-    ]
-  }
-}
+{ "hooks": { "PreToolUse": [ { "matcher": "Bash", "hooks": [ {
+  "type": "command",
+  "if": "Bash(rm *)",
+  "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh"
+} ] } ] } }
 ```
 
 The script reads JSON on stdin and either exits `0` or exits `2` with a reason on stderr.

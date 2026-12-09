@@ -2,13 +2,30 @@
 
 > The procedure is a skill and the limits are an agent file: the reviewer gets the diff and the intent, returns findings with evidence, and the loop stops after three rounds.
 
-Related: [02 Before the merge](02_Merge_Review_Second_Pair_Of_Eyes.md) · [12 The way back](12_The_Way_Back_After_The_Merge.md) · [01 Skill or agent for exploring](01_Skill_Or_Agent_For_Explore_Loops.md)
+Related: [02 Before the merge](02_Merge_Review_Second_Pair_Of_Eyes.md) · [12 The way back](12_The_Way_Back_After_The_Merge.md) · [01 Skill or agent for exploring](01_Skill_Or_Agent_For_Explore_Loops.md) · [13 Sol-loop history](13_How_The_Sol_Loop_Got_Here.md)
 
 Source: S01E05 transcript (the sol-loop), and the pages in Sources. Checked 2026-11-09.
 
 ## 1. The problem
 
 [Note 02](02_Merge_Review_Second_Pair_Of_Eyes.md) places a second reviewer before the PR. This note says how to build it, and how its loop ends.
+
+## Scope
+
+```mermaid
+flowchart LR
+    subgraph IN["Discussed here"]
+        i1["Reviewer agent design"] ~~~ i2["Revision loop"] ~~~ i3["Reconciling with PR bots"]
+    end
+    subgraph OUT["Out of scope, see links"]
+        o1["Does it help, which tier"] ~~~ o2["Sol-loop history"] ~~~ o3["Skill or agent"] ~~~ o4["What an agent may do"]
+    end
+    IN -.-> OUT
+    style IN fill:none,stroke:#2a7
+    style OUT fill:none,stroke:#888,stroke-dasharray:4
+```
+
+Out of scope here: [Does it help, which tier](02_Merge_Review_Second_Pair_Of_Eyes.md) · [Sol-loop history](13_How_The_Sol_Loop_Got_Here.md) · [Skill or agent](01_Skill_Or_Agent_For_Explore_Loops.md) · [What an agent may do](../Week3_Lecture_1_Product_Engineering/03_Risks_Of_Delegating_Work_to_Agent.md).
 
 ## 2. Designing the reviewer agent
 
@@ -64,40 +81,9 @@ flowchart TD
 - **The author may push back.** A finding is a claim to check, not an order. Each pushback is one line with a reason.
 - **The loop lives in the parent.** The author agent calls the reviewer each round, as the sol-loop does. Only the reviewer runs isolated.
 
-### How the sol-loop got here: seven edits
-
-Why a second family at all: the lecturer found that one model family "might not be my favorite for writing code, but they were incredibly thorough for reviewing it". So he writes with his preferred model and brings the other in before the PR. The skill began as three sentences and changed seven times, each time because he watched the agent do something he did not want.
-
-![The lecturer's slide: sol-loop as three sentences, a model name and one CLI call](img/sol-loop-first-version-slide.png)
-
-The first slide holds the whole skill: "Use gpt-5.6-sol to review your work. Keep asking for feedback and addressing it until you have code that both you and Sol agree on. You can call Sol using the Codex CLI: `codex -p (prompt)`". One instruction, one stop condition ("both agree"), one example call.
-
-![The lecturer's later slide: the same skill with a loop limit, a pull request step and a babysit step added](img/sol-loop-second-version-slide.png)
-
-The later slide has five paragraphs: review until "both you and Sol agree on" the code, "Stop after 3 loops if you can't agree. Push back on nits and don't let these reviews bloat your scope.", how to call Sol, "When you both agree, file a pull request with your changes.", "Babysit the PR until all automated reviewers and CI are green."
-
-| Edit | What he saw | The line he changed or added | Type of fix |
-|---|---|---|---|
-| v1 | Nothing yet | The three sentences above | Starting idea |
-| v2 | The agent stops once both agree | "When you both agree, file a pull request with your changes" | **Goal moved to the real finish line** |
-| v3 | PR reviewers catch what the agents missed | "Babysit the PR until all automated reviewers and CI are green" | **Finish line moved again** |
-| v4 | Loops run long, scope creeps | "Stop after three loops if you can't agree. Push back on nits" | **A limit and a stance** |
-| v5 | A subagent calling the CLI reads the whole CLI history and bloats context and bill | The model made available as a subagent inside the harness (see [Lecture 4: 06](../Lecture_4_Harness/06_Self_Management_Pi_Herdr.md)) | **Capability change** |
-| v6 | Claude cannot start a subagent on a model outside its list | A custom, hard-coded subagent, the "sol agent". The skill says: call Sol with the custom agent through the subagent tool | **A capability moved from text into an agent** ([01](01_Skill_Or_Agent_For_Explore_Loops.md)) |
-| v7 | A better tool appeared in the harness | "Use the delegate tool", with the tool descriptions fixed in the open source project | **New tool, and fixing the tool** |
-
-**Important:**
-- **Every edit answers something he observed.** He audits what agents do and writes the fix as a sentence.
-- **The finish line moved three times** (agree, then PR, then green PR). A skill's end condition is the first thing to check.
-- **Limits go in the text as numbers.** "Three loops" is something the agent can follow.
-- **Cost showed up as a side effect** (a subagent reading a long history). Look at the bill, not only the result.
-- **Open source helped:** "if you rely on open source tools, you can fix these things when they break."
-
-**Not important:** which two model families, which GUI, the cursor mark on the slides. The pattern fits any pair.
-
 ### After the PR: reconciling the reviewer with the bots
 
-The lecturer's later version keeps going after the PR is filed: "Babysit the PR until all automated reviewers and CI are green" ([the seven edits](#how-the-sol-loop-got-here-seven-edits)). Two reviewers now judge one change, and the author has to reach one decision.
+The lecturer's later version keeps going after the PR is filed: "Babysit the PR until all automated reviewers and CI are green" ([the seven edits](13_How_The_Sol_Loop_Got_Here.md#2-how-the-sol-loop-got-here-seven-edits)). Two reviewers now judge one change, and the author has to reach one decision.
 
 ```mermaid
 flowchart TD
@@ -119,7 +105,7 @@ flowchart TD
 | A bot asks for a change that undoes another finding | The intent decides. Record the reason in the PR |
 | A nit | Push back in one line. This is how the loop stays small |
 
-**Two guards, because this loop has no natural end:** a round limit (the slide caps the sol-loop at three, and the same cap fits here) and a fresh helper for each round, so the bot comments do not fill the author's thread ([the seven edits](#how-the-sol-loop-got-here-seven-edits): the lecturer's reports of scope creep and context bloat).
+**Two guards, because this loop has no natural end:** a round limit (the slide caps the sol-loop at three, and the same cap fits here) and a fresh helper for each round, so the bot comments do not fill the author's thread ([the seven edits](13_How_The_Sol_Loop_Got_Here.md#2-how-the-sol-loop-got-here-seven-edits): the lecturer's reports of scope creep and context bloat).
 
 ## My take
 
@@ -134,15 +120,10 @@ Clean context, read-only tools, capped findings, a round limit, and the author m
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
 | 1 | Running the reviewer before the PR saves the team's time | **Lecture-specific** | The lecturer's stated reason for the sol-loop | 2026-11-09 |
-| 2 | Stop after three rounds | **Lecture-specific** | The lecturer's rule, added after scope creep. See [the seven edits](#how-the-sol-loop-got-here-seven-edits) | 2026-11-09 |
+| 2 | Stop after three rounds | **Lecture-specific** | The lecturer's rule, added after scope creep. See [the seven edits](13_How_The_Sol_Loop_Got_Here.md#2-how-the-sol-loop-got-here-seven-edits) | 2026-11-09 |
 | 3 | The reviewer should be read-only with a clean context | **My interpretation** | Design reasoning from independence and from [Lecture 2: 12](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) (a fresh subagent sees only what I give it) | 2026-11-09 |
-| 4 | A later round with the bots needs its own round limit and a fresh helper | **My interpretation** | The lecturer's slide caps only the agreement loop and has no limit on the babysit step ([the seven edits](#how-the-sol-loop-got-here-seven-edits)). The guard is my design reasoning | 2026-11-09 |
-| 5 | The reviewer model is `gpt-5.6-sol` | **Agrees (search summary)** | Listed as the flagship of OpenAI's GPT-5.6 family (with Terra and Luna), released July 2026: [OpenRouter](https://openrouter.ai/models/openai/gpt-5.6-sol), [Box model card](https://developer.box.com/guides/box-ai/ai-models/openai-gpt-5-6-sol-model-card). OpenAI's own page not read. The transcript's "Soul" is "Sol" | 2026-11-09 |
-| 6 | `codex -p (prompt)` calls the model with a prompt | **Unverified** | Third-party Codex CLI references describe `-p` as `--profile`, and OpenAI's docs describe `codex exec` for non-interactive runs ([docs](https://developers.openai.com/codex/noninteractive), via search). Check `codex --help` before presenting | 2026-11-09 |
-| 7 | T3 Code has a delegate tool and a new-thread tool | **Unverified** | Not found in a search. [T3 Code README](https://github.com/pingdotgg/t3code) not read for tools. Verify before presenting | 2026-11-09 |
-| 8 | The later slide caps only the agreement loop. The babysit step has no limit on it | **My reading of the slide** | `img/sol-loop-second-version-slide.png`. The text may continue below the cut | 2026-11-09 |
-| 9 | The writing model "Fable Five" and the PR reviewers "Macroscope", "Code Rabbit", "Greptile" | **Unverified** | Names as spoken in the transcript. Code Rabbit and Greptile are PR review products. Not checked individually | 2026-11-09 |
-| 10 | A harness can run a custom subagent on a chosen model | **Agrees (search summary)** | [Claude Code subagents](https://code.claude.com/docs/en/subagents): `.claude/agents/` files with a `model` field | 2026-11-09 |
+| 4 | A later round with the bots needs its own round limit and a fresh helper | **My interpretation** | The lecturer's slide caps only the agreement loop and has no limit on the babysit step ([the seven edits](13_How_The_Sol_Loop_Got_Here.md#2-how-the-sol-loop-got-here-seven-edits)). The guard is my design reasoning | 2026-11-09 |
+| 5 | A harness can run a custom subagent on a chosen model | **Agrees (search summary)** | [Claude Code subagents](https://code.claude.com/docs/en/subagents): `.claude/agents/` files with a `model` field | 2026-11-09 |
 
 ## Sources
 

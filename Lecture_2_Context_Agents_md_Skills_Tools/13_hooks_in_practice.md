@@ -6,6 +6,25 @@ Related: [3 Lifecycle hooks](3_lifecycle_hooks.md)
 
 The events, handler types and cautions are in [note 3](3_lifecycle_hooks.md).
 
+## Scope
+
+**Problem here:** what hooks do for me once they run: a self-improving loop and several agents.
+
+```mermaid
+flowchart LR
+    subgraph IN["Discussed here"]
+        i1["Self-improving loop"] ~~~ i2["Hooks across agents"] ~~~ i3["Agent writes the hook"]
+    end
+    subgraph OUT["Out of scope, see links"]
+        o1["Events and handlers"] ~~~ o2["Fleet coordination"] ~~~ o3["Harness changes on events"] ~~~ o4["Measuring a change"]
+    end
+    IN -.-> OUT
+    style IN fill:none,stroke:#2a7
+    style OUT fill:none,stroke:#888,stroke-dasharray:4
+```
+
+Out of scope here: [Events and handlers](3_lifecycle_hooks.md) · [Fleet coordination](../Lecture_4_Harness/07_Multi_Agent_Coordination.md) · [Harness changes on events](../Week2_Lecture_3_MCP_MCP+Resources_Skills/12_Self_Evolution_Of_Harness_On_Event.md) · [Measuring a change](../Week2_Lecture_1_Agent_Primitives/16_Evals_For_Agent_Changes.md).
+
 ## Hooks in real life: the self-improving loop
 
 ![Self-improving loop](img/self-improving-loop.png)

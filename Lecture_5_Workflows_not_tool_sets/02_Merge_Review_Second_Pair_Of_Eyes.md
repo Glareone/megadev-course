@@ -2,7 +2,7 @@
 
 > A PR bot such as CodeRabbit helps but guarantees nothing. A separate reviewer agent, on a fast and cheap model, with a clean context and a narrow brief, adds an independent check before the PR is filed and a bounded revise-and-recheck loop after it. It is a filter that makes my review easier, not a replacement for tests, bots, a human or a way back.
 
-Related: [11 Reviewer agent and revision loop](11_Reviewer_Agent_And_Revision_Loop.md) · [12 The way back](12_The_Way_Back_After_The_Merge.md) · [01 Skill or agent for exploring](01_Skill_Or_Agent_For_Explore_Loops.md) · [03 The gap](03_The_Gap_Build_Speed_Vs_Keeping_Up.md) · [08 Skills as building blocks](08_Skills_As_Building_Blocks.md) · [Lecture 4: 08 Model routing and cost](../Lecture_4_Harness/08_Settings_Model_Routing_Cost.md) · [Lecture 4: 17 Cost per task](../Lecture_4_Harness/17_Cost_Per_Task.md) · [Lecture 2: 12 Subagents vs workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [W2L4 02 Worker and judge are two roles](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) · [W2L4 03 Fan-out, fan-in and judgement](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/03_Fan-Out_Fan-In_Judgement.md) · [W3L1 01 A factory raises the level I work at](../Week3_Lecture_1_Product_Engineering/01_Coder_Engineer_Product_Engineer.md) · [W3L1 04 PR quality starts in the ticket](../Week3_Lecture_1_Product_Engineering/04_PR_Quality_Starts_In_The_Ticket.md) · [W3L1 05 Change quality](../Week3_Lecture_1_Product_Engineering/05_Change_Quality_Recommendations.md)
+Related: [11 Reviewer agent and revision loop](11_Reviewer_Agent_And_Revision_Loop.md) · [12 The way back](12_The_Way_Back_After_The_Merge.md) · [01 Skill or agent for exploring](01_Skill_Or_Agent_For_Explore_Loops.md) · [03 The gap](03_The_Gap_Build_Speed_Vs_Keeping_Up.md) · [08 Skills as building blocks](08_Skills_As_Building_Blocks.md) · [Lecture 4: 08 Model routing and cost](../Lecture_4_Harness/08_Settings_Model_Routing_Cost.md) · [Lecture 4: 17 Cost per task](../Lecture_4_Harness/17_Cost_Per_Task.md) · [Lecture 2: 12 Subagents vs workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [W2L4 02 Worker and judge are two roles](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/02_Worker_And_Judge_Are_Two_Roles_With_Two_Models.md) · [W2L4 03 Fan-out, fan-in and judgement](../Week2_Lecture_4_A2A_Multi+Agent+Collaboration/03_Fan-Out_Fan-In_Judgement.md) · [W3L1 01 A factory raises the level I work at](../Week3_Lecture_1_Product_Engineering/01_Coder_Engineer_Product_Engineer.md) · [W3L1 04 PR quality starts in the ticket](../Week3_Lecture_1_Product_Engineering/04_PR_Quality_Starts_In_The_Ticket.md) · [W3L1 05 Change quality](../Week3_Lecture_1_Product_Engineering/05_Change_Quality_Recommendations.md) · [13 Sol-loop history](13_How_The_Sol_Loop_Got_Here.md)
 
 Source: S01E05 transcript (the sol-loop and the merge button with its sketch `img/merge-step-before-and-after-sketch.png`, with the PR reviewers named in the story). Papers, DORA and vendor docs checked on 2026-11-09 as search summaries, see [Fact-check](#fact-check).
 
@@ -10,7 +10,24 @@ Source: S01E05 transcript (the sol-loop and the merge button with its sketch `im
 
 The lecturer reviews with a second model family before he files the PR, then babysits the PR until the automated reviewers and CI are green. His first version stopped too early, and the PR bots still found things his agents missed. So no single check is enough.
 
-Where does a sol-loop-style reviewer fit in the path to the merge button, what should the agent built on it look like, and can a fast, cheap model do the job?
+Where does a sol-loop-style reviewer fit in the path to the merge button, does a second reviewer help, and can a fast, cheap model do the job?
+
+## Scope
+
+```mermaid
+flowchart LR
+    subgraph IN["Discussed here"]
+        i1["Where the reviewer sits"] ~~~ i2["Does a second reviewer help"] ~~~ i3["Which model tier"]
+    end
+    subgraph OUT["Out of scope, see links"]
+        o1["Reviewer design and loop"] ~~~ o2["Sol-loop history"] ~~~ o3["The way back"] ~~~ o4["Ticket and PR quality"] ~~~ o5["What others recommend"]
+    end
+    IN -.-> OUT
+    style IN fill:none,stroke:#2a7
+    style OUT fill:none,stroke:#888,stroke-dasharray:4
+```
+
+Out of scope here: [Reviewer design and loop](11_Reviewer_Agent_And_Revision_Loop.md) · [Sol-loop history](13_How_The_Sol_Loop_Got_Here.md) · [The way back](12_The_Way_Back_After_The_Merge.md) · [Ticket and PR quality](../Week3_Lecture_1_Product_Engineering/04_PR_Quality_Starts_In_The_Ticket.md) · [What others recommend](../Week3_Lecture_1_Product_Engineering/05_Change_Quality_Recommendations.md).
 
 ## 2. Words
 

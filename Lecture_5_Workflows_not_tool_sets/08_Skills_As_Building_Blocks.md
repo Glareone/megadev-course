@@ -65,7 +65,7 @@ flowchart TD
 
 **Important:**
 - **"Markdown is kind of just a program at this point, you can have your program call another program the same way we would back in the Unix terminal days."** Skills form a graph, and the agent is good at calling one thing from another.
-- **Blocks are small and stable. Workflows change more often** ([note 02, the seven edits](11_Reviewer_Agent_And_Revision_Loop.md#how-the-sol-loop-got-here-seven-edits)).
+- **Blocks are small and stable. Workflows change more often** ([note 02, the seven edits](13_How_The_Sol_Loop_Got_Here.md#2-how-the-sol-loop-got-here-seven-edits)).
 - **The block set grows from pain.** The file-upload block exists because agents committed a giant video to the repository to show it in a PR. The lecturer built a tool and a skill so the video shows in the PR and stays out of the repo (the CLI can now attach files itself, see the fact-check).
 
 **Not important:** the exact list of blocks. Mine will differ.

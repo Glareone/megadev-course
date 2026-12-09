@@ -10,6 +10,23 @@ Source: S01E05 transcript and the lecturer's sketch, and the pages in Sources. C
 
 Tests and reviewers lower the chance of a bad merge. They do not remove it. This note is about limiting what gets through.
 
+## Scope
+
+```mermaid
+flowchart LR
+    subgraph IN["Discussed here"]
+        i1["Ways back by change type"] ~~~ i2["Where a merge needs a human"]
+    end
+    subgraph OUT["Out of scope, see links"]
+        o1["Review before the merge"] ~~~ o2["Autonomy by risk"] ~~~ o3["Done after release"]
+    end
+    IN -.-> OUT
+    style IN fill:none,stroke:#2a7
+    style OUT fill:none,stroke:#888,stroke-dasharray:4
+```
+
+Out of scope here: [Review before the merge](02_Merge_Review_Second_Pair_Of_Eyes.md) · [Autonomy by risk](../Week3_Lecture_1_Product_Engineering/03_Risks_Of_Delegating_Work_to_Agent.md) · [Done after release](../Week3_Lecture_1_Product_Engineering/06_Done_Means_The_User_Can.md).
+
 ## 2. The other side of the button: the way back
 
 "Merge button itself is just a button, but there's a lot that goes into the before and after of that button." Notes [02](02_Merge_Review_Second_Pair_Of_Eyes.md) and [11](11_Reviewer_Agent_And_Revision_Loop.md) are the before. The lecturer's sketch adds the after.
@@ -50,7 +67,7 @@ Tests and reviewers lower the chance of a bad merge. They do not remove it. This
 | On-premise product with customer-run upgrades | Hard | Heavy before, careful release gates |
 | Safety-critical or regulated software | No | Human sign-off before. Agents prepare evidence, they do not merge |
 
-His closing rule: "You should adjust your workflows based on how you work and what is and isn't working for you ... and be willing to adjust them as things change" ([the seven edits](11_Reviewer_Agent_And_Revision_Loop.md#how-the-sol-loop-got-here-seven-edits)).
+His closing rule: "You should adjust your workflows based on how you work and what is and isn't working for you ... and be willing to adjust them as things change" ([the seven edits](13_How_The_Sol_Loop_Got_Here.md#2-how-the-sol-loop-got-here-seven-edits)).
 
 ## My take
 

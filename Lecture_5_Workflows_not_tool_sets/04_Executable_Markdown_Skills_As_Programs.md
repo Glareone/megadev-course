@@ -193,7 +193,7 @@ Why each choice:
 - **The cap protects me.** Fifty debt PRs a night is a new gap, in my review queue. The lecturer's "eight or fewer" is the shape: a short list I can read. The cap rises only when merged PRs stay clean.
 - **Where it runs:** on a remote seat, as in [note 06](06_Run_The_Fleet_On_A_Remote_Seat.md), which also says what the docs do not provide (a timer, a cap on jobs in flight).
 - **Tests come first.** An agent refactoring code with no tests has nothing to check against. Areas without tests start with a test-writing item, and a human reads those tests.
-- **A way back for every PR.** Small, single-purpose PRs revert alone ([note 02, section 7](02_Merge_Review_Second_Pair_Of_Eyes.md#7-the-other-side-of-the-button-the-way-back)).
+- **A way back for every PR.** Small, single-purpose PRs revert alone ([note 12](12_The_Way_Back_After_The_Merge.md#2-the-other-side-of-the-button-the-way-back)).
 - **A trend I can see.** Open debt items, PRs merged and PRs reverted tell me whether the fleet shrinks the debt or only moves it. A night that fails must say so, or it is the silent agent from note 03. Keeping the job file itself fit as models change is [note 05](05_Agents_Maintain_The_Tools_I_Review.md).
 
 ### Scaling to several sub-agents
@@ -270,7 +270,7 @@ A Markdown prompt can be the whole workflow: written once, tested once, schedule
 | 2 | A harness can rerun a saved prompt on a schedule | **Agrees** | [Claude Code scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks): `/loop` (session only), desktop tasks, and cloud routines created with `/schedule`. Search summary, page not read in full | 2026-11-09 |
 | 3 | A harness can start delegates on chosen models | **Agrees** | [Claude Code subagents](https://code.claude.com/docs/en/subagents): `model` field takes `sonnet`, `opus`, `haiku` or `inherit`. Search summary. Sources disagree on precedence with the `CLAUDE_CODE_SUBAGENT_MODEL` variable, so check the page | 2026-11-09 |
 | 4 | The lecturer's harness (T3 Code) runs this flow | **Unverified** | The lecturer's setup. [T3 Code](https://github.com/pingdotgg/t3code) exists, MIT, supports Codex, Claude and OpenCode per its README summary. Whether it has scheduling is not checked | 2026-11-09 |
-| 5 | The delegate models "Haiku 5.5" and "Opus 5.5", and the second-family reviewer "6.1 Soul" | **Unverified** | Names as spoken in the transcript. The reviewer is most likely `gpt-5.6-sol` (see [02](02_Merge_Review_Second_Pair_Of_Eyes.md#how-the-sol-loop-got-here-seven-edits)), but the "6.1" is not confirmed. Verify before presenting | 2026-11-09 |
+| 5 | The delegate models "Haiku 5.5" and "Opus 5.5", and the second-family reviewer "6.1 Soul" | **Unverified** | Names as spoken in the transcript. The reviewer is most likely `gpt-5.6-sol` (see [13](13_How_The_Sol_Loop_Got_Here.md#2-how-the-sol-loop-got-here-seven-edits)), but the "6.1" is not confirmed. Verify before presenting | 2026-11-09 |
 | 6 | "800 to 1,000 PRs a day" at his project | **Unverified** | Spoken once in the transcript. Verify before presenting | 2026-11-09 |
 | 7 | The result is not deterministic but useful | **Lecture-specific** | The lecturer's experience | 2026-11-09 |
 | 8 | The five problems (reliability, cost, speed, debugging, maintenance) | **Lecture-specific (opinion)** | Article text. They match common concerns with agent workflows, but no source is given | 2026-11-09 |

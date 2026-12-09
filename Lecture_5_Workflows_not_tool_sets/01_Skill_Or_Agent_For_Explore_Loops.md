@@ -2,7 +2,7 @@
 
 > The industry does not choose skill over agent. It splits the job: the procedure (the loop, the stop rule, the shape of the answer) goes in a skill, and the agent file keeps what a skill cannot enforce (separate context, tool limits, model). My explore agents stay, and the sol-loop idea makes them better.
 
-Related: [08 Skills as building blocks](08_Skills_As_Building_Blocks.md) · [Lecture 2: 12 Subagents vs workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [Lecture 2: 5 Skills](../Lecture_2_Context_Agents_md_Skills_Tools/5_skills.md) · [Lecture 4: 08 Model routing and cost](../Lecture_4_Harness/08_Settings_Model_Routing_Cost.md) · [Lecture 4: 05 Don't overspecify](../Lecture_4_Harness/05_Dont_Overspecify_Work_At_Assistants_Level.md) · [02 Before the merge: a second pair of eyes](02_Merge_Review_Second_Pair_Of_Eyes.md)
+Related: [08 Skills as building blocks](08_Skills_As_Building_Blocks.md) · [Lecture 2: 12 Subagents vs workers](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md) · [Lecture 2: 5 Skills](../Lecture_2_Context_Agents_md_Skills_Tools/5_skills.md) · [Lecture 4: 08 Model routing and cost](../Lecture_4_Harness/08_Settings_Model_Routing_Cost.md) · [Lecture 4: 05 Don't overspecify](../Lecture_4_Harness/05_Dont_Overspecify_Work_At_Assistants_Level.md) · [02 Before the merge: a second pair of eyes](02_Merge_Review_Second_Pair_Of_Eyes.md) · [11 Reviewer agent and revision loop](11_Reviewer_Agent_And_Revision_Loop.md)
 
 Source: S01E05 transcript (the sol-loop skill and the subagent bloat it hit), my existing note [Lecture 2: 12](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md), Claude Code subagent and skill docs and Anthropic engineering posts, all read as search summaries on 2026-11-09. See [Fact-check](#fact-check).
 
@@ -50,7 +50,7 @@ flowchart TD
 | Model | The main one | Can be cheaper |
 | Portable across harnesses | Yes, same format | Harness-specific fields (`tools:` in Claude Code, TOML in Codex) |
 
-**Why exploring is the textbook case for isolation:** it reads a lot to produce a little. Run inline, every file it opens stays in my context. Run isolated, I get one page of findings. That is the reason a built-in read-only Explore agent exists in Claude Code, and the reason the lecturer was unhappy when a subagent read a whole CLI history and bloated his context ([02](02_Merge_Review_Second_Pair_Of_Eyes.md#how-the-sol-loop-got-here-seven-edits)).
+**Why exploring is the textbook case for isolation:** it reads a lot to produce a little. Run inline, every file it opens stays in my context. Run isolated, I get one page of findings. That is the reason a built-in read-only Explore agent exists in Claude Code, and the reason the lecturer was unhappy when a subagent read a whole CLI history and bloated his context ([13](13_How_The_Sol_Loop_Got_Here.md#2-how-the-sol-loop-got-here-seven-edits)).
 
 ## 4. What the vendors and the industry say
 
@@ -66,7 +66,7 @@ flowchart TD
 
 ### The worked case: the lecturer's sol agent
 
-The lecturer ran into this split himself ([02](02_Merge_Review_Second_Pair_Of_Eyes.md#how-the-sol-loop-got-here-seven-edits), edit 6). The skill told Claude to use Sol, but Claude could start only the models on its internal list. In his words: "I ended up making a custom sub-agent that was hardcoded in Claude Code that allowed it", and then he "changed the rule here to say, 'You can call Sol using the custom Sol agent with your sub-agent tool.'"
+The lecturer ran into this split himself ([13](13_How_The_Sol_Loop_Got_Here.md#2-how-the-sol-loop-got-here-seven-edits), edit 6). The skill told Claude to use Sol, but Claude could start only the models on its internal list. In his words: "I ended up making a custom sub-agent that was hardcoded in Claude Code that allowed it", and then he "changed the rule here to say, 'You can call Sol using the custom Sol agent with your sub-agent tool.'"
 
 ```mermaid
 flowchart LR
@@ -93,7 +93,7 @@ flowchart LR
 
 ## 5. Would a loop improve exploring?
 
-Yes, if the loop has the three things the sol-loop learned the hard way ([02](02_Merge_Review_Second_Pair_Of_Eyes.md#how-the-sol-loop-got-here-seven-edits)): a finish line, a stop rule with a number, and a rule about what not to read.
+Yes, if the loop has the three things the sol-loop learned the hard way ([13](13_How_The_Sol_Loop_Got_Here.md#2-how-the-sol-loop-got-here-seven-edits)): a finish line, a stop rule with a number, and a rule about what not to read.
 
 ```mermaid
 flowchart TD
@@ -144,7 +144,7 @@ My choice is C for my own set. The skill holds the loop. Each `explore-*` agent 
 
 ## 7. A skill audit I can run
 
-The sol-loop's edit history ([02](02_Merge_Review_Second_Pair_Of_Eyes.md#how-the-sol-loop-got-here-seven-edits)) turns into questions I can ask of any skill.
+The sol-loop's edit history ([13](13_How_The_Sol_Loop_Got_Here.md#2-how-the-sol-loop-got-here-seven-edits)) turns into questions I can ask of any skill.
 
 | Question | If the answer is "no" |
 |---|---|
@@ -194,7 +194,7 @@ Keep the explore agents for isolation, read-only tools and a cheaper model. Move
 | 6 | Evaluator-optimizer loops need clear success criteria | **Agrees (secondary sources)** | Summaries of [Building effective agents](https://www.anthropic.com/research/building-effective-agents). The original post was not retrieved | 2026-11-09 |
 | 7 | Multiple agents cost several times more tokens than one | **Unverified** | A summary attributes "3 to 10 times" to Anthropic. Not confirmed against Anthropic's own text | 2026-11-09 |
 | 8 | Skill and agent files differ in thread and settings, not format | **Agrees** | My own note [Lecture 2: 12](../Lecture_2_Context_Agents_md_Skills_Tools/12_subagents_vs_workers.md), built from the lecture | 2026-11-09 |
-| 9 | A cross-model reviewer finds more | **Lecture-specific** | The lecturer's observation, see [02](02_Merge_Review_Second_Pair_Of_Eyes.md#how-the-sol-loop-got-here-seven-edits) | 2026-11-09 |
+| 9 | A cross-model reviewer finds more | **Lecture-specific** | The lecturer's observation, see [13](13_How_The_Sol_Loop_Got_Here.md#2-how-the-sol-loop-got-here-seven-edits) | 2026-11-09 |
 | 10 | The lecturer built a custom subagent so Claude could call Sol, and the skill then called it | **Lecture-specific** | S01E05 transcript, the part after the subagent bloat story. Not checked against Claude Code docs beyond the `model` field in [subagents](https://code.claude.com/docs/en/subagents) | 2026-11-09 |
 | 11 | A subagent cannot start another subagent | **Unverified** | Third-party sources only. Verify before presenting | 2026-11-09 |
 

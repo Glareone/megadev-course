@@ -64,7 +64,7 @@ This is your SDLC idea. Evidence for it and against it:
 | For | In one study, strong verifiers gave "limited advantage over weak ones" in some cases (arXiv 2509.17995) |
 | Against | The same paper says weak generators' errors are easier to detect than strong generators' errors. A strong writer's errors are the hard ones |
 | Against | "Stronger models struggle more to recognize when they are wrong" (arXiv 2504.03846), so a strong judge is no cure either |
-| Against | A cheap reviewer misses subtle logic and cross-file effects, so a clean result proves little (my [Lecture 5: 02](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md#6-fast-and-cheap-where-it-fits-and-where-it-does-not)) |
+| Against | A cheap reviewer misses subtle logic and cross-file effects, so a clean result proves little (my [Lecture 5: 02](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md#5-fast-and-cheap-where-it-fits-and-where-it-does-not)) |
 
 **The judge should be the cheapest thing that can see the error.** My ladder: tests, types and linters first (external feedback, which "intrinsic" self-correction lacks, arXiv 2310.01798). Then a cheap model with a narrow checklist. Then a strong model only for risky areas. Then a human. Anthropic names the condition for a separate evaluator: "clear evaluation criteria".
 

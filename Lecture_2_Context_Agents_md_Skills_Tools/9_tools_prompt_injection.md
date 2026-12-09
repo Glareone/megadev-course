@@ -1,5 +1,7 @@
 # 9. Tools and prompt injection
 
+Related: [W3L1 02 Connect the agent to the data](../Week3_Lecture_1_Product_Engineering/02_Connecting_Agent_To_The_Data.md)
+
 > **Warning (lecture):** models can make mistakes or be tricked into **extracting data from one tool and exposing it through another**. This is related to **prompt injection**, which remains an **open problem**. All models are still vulnerable, as Pliny the Liberator shows on his profile ([@elder_plinius](https://x.com/elder_plinius); the page did not load for us, so we have not read it).
 
 Even when we control which tools exist ([8 Tools: native and external](8_tools_native_and_external.md)), we still have to ask what else can fall under OWASP risks and attack vectors. This document explains the mechanics, shows how leakage between tools can happen, and gives a checklist and a safe way to test.
@@ -16,8 +18,7 @@ Even when we control which tools exist ([8 Tools: native and external](8_tools_n
 - **The harness is the enforcement point.** It is the only place between the model and the tool where a check can be enforced, so permissions, validation and approval belong there, not in the prompt.
 - **A script is stronger than a single call.** One generated script can call several tools, loop, and move data between them, with fewer human-visible steps. One injected instruction can drive the whole chain (our reasoning).
 
-**Not important:**
-- The exact tool name and arguments in the picture. They are placeholders.
+**Not important:** the exact tool name and arguments in the picture. They are placeholders.
 
 ## How information leaks from one tool to another
 
@@ -75,7 +76,7 @@ Invariant Labs showed that a malicious comment in a **public repo's issues** cou
 | **Cross-tool chaining** | data from tool A used to build a call to tool B | this document |
 | **Output channels** | data hidden in a comment, commit, URL, email, or a rendered link or image (general knowledge) | this document |
 | **Images and documents** | instructions inside an image, PDF or audio the model reads | [4 Context window](4_context_window.md) |
-| **Agent to agent** | a subagent's report or another agent's message is treated as trusted | [Subagents block, next] |
+| **Agent to agent** | a subagent's report or another agent's message is treated as trusted | [12 Subagents vs workers](12_subagents_vs_workers.md) |
 | **Self-modification** | the agent edits its own hooks, settings or skills under injected instructions | [3 Lifecycle hooks](3_lifecycle_hooks.md) |
 
 ## OWASP: what else could apply
@@ -92,7 +93,7 @@ Source: [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top
 | **LLM07 System Prompt Leakage** | the system prompt and tool list can be extracted through a tool |
 | **LLM10 Unbounded Consumption** | an injected loop that calls tools without limit |
 
-OWASP also published a separate **Top 10 for Agentic Applications** (reported as released in December 2025; we only saw secondary reports, so check the OWASP GenAI Security Project's site). For an agent that uses tools, read both lists.
+OWASP also published a separate **Top 10 for Agentic Applications** ([released 2025-12-09](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/), read as a search summary). For an agent that uses tools, read both lists.
 
 ## Defenses (layered, none is complete)
 
@@ -131,18 +132,13 @@ Aras context: the policy forbids creating or assisting cyberattacks and handling
 
 ## For agents we build for clients
 
-- Threat-model every agent with the trifecta question: *what private data, what untrusted input, what outbound path?*
-- Design so **no single agent holds all three**, or put an approval gate where they meet.
-- Make the harness enforce policy (allow-lists, approvals, egress rules), not the prompt.
-- Test with canaries before each release, and keep audit logs per client.
-- Tell clients plainly that prompt injection is an **open problem**, and describe the mitigations in place.
+- Ask the trifecta question for every agent: *what private data, what untrusted input, what outbound path?* No single agent holds all three without an approval gate.
+- Keep audit logs per client, and say plainly that prompt injection is an **open problem**, with the mitigations in place.
 
 ## Open questions for discussion
 
-- Which of our agents combine private data, untrusted content and an outbound tool today?
-- Where does untrusted text enter our sessions (web fetch, tickets, email, MCP responses)?
-- Which calls must always need approval, and where is that enforced?
-- Do we have canary tests in CI, and who owns them?
+- Which of our agents combine private data, untrusted content (web fetch, tickets, email, MCP responses) and an outbound tool today?
+- Which calls must always need approval, and where is that enforced? Who owns the canary tests in CI?
 
 ## Sources
 

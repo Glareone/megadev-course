@@ -14,8 +14,13 @@ flowchart LR
     RS --> HO["Herdr or Orca"]
     HO --> LAB["Local fleet lab"]
     LAB --> TM["Fleet lab threat model"]
+    TM --> FR["Four risks"]
+    TM --> RG["Run gate"]
     GAP["Gap: build speed vs keeping up"] --> MR["Merge review, second pair of eyes"]
     GAP --> EM
+    MR --> RA["Reviewer agent and loop"]
+    MR --> WB["The way back"]
+    RA --> SL["Sol-loop history"]
     style GAP fill:#d44,stroke:#d44,color:#fff
     style TM fill:#d44,stroke:#d44,color:#fff
 ```
@@ -36,6 +41,9 @@ flowchart LR
 | File | Name | What it covers | Keywords |
 |---|---|---|---|
 | [02_Merge_Review_Second_Pair_Of_Eyes.md](02_Merge_Review_Second_Pair_Of_Eyes.md) | Merge review, a second pair of eyes | A separate reviewer agent on a cheap model with clean context adds an independent check around the PR | reviewer agent, coderabbit, clean context, pr |
+| [11_Reviewer_Agent_And_Revision_Loop.md](11_Reviewer_Agent_And_Revision_Loop.md) | The reviewer agent and the revision loop | Read-only reviewer with a clean context, a fixed checklist, at most three rounds, and reconciling with PR bots | reviewer agent, sol-loop, revision loop, PR bots |
+| [12_The_Way_Back_After_The_Merge.md](12_The_Way_Back_After_The_Merge.md) | The way back after the merge | What undoes each kind of change, and where a merge needs a human | revert, feature flag, staged rollout, rollback, DORA |
+| [13_How_The_Sol_Loop_Got_Here.md](13_How_The_Sol_Loop_Got_Here.md) | How the sol-loop got here | Seven edits to the lecturer's review skill and what each one fixed | sol-loop, skill editing, finish line, round limit |
 | [03_The_Gap_Build_Speed_Vs_Keeping_Up.md](03_The_Gap_Build_Speed_Vs_Keeping_Up.md) | The gap: build speed vs keeping up | Building gets faster but understanding and review do not, so keeping-up moves to checks and ways back | gap, build speed, review, checks, ways back |
 
 ### Fleet control planes and setup
@@ -51,3 +59,5 @@ flowchart LR
 |---|---|---|---|
 | [09_Local_Fleet_Lab_Sandboxes_And_Worktrees.md](09_Local_Fleet_Lab_Sandboxes_And_Worktrees.md) | Local fleet lab, sandboxes and worktrees | Each Pi agent runs in a Docker Sandbox microVM in clone mode, each work item in its own worktree | sbx, docker sandbox, microvm, clone mode, worktree |
 | [10_Fleet_Lab_Threat_Model.md](10_Fleet_Lab_Threat_Model.md) | Fleet lab threat model | Every action falls in three zones: alone in the sandbox, with my approval, or never because a mechanism blocks it | threat model, zones, assets, boundaries, data flows |
+| [14_Four_Risks_Before_The_First_Run.md](14_Four_Risks_Before_The_First_Run.md) | Four risks before the first run | Data leaving for a provider, prompt injection, cost abuse and secrets in the repo, each put into the three zones | OWASP, prompt injection, key cap, privacy settings |
+| [15_Run_Gate_And_Remaining_Fleet_Risks.md](15_Run_Gate_And_Remaining_Fleet_Risks.md) | Run gate and the remaining risks | Supply chain, the poisoned return path and the steps to run before Level 1, each with undo and risk | run gate, path guard, return path, sbx |

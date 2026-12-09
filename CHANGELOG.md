@@ -2,6 +2,37 @@
 
 What's done, what's in progress, and what gaps remain. This is the only place that tracks the state of the knowledge base. See [AGENTS.md](AGENTS.md).
 
+## Week 3 Lecture 1 — Mechanics behind product engineering (in progress)
+
+Started: 2026-12-07. Folder: `Week3_Lecture_1_Product_Engineering/`. Sources: the S03E01 written lesson and the transcript of Kent's talk.
+
+### Done
+
+- **01 A factory raises the level I work at** (2026-12-09) — coder to engineer to product engineer, the two axes, industry sources on delegation and abstraction level. Folder README, root grid row and the S03E01 tool names added.
+- **02 Connect the agent to the data** (2026-12-09) — four moments of data, access against context, the lethal trifecta. DORA, Anthropic context engineering and Willison read.
+- **03 Act, ask or advise** (2026-12-09) — three autonomy levels from my AI workbook, a factor diagram, enforcement layers. Claude Code permissions and memory docs (read in part) and OWASP LLM06 read. A `Related:` line added to Lecture 2 note 9.
+- **04 PR quality starts in the ticket** (2026-12-09) — my CodeRabbit and Superpowers setup, what each reviewer reads, ticket criteria, evidence per criterion, PR size. CodeRabbit, Superpowers and Google pages read. Atlassian's acceptance-criteria page could not be read.
+- **05 What others recommend for change quality** (2026-12-09) — Google, DORA, Bacchelli and Bird, three 2026 papers, one 2024 industrial case, Faros and GitClear. Abstracts and landing pages only for the papers and vendor reports.
+- **06 A ticket is done when the user can do it** (2026-12-09) — two outcome checks per ticket, with a review reminder in `notes_for_later_use/` under S03E01.
+- **07 Subscriptions** (2026-12-09) — the lesson figure, primitive against adapters, subscriptions against lifecycle hooks, Grok Bot routine triggers. The talk was read as a written summary, not a transcript.
+- **08 Primitive against adapters** (2026-12-09) — the lesson figure, a cost chart, connectors that remain, when to choose which. Fowler (YAGNI), Metz and two Enterprise Integration Patterns pages read (the latter as summaries). Section 3 of 07 shortened to point here.
+- **09 Product engineer vs product manager** (2026-12-09) — the lesson figure, shared rows, SVPG and PostHog compared. PostHog's "What is a product engineer" page could not be read.
+- **10 Map the topic, explain it back** (2026-12-09) — the lesson figure, my read-repeat-rephrase loop with the granny test, the unknown-unknowns skill (instructions read, not run). Study figures from search summaries; SAGE and PNAS pages were blocked.
+- **11 Books for product engineers** (2026-12-09) — the four books from the lesson, with a reading reminder under S03E01. Only web pages read, not the books.
+- **Review fixes (CodeRabbit, PR 23)** (2026-12-09) — 03 autonomy arrow reversed; 06 states ordered verified, merged, done; 08 chart wording; 04 section 5 as a table; fact-check and source links in 04 to 11; reminder back-links. The two long notes are split with no content cut: Lecture 2 note 3 into 3 and 13, Lecture 5 note 02 into 02, 11 and 12, with section links repointed.
+- **Two notes brought within 150 lines** (2026-12-10, CodeRabbit outside-diff findings, PR 23) — Lecture 5 note 10 split into 10 (zones and assets), 14 (four risks) and 15 (run gate and remaining risks), with links repointed (including `AGENTS.md`). Lecture 2 note 9 trimmed of repeated advice.
+- **Scope diagrams in Lecture 2 (3, 13) and Lecture 5 (02, 11, 12, 13)** (2026-12-09) — what each note discusses and what is out of scope, with links. The sol-loop history moved from Lecture 5 note 11 to the new note 13.
+- **Consistency pass** (2026-12-09) — shorter file names and headings for the Week 3 notes, two-way links with earlier lectures where topics overlap, a new overview diagram, topic rows in the root README, a state diagram in 06 and fuller diagrams in 07 and 08.
+- **Diagrams redrawn in 01 to 05** (2026-12-09) — more detail, including a quadrant chart for the two axes. All 21 diagrams in the Week 3 folder render with mermaid-cli.
+- **Concept diagrams added to 01 to 04** (2026-12-09) — why and how loops, just-in-time retrieval sequence, enforcement layers, what each reviewer reads.
+
+### Gaps
+
+- Not covered yet: Review and Recommend, ownership, leverage foundations, contain.
+- DORA 2025 on AI as an amplifier: search summaries only, not used in a note.
+- The Anthropic study page was read in part.
+- The example permission rules in 03 were not run. Harnesses other than Claude Code not checked.
+
 ## Week 2 Lecture 5 — Agent reliability (in progress)
 
 Started: 2026-12-06. Folder: `Week2_Lecture_5_Agent_Reliability/`. Sources: the S02E05 written lesson and the audio transcript (retail-agent eval demo, Jev as a rubric judge).

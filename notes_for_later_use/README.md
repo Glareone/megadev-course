@@ -13,6 +13,7 @@ flowchart LR
     E3["S02E03 reminders (14)"] --> L3["Week 2, Lecture 3: MCP, resources and skills"]
     E4["S02E04 reminders (11)"] --> L4["Week 2, Lecture 4: A2A and multi-agent collaboration"]
     E5["S02E05 reminders (5)"] --> L5["Week 2, Lecture 5: Agent reliability"]
+    E6["S03E01 reminders (2)"] --> L6["Week 3, Lecture 1: Product engineering"]
     style E5 fill:#d44,stroke:#d44,color:#fff
 ```
 
@@ -116,3 +117,12 @@ Lecture README: [Week 2, Lecture 5](../Week2_Lecture_5_Agent_Reliability/README.
 | [2026-12-06-get-back-to-flaky-cases-and-step-replay-s02e05-note-09.md](2026-12-06-get-back-to-flaky-cases-and-step-replay-s02e05-note-09.md) | Get back to flaky cases and step replay | Align a failing and a passing trace, test the context at the divergent step, replay with one edit | flaky case, divergent step, replay, seed, fingerprint | 09 |
 | [2026-12-07-get-back-to-the-code-mode-sandbox-s02e05-note-12-13.md](2026-12-07-get-back-to-the-code-mode-sandbox-s02e05-note-12-13.md) | Get back to the Code Mode sandbox | Run the canary list from inside the sandbox I will use, decide the placement and whether shell is allowed | code mode, sandbox, egress proxy, canary, ssrf, metadata endpoint | 12, 13 |
 | [2026-12-07-get-back-to-replay-as-evidence-s02e05-note-14.md](2026-12-07-get-back-to-replay-as-evidence-s02e05-note-14.md) | Get back to replay as evidence | Run the whole replay experiment on one failing step with a placebo edit and stubbed tools | replay, placebo edit, counterfactual, regression case | 14 |
+
+## S03E01: mechanics behind product engineering
+
+Lecture README: [Week 3, Lecture 1](../Week3_Lecture_1_Product_Engineering/README.md)
+
+| File | Name | What to review | Keywords | Note |
+|---|---|---|---|---|
+| [2026-12-09-put-the-user-can-question-on-every-ticket-s03e01-note-06.md](2026-12-09-put-the-user-can-question-on-every-ticket-s03e01-note-06.md) | Put the user-can question on every ticket | Add the two outcome lines to five real tickets, set check dates, and see what they showed | outcome, ticket, definition of done, check date | 06 |
+| [2026-12-09-read-the-product-engineer-books-s03e01-note-11.md](2026-12-09-read-the-product-engineer-books-s03e01-note-11.md) | Read the product engineer books | Start with Getting Real and make one change after each book | books, Getting Real, Mom Test, Shape Up, Empowered | 11 |

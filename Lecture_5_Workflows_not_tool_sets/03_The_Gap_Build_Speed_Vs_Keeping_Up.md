@@ -2,7 +2,7 @@
 
 > Building gets faster every month, but my ability to understand, review, test and decide does not. The gap between the two grows with time, and it is the reason shipping is still slow. The answer is not to build less. It is to move the keeping-up work from my attention to checks, workflows and ways back that run without me.
 
-Related: [04 Executable Markdown](04_Executable_Markdown_Skills_As_Programs.md) · [02 Before the merge](02_Merge_Review_Second_Pair_Of_Eyes.md) · [08 Skills as building blocks](08_Skills_As_Building_Blocks.md) · [01 Skill or agent](01_Skill_Or_Agent_For_Explore_Loops.md) · [Lecture 2: 4 Context window](../Lecture_2_Context_Agents_md_Skills_Tools/4_context_window.md) · [Lecture 2: 5 Skills](../Lecture_2_Context_Agents_md_Skills_Tools/5_skills.md) · [Lecture 3: 4 Ask why](../Lecture_3_Simplify_Codebase_&_Knowledge_Base/04_Ask_Why.md) · [Lecture 4: 10 Automation](../Lecture_4_Harness/10_Automation_Repository_Agents.md) · [Lecture 4: 17 Cost per task](../Lecture_4_Harness/17_Cost_Per_Task.md)
+Related: [04 Executable Markdown](04_Executable_Markdown_Skills_As_Programs.md) · [02 Before the merge](02_Merge_Review_Second_Pair_Of_Eyes.md) · [08 Skills as building blocks](08_Skills_As_Building_Blocks.md) · [01 Skill or agent](01_Skill_Or_Agent_For_Explore_Loops.md) · [Lecture 2: 4 Context window](../Lecture_2_Context_Agents_md_Skills_Tools/4_context_window.md) · [Lecture 2: 5 Skills](../Lecture_2_Context_Agents_md_Skills_Tools/5_skills.md) · [Lecture 3: 4 Ask why](../Lecture_3_Simplify_Codebase_&_Knowledge_Base/04_Ask_Why.md) · [Lecture 4: 10 Automation](../Lecture_4_Harness/10_Automation_Repository_Agents.md) · [Lecture 4: 17 Cost per task](../Lecture_4_Harness/17_Cost_Per_Task.md) · [12 The way back](12_The_Way_Back_After_The_Merge.md)
 
 Source: S01E05 article, section "Speed of complexity growth" and its two figures (`img/build-vs-keep-up-gap.png`, `img/agent-fleet-where-my-time-goes.png`); my own reading of both. Lehman's laws and the DORA 2025 report checked on 2026-11-09 as search summaries. See [Fact-check](#fact-check).
 
@@ -50,7 +50,7 @@ The loop at the right is the part that hurts: the gap does not sit still. Parts 
 | Work | Why it stays slow | Where I see it |
 |---|---|---|
 | **Review** | Someone has to understand the change to vouch for it | The merge decision, [note 02](02_Merge_Review_Second_Pair_Of_Eyes.md) |
-| **Testing** | More components mean more cases. The article says testing alone can take longer than the agents' work | [02, the way back](02_Merge_Review_Second_Pair_Of_Eyes.md#7-the-other-side-of-the-button-the-way-back) |
+| **Testing** | More components mean more cases. The article says testing alone can take longer than the agents' work | [12, the way back](12_The_Way_Back_After_The_Merge.md#2-the-other-side-of-the-button-the-way-back) |
 | **Documentation** | Every new component adds text that has to stay true | Docs sync in the article's workflow list |
 | **People and process** | Teams and businesses change at human speed. They cannot see what a release did to users before the next one lands | Rollout, support, training |
 | **Agents asking for me** | Agents get stuck, wait for approval or fail silently, and each case needs my attention | Section 5: most of my time goes to the system, little to my work |
@@ -111,7 +111,7 @@ The lecturer's workflows hold two habits that shrink the gap by letting the agen
 | What I read | The diff | Proof: tests, a video of the bug and of the fix |
 | Where my gate is | Before the work | After the evidence |
 
-This lifts the grey curve only if the proof is real and the way back exists. The article warns that agents "can easily game" unit and e2e tests, so the proof must include using the app as a person would ([02, the way back](02_Merge_Review_Second_Pair_Of_Eyes.md#7-the-other-side-of-the-button-the-way-back)). Related: context rot in a long wide run ([Lecture 2: 4](../Lecture_2_Context_Agents_md_Skills_Tools/4_context_window.md)), and the agent asking when the raw input is vague ([Lecture 3: 3](../Lecture_3_Simplify_Codebase_&_Knowledge_Base/03_Agent_Asks_Dumb_Questions.md)). Automation that runs wide without me: [Lecture 4: 10](../Lecture_4_Harness/10_Automation_Repository_Agents.md).
+This lifts the grey curve only if the proof is real and the way back exists. The article warns that agents "can easily game" unit and e2e tests, so the proof must include using the app as a person would ([12, the way back](12_The_Way_Back_After_The_Merge.md#2-the-other-side-of-the-button-the-way-back)). Related: context rot in a long wide run ([Lecture 2: 4](../Lecture_2_Context_Agents_md_Skills_Tools/4_context_window.md)), and the agent asking when the raw input is vague ([Lecture 3: 3](../Lecture_3_Simplify_Codebase_&_Knowledge_Base/03_Agent_Asks_Dumb_Questions.md)). Automation that runs wide without me: [Lecture 4: 10](../Lecture_4_Harness/10_Automation_Repository_Agents.md).
 
 **Teach with a bad and a good example: write my taste once.** When an agent writes a PR title I cannot read, a two-minute skill with the bad output and the good one fixes it for every later session: "It will see the bad example, which is what it would have done, and it'll see the good example, which is what you want, and it will work."
 
@@ -128,7 +128,7 @@ I read the figure as a capacity problem, and the capacity is mine. A bigger cont
 
 1. **Build less.** Remove, simplify, refuse. The article puts removal above adding. It is also the cheapest way to shrink the gap.
 2. **Check without me.** Tests, evals, a second reviewer, an agent that uses the app. Every check that runs without me lifts the grey curve for one class of defect. [Note 02](02_Merge_Review_Second_Pair_Of_Eyes.md) is one such check.
-3. **Make wrong cheap.** Rollback, flags, staged rollout. What I cannot check before I ship I can still undo after ([02, the way back](02_Merge_Review_Second_Pair_Of_Eyes.md#7-the-other-side-of-the-button-the-way-back)).
+3. **Make wrong cheap.** Rollback, flags, staged rollout. What I cannot check before I ship I can still undo after ([12, the way back](12_The_Way_Back_After_The_Merge.md#2-the-other-side-of-the-button-the-way-back)).
 
 The article's one-line version, "we need to use AI to keep up with AI", fits moves 2 and 3. It does not cover move 1, and I would put move 1 first.
 

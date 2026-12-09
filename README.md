@@ -83,6 +83,7 @@ flowchart LR
 | [Week2_Lecture_3_MCP_MCP+Resources_Skills](Week2_Lecture_3_MCP_MCP+Resources_Skills/) | Week 2, lecture 3 (S02E03) | MCP beyond tools: resources, skills, instructions, events, apps, confirmations, sandboxes | mcp skills, router skill, hateoas, server instructions, mcp events, sandbox, mcp apps | 20 | [README](Week2_Lecture_3_MCP_MCP+Resources_Skills/README.md) |
 | [Week2_Lecture_4_A2A_Multi+Agent+Collaboration](Week2_Lecture_4_A2A_Multi+Agent+Collaboration/) | Week 2, lecture 4 (S02E04) | A2A and multi-agent collaboration: when a task earns a subagent, agents as services, delegation, access to resources | subagent, handoff, judge, fan-out, hierarchy, team, swarm, verifier, recovery, json-rpc, agent card, tool boundary, client and server, exposure, binding, front door, replicas, checkpointer, permissions, contracts, manager agent, self-healing, long runs, autonomy, quorum, replanning, HITL as DAG | 22 | [README](Week2_Lecture_4_A2A_Multi+Agent+Collaboration/README.md) |
 | [Week2_Lecture_5_Agent_Reliability](Week2_Lecture_5_Agent_Reliability/) | Week 2, lecture 5 (S02E05) | Agent reliability: guardrails, observability and evals, with the judge metrics and where they run | tool call validation, pydantic, code mode sandbox, egress proxy, vendor sandboxes, findings from production data, multi-turn cases, eval anatomy, generalization, g-eval, deepeval, deterministic checks, rouge, bertscore, pass^k, jev, hosting options, jev as judge, local eval stack, guardrails, topic scope, strategy for a change comparison, campaign stages, flaky cases, replay as evidence, data residency | 17 | [README](Week2_Lecture_5_Agent_Reliability/README.md) |
+| [Week3_Lecture_1_Product_Engineering](Week3_Lecture_1_Product_Engineering/) | Week 3, lecture 1 (S03E01) | Product engineering: output to outcome, ownership, judgment, primitives and leverage | product engineer, outcome, ownership, software factory, delegation, abstraction, data connections, autonomy levels, permissions, code review, acceptance criteria, change quality | 5 | [README](Week3_Lecture_1_Product_Engineering/README.md) |
 | [notes_for_later_use](notes_for_later_use/) | Week 2, all episodes | Short review reminders: what I want to check, decide or revisit later, by episode and lecture note | review, reminder, open question | 66 | [README](notes_for_later_use/README.md) |
 | Course setup | Before lecture 1 | How to connect an agent to the course and start a Challenge, and known sign-in issues | challenge, mcp, sign-in | 2 | [how-to-start-mega-dev-challenge.md](how-to-start-mega-dev-challenge.md), [mega-mcp-auth-issues.md](mega-mcp-auth-issues.md) |
 
@@ -214,6 +215,14 @@ limen runs on macOS and Linux. My notes read the commit `01fc400`: [Lecture 4: 0
 | [Spotify MCP server](https://github.com/iceener/spotify-streamable-mcp-server) | The lecturer's personal MCP server, used as the example of shaping tools | [05](Week2_Lecture_3_MCP_MCP+Resources_Skills/05_HATEOAS_In_MCP_Tool_Results_Spotify_Example.md) |
 | [Goose](https://github.com/aaif-goose/goose) | Client in the transcript that shows an MCP elicitation form | [15](Week2_Lecture_3_MCP_MCP+Resources_Skills/15_MCP_Apps_And_The_Lecturers_Preview_Tool.md) (elicitation compared with MCP Apps) |
 | [Mastra](https://mastra.ai/) | Framework in the transcript for MCP resources, code mode and skills | [01](Week2_Lecture_3_MCP_MCP+Resources_Skills/01_MCP_Resources_Static_Context_And_Sampling.md) (resources), [17](Week2_Lecture_3_MCP_MCP+Resources_Skills/17_Workspaces_And_Code_Sandboxes_In_Frameworks.md) (workspace) |
+
+### Tools and skills the lecture names (S03E01)
+
+| Name | What it does | Notes |
+|---|---|---|
+| [unknown-unknowns skill](https://github.com/overment/skills/tree/main/skills/unknown-unknowns) | Suggests questions I did not know to ask | Not yet covered |
+| Review and Recommend skill (Kent) | Gathers context, lists options with effort and one-way or two-way door, recommends one | Not yet covered |
+| [Agent Ready](https://www.agentready.org/) | Named for looking at what existing systems can offer agents | Not yet covered |
 
 ## Repository rules
 

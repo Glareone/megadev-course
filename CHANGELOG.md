@@ -2,6 +2,26 @@
 
 What's done, what's in progress, and what gaps remain. This is the only place that tracks the state of the knowledge base. See [AGENTS.md](AGENTS.md).
 
+## Week 3 Lecture 1 — Mechanics behind product engineering (in progress)
+
+Started: 2026-12-07. Folder: `Week3_Lecture_1_Product_Engineering/`. Sources: the S03E01 written lesson and the transcript of Kent's talk.
+
+### Done
+
+- **01 A factory raises the level I work at** (2026-12-09) — coder to engineer to product engineer, the two axes, industry sources on delegation and abstraction level. Folder README, root grid row and the S03E01 tool names added.
+- **02 Connect the agent to the data** (2026-12-09) — four moments of data, access against context, the lethal trifecta. DORA, Anthropic context engineering and Willison read.
+- **03 Act, ask or advise** (2026-12-09) — three autonomy levels from my AI workbook, a factor diagram, enforcement layers. Claude Code permissions and memory docs (read in part) and OWASP LLM06 read. A `Related:` line added to Lecture 2 note 9.
+- **04 PR quality starts in the ticket** (2026-12-09) — my CodeRabbit and Superpowers setup, what each reviewer reads, ticket criteria, evidence per criterion, PR size. CodeRabbit, Superpowers and Google pages read. Atlassian's acceptance-criteria page could not be read.
+- **05 What others recommend for change quality** (2026-12-09) — Google, DORA, Bacchelli and Bird, three 2026 papers, one 2024 industrial case, Faros and GitClear. Abstracts and landing pages only for the papers and vendor reports.
+- **Concept diagrams added to 01 to 04** (2026-12-09) — why and how loops, just-in-time retrieval sequence, enforcement layers, what each reviewer reads.
+
+### Gaps
+
+- Not covered yet: Review and Recommend, primitives against adapters, ownership, leverage foundations, contain.
+- DORA 2025 on AI as an amplifier: search summaries only, not used in a note.
+- The Anthropic study page was read in part.
+- The example permission rules in 03 were not run. Harnesses other than Claude Code not checked.
+
 ## Week 2 Lecture 5 — Agent reliability (in progress)
 
 Started: 2026-12-06. Folder: `Week2_Lecture_5_Agent_Reliability/`. Sources: the S02E05 written lesson and the audio transcript (retail-agent eval demo, Jev as a rubric judge).

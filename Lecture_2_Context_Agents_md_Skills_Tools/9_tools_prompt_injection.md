@@ -1,5 +1,7 @@
 # 9. Tools and prompt injection
 
+Related: [W3L1 02 Connect the agent to the data](../Week3_Lecture_1_Product_Engineering/02_Connect_The_Agent_To_The_Data_And_Let_It_Fetch_What_Each_Step_Needs.md)
+
 > **Warning (lecture):** models can make mistakes or be tricked into **extracting data from one tool and exposing it through another**. This is related to **prompt injection**, which remains an **open problem**. All models are still vulnerable, as Pliny the Liberator shows on his profile ([@elder_plinius](https://x.com/elder_plinius); the page did not load for us, so we have not read it).
 
 Even when we control which tools exist ([8 Tools: native and external](8_tools_native_and_external.md)), we still have to ask what else can fall under OWASP risks and attack vectors. This document explains the mechanics, shows how leakage between tools can happen, and gives a checklist and a safe way to test.

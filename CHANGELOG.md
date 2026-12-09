@@ -19,7 +19,7 @@ Started: 2026-12-07. Folder: `Week3_Lecture_1_Product_Engineering/`. Sources: th
 - **09 Product engineer vs product manager** (2026-12-09) — the lesson figure, shared rows, SVPG and PostHog compared. PostHog's "What is a product engineer" page could not be read.
 - **10 Map the topic, explain it back** (2026-12-09) — the lesson figure, my read-repeat-rephrase loop with the granny test, the unknown-unknowns skill (instructions read, not run). Study figures from search summaries; SAGE and PNAS pages were blocked.
 - **11 Books for product engineers** (2026-12-09) — the four books from the lesson, with a reading reminder under S03E01. Only web pages read, not the books.
-- **Review fixes (CodeRabbit, PR 23)** (2026-12-09) — 03 autonomy arrow reversed; 06 states ordered verified, merged, done; 08 chart wording; 04 section 5 as a table; fact-check and source links in 04 to 11; reminder back-links.
+- **Review fixes (CodeRabbit, PR 23)** (2026-12-09) — 03 autonomy arrow reversed; 06 states ordered verified, merged, done; 08 chart wording; 04 section 5 as a table; fact-check and source links in 04 to 11; reminder back-links. The two long notes are split with no content cut: Lecture 2 note 3 into 3 and 13, Lecture 5 note 02 into 02, 11 and 12, with section links repointed.
 - **Consistency pass** (2026-12-09) — shorter file names and headings for the Week 3 notes, two-way links with earlier lectures where topics overlap, a new overview diagram, topic rows in the root README, a state diagram in 06 and fuller diagrams in 07 and 08.
 - **Diagrams redrawn in 01 to 05** (2026-12-09) — more detail, including a quadrant chart for the two axes. All 21 diagrams in the Week 3 folder render with mermaid-cli.
 - **Concept diagrams added to 01 to 04** (2026-12-09) — why and how loops, just-in-time retrieval sequence, enforcement layers, what each reviewer reads.
@@ -29,7 +29,6 @@ Started: 2026-12-07. Folder: `Week3_Lecture_1_Product_Engineering/`. Sources: th
 - Not covered yet: Review and Recommend, ownership, leverage foundations, contain.
 - DORA 2025 on AI as an amplifier: search summaries only, not used in a note.
 - The Anthropic study page was read in part.
-- Lecture 2 note 3 and Lecture 5 note 02 are over the 150-line limit. Only a link was added to them; trimming or splitting is open.
 - The example permission rules in 03 were not run. Harnesses other than Claude Code not checked.
 
 ## Week 2 Lecture 5 — Agent reliability (in progress)

@@ -65,7 +65,7 @@ flowchart TD
 
 **Important:**
 - **"Markdown is kind of just a program at this point, you can have your program call another program the same way we would back in the Unix terminal days."** Skills form a graph, and the agent is good at calling one thing from another.
-- **Blocks are small and stable. Workflows change more often** ([note 02, the seven edits](02_Merge_Review_Second_Pair_Of_Eyes.md#how-the-sol-loop-got-here-seven-edits)).
+- **Blocks are small and stable. Workflows change more often** ([note 02, the seven edits](11_Reviewer_Agent_And_Revision_Loop.md#how-the-sol-loop-got-here-seven-edits)).
 - **The block set grows from pain.** The file-upload block exists because agents committed a giant video to the repository to show it in a PR. The lecturer built a tool and a skill so the video shows in the PR and stays out of the repo (the CLI can now attach files itself, see the fact-check).
 
 **Not important:** the exact list of blocks. Mine will differ.
@@ -90,7 +90,7 @@ flowchart LR
 | Used for | Small, clear changes: a screenshot of misaligned CSS, "fix it, full send" | Hairy ones: data flow from UI to harness, a database that does not persist, a memory leak |
 | The thread after | Archived on merge: "I'm mentally prepared to never see the thread again unless it asks me a question" | I read it |
 
-For a design discussion he uses a different block, Matt Pocock's grilling skill, to go back and forth until he knows what he wants. The two endings are the merge-button question from [note 02, section 7](02_Merge_Review_Second_Pair_Of_Eyes.md#7-the-other-side-of-the-button-the-way-back) turned into a switch I set per task: Full Send needs a revertable change and strong verification.
+For a design discussion he uses a different block, Matt Pocock's grilling skill, to go back and forth until he knows what he wants. The two endings are the merge-button question from [note 02, section 7](12_The_Way_Back_After_The_Merge.md#2-the-other-side-of-the-button-the-way-back) turned into a switch I set per task: Full Send needs a revertable change and strong verification.
 
 ## 6. Writing a block from a real annoyance
 

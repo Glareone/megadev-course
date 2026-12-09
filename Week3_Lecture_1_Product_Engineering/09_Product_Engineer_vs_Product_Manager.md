@@ -2,7 +2,7 @@
 
 > The product manager decides which problem to solve and why. The product engineer decides what the product must do to solve it. Value, scope, user impact and tradeoffs are shared.
 
-Related: [01 Coder to product engineer](01_Coder_Engineer_Product_Engineer.md) · [04 PR quality and the ticket](04_PR_Quality_Starts_In_The_Ticket.md) · [06 Done means the user can](06_Done_Means_The_User_Can.md) · [10 Mind map and explain it back](10_Mind_Map_And_Explain_It_Back.md) · [11 Books](11_Books_For_Product_Engineers.md)
+Related: [01 Coder to product engineer](01_Coder_Engineer_Product_Engineer.md) · [04 PR quality and the ticket](04_PR_Quality_Starts_In_The_Ticket.md) · [06 Done means the user can](06_Done_Means_The_User_Can.md) · [10 Mind map and explain it back](10_Mind_Map_And_Explain_It_Back.md) · [11 Books](11_Books_For_Product_Engineers.md) · [Reminder: get back to this](../notes_for_later_use/2026-12-09-read-the-product-engineer-books-s03e01-note-11.md)
 
 Source: the S03E01 written lesson and its figure, and the pages in Sources. Checked 2026-12-09.
 
@@ -120,12 +120,12 @@ PM: which problem and why. PE: what the product must do. Shared rows need a name
 |---|---|---|---|---|
 | 1 | PM decides which problem and why, PE decides what the product must do (lesson) | **Differs** in part: SVPG gives the PM outcome accountability and splits by risk, with a designer | [SVPG](https://www.svpg.com/four-big-risks/), 2017 | 2026-12-09 |
 | 2 | Engineers can take on much of product work | **Agrees** as one company's practice | [PostHog](https://posthog.com/blog/product-engineer-vs-product-manager), 2023 | 2026-12-09 |
-| 3 | The ownership levels in the figure | **Lecture-specific**: examples | S03E01 figure | 2026-12-09 |
+| 3 | The ownership levels in the figure | **Lecture-specific**: examples | [lesson figure 5](https://hq.mega.dev/figures/s03e01/artifacts/lesson/figure-5/frame.html) | 2026-12-09 |
 
 ## Sources
 
 - [SVPG, The four big risks](https://www.svpg.com/four-big-risks/)
 - [PostHog, Product engineer vs product manager](https://posthog.com/blog/product-engineer-vs-product-manager)
-- Figure: the S03E01 lesson, copied to `img/`
+- Figure: [lesson figure 5](https://hq.mega.dev/figures/s03e01/artifacts/lesson/figure-5/frame.html) (`s03e01-mechanics-behind-product-engineering.md`), copied to `img/`
 
 The pages were read through a fetch agent. The grouped diagram, the Discord example, the sequence and "My take" are my own reasoning.

@@ -43,7 +43,7 @@ xychart-beta
     line "primitive" [4, 5, 5]
 ```
 
-The upper line is adapters, the lower one after week 1 is the primitive.
+Adapters start lower (3 days against 4). From month 2 they are the upper line.
 
 ## 3. Adapters do not disappear
 
@@ -109,9 +109,9 @@ Ask what comes next, find the shared contract, and keep source code thin. Build 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
 | 1 | Adapters work short term and become a trap (lesson) | **Lecture-specific**: true when many sources of one shape follow | Fowler and Metz above give the counter case | 2026-12-09 |
-| 2 | The day counts show the saving | **Unverified**: the lesson calls them examples | S03E01 figure | 2026-12-09 |
+| 2 | The day counts show the saving | **Unverified**: the lesson calls them examples | [lesson figure 4](https://hq.mega.dev/figures/s03e01/artifacts/lesson/figure-4/frame.html) | 2026-12-09 |
 | 3 | Connecting sources and broadcasting events are separate, known patterns | **Agrees** | [Channel Adapter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ChannelAdapter.html), [Publish-Subscribe](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html), summaries of each pattern | 2026-12-09 |
 
 ## Sources
 
-The links in sections 3 and 4, read through a fetch agent. The figure is from the S03E01 lesson, copied to `img/`. Sections 3 and 4, the chart and "My take" are my own reasoning.
+The links in sections 3 and 4, read through a fetch agent. The figure is [lesson figure 4](https://hq.mega.dev/figures/s03e01/artifacts/lesson/figure-4/frame.html) (`s03e01-mechanics-behind-product-engineering.md`), copied to `img/`. Sections 3 and 4, the chart and "My take" are my own reasoning.

@@ -113,10 +113,10 @@ Map to find the gaps, explain to test the knowledge, and keep the explaining min
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | LLMs can suggest questions I did not know to ask (lesson) | **Lecture-specific**: a skill does it, no study read | The skill above | 2026-12-09 |
+| 1 | LLMs can suggest questions I did not know to ask (lesson) | **Lecture-specific**: a skill does it, no study read | [unknown-unknowns](https://github.com/overment/skills/blob/main/skills/unknown-unknowns/SKILL.md) | 2026-12-09 |
 | 2 | Mind maps help learning | **Unverified**: the evidence found is for concept maps. Verify before presenting | Schroeder et al. | 2026-12-09 |
 | 3 | The "Feynman technique" is Feynman's own | **Unverified**: popular name, no primary text found | [Learning by teaching](https://en.wikipedia.org/wiki/Learning_by_teaching) | 2026-12-09 |
 
 ## Sources
 
-The links in sections 4 and 5. The three study figures come from search summaries, so verify them before presenting. The figure is from the S03E01 lesson, copied to `img/`. The loop (read, repeat, rephrase, say something else, granny test) is my own practice.
+The links in sections 4 and 5. The three study figures come from search summaries, so verify them before presenting. The figure is [lesson figure 8](https://hq.mega.dev/figures/s03e01/artifacts/lesson/figure-8/frame.html) (`s03e01-mechanics-behind-product-engineering.md`), copied to `img/`. The loop (read, repeat, rephrase, say something else, granny test) is my own practice.

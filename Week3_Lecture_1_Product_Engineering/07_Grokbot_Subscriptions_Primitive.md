@@ -122,11 +122,14 @@ Hooks control the loop from inside. Subscriptions start it from outside. One pri
 | 1 | One subscriptions primitive covers mail, messaging, reviews, alerts and schedules | **Agrees** as a described design | [Talk write-up](https://ai.engineer/talks/7Y4sbZgBdnc-is-agent-harness-dead), a summary and not a transcript | 2026-12-09 |
 | 2 | Grok Bot offers these triggers | **Agrees** | [Routine triggers](https://docs.grok.com/grok-bot/routine-triggers) | 2026-12-09 |
 | 3 | The primitive handles dedupe | **Unverified**: not in the docs read | Same page, verify before presenting | 2026-12-09 |
+| 4 | 50 routines per Bot, 300 runs an hour in total, 200 per routine | **Agrees** | [Routine triggers](https://docs.grok.com/grok-bot/routine-triggers) | 2026-12-09 |
+| 5 | A run past an hourly limit fails and is not retried | **Agrees** | Same page | 2026-12-09 |
+| 6 | Each run spends usage | **Agrees** | Same page | 2026-12-09 |
 
 ## Sources
 
 - [AI Engineer, Is the agent harness dead? (Jediah Katz)](https://ai.engineer/talks/7Y4sbZgBdnc-is-agent-harness-dead)
 - [Grok Bot, routine triggers](https://docs.grok.com/grok-bot/routine-triggers) and [approvals, security and privacy](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
-- Figure: the S03E01 lesson, copied to `img/`
+- Figure: [lesson figure 3](https://hq.mega.dev/figures/s03e01/artifacts/lesson/figure-3/frame.html) (`s03e01-mechanics-behind-product-engineering.md`), copied to `img/`
 
 The pages were read through a fetch agent. The comparison with hooks, the diagrams, the build list and "My take" are my own reasoning.

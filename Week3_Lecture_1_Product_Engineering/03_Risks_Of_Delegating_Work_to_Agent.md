@@ -44,7 +44,7 @@ flowchart TD
     C -->|yes| T["ACT AND REPORT<br/>read logs, run tests, edit a branch"]
     V -->|"agent hands me"| H["Proposal, commands, way back"]
     Q -->|"after approval"| T2["Runs, then reports"]
-    T -.->|"evidence over time can move<br/>an action from ask to act"| Q
+    Q -.->|"evidence over time can move<br/>an action from ask to act"| T
     style V fill:#d44,stroke:#d44,color:#fff
     style T fill:#2a7,stroke:#2a7,color:#fff
 ```

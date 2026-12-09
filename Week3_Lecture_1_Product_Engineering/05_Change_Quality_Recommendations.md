@@ -2,7 +2,7 @@
 
 > Across the sources I read, the recurring advice is to keep changes small, fix quality while the code is written, make review comments short and actionable, and not to count agent review as human oversight.
 
-Related: [04 PR quality starts in the ticket](04_PR_Quality_Starts_In_The_Ticket.md) · [03 Risks of delegating](03_Risks_Of_Delegating_Work_to_Agent.md) · [Lecture 5: 02 Before the merge](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md) · [06 A ticket is done when the user can do it](06_Done_Means_The_User_Can.md)
+Related: [04 PR quality starts in the ticket](04_PR_Quality_Starts_In_The_Ticket.md) · [03 Risks of delegating](03_Risks_Of_Delegating_Work_to_Agent.md) · [Lecture 5: 02 Before the merge](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md) · [06 A ticket is done when the user can do it](06_Done_Means_The_User_Can.md) · [Reminder: get back to this](../notes_for_later_use/2026-12-09-put-the-user-can-question-on-every-ticket-s03e01-note-06.md)
 
 Source: the pages in Sources, read through a fetch agent. Checked 2026-12-09.
 
@@ -108,9 +108,10 @@ Small changes, quality at writing time, concrete comments, honest labelling of h
 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
-| 1 | Small changes are easier to review and roll back | **Agrees** | DORA small batches, Google | 2026-12-09 |
+| 1 | Small changes are easier to review and roll back | **Agrees** | [DORA small batches](https://dora.dev/capabilities/working-in-small-batches/), [Google](https://google.github.io/eng-practices/review/developer/small-cls.html) | 2026-12-09 |
 | 2 | AI review improves PR quality | **Differs: mixed**: comments get resolved, closure time rose, noise reported | [arXiv 2412.18531](https://arxiv.org/abs/2412.18531) | 2026-12-09 |
-| 3 | AI use raises bugs and duplication | **Unverified**: vendor reports only, verify before presenting | Faros, GitClear | 2026-12-09 |
+| 3 | High AI use goes with more bugs per PR | **Unverified**: vendor telemetry, verify before presenting | [Faros](https://www.faros.ai/research/ai-acceleration-whiplash), landing page | 2026-12-09 |
+| 4 | Duplicated code rose from 2023 to 2026 | **Unverified**: vendor trend data, cause not shown, verify before presenting | [GitClear](https://www.gitclear.com/the_ai_code_quality_maintainability_gap) | 2026-12-09 |
 
 ## Sources
 

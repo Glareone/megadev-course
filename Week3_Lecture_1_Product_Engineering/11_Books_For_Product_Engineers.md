@@ -76,8 +76,8 @@ Cut with Getting Real, check the problem with The Mom Test, frame the work with 
 | # | Claim | Verdict | Source | Checked |
 |---|---|---|---|---|
 | 1 | The Getting Real quote | **Agrees** | [Chapter page](https://basecamp.com/gettingreal/05.2-it-just-doesnt-matter) | 2026-12-09 |
-| 2 | Getting Real is from 2006 (lesson) | **Unverified**: the pages read state no year | S03E01 lesson | 2026-12-09 |
-| 3 | The books still help engineers in the AI era | **Lecture-specific** | S03E01 lesson | 2026-12-09 |
+| 2 | Getting Real is from 2006 (lesson) | **Unverified**: the pages read state no year | `s03e01-mechanics-behind-product-engineering.md`, "Takeaways" | 2026-12-09 |
+| 3 | The books still help engineers in the AI era | **Lecture-specific** | `s03e01-mechanics-behind-product-engineering.md`, "Takeaways" | 2026-12-09 |
 
 ## Sources
 

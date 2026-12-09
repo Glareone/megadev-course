@@ -2,7 +2,7 @@
 
 > I write testable acceptance criteria in the ticket, hand the same text to both reviewers, show evidence per criterion in a small PR, and keep for myself the question of whether the ticket was right.
 
-Related: [01 Factory and ownership](01_Coder_Engineer_Product_Engineer.md) · [03 Act, ask or advise](03_Risks_Of_Delegating_Work_to_Agent.md) · [Lecture 5: 02 Before the merge](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md) · [Lecture 5: 02, the way back](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md#7-the-other-side-of-the-button-the-way-back) · [05 What others recommend](05_Change_Quality_Recommendations.md) · [06 A ticket is done when the user can do it](06_Done_Means_The_User_Can.md) · [09 Product engineer vs product manager](09_Product_Engineer_vs_Product_Manager.md) · [11 Books](11_Books_For_Product_Engineers.md)
+Related: [01 Factory and ownership](01_Coder_Engineer_Product_Engineer.md) · [03 Act, ask or advise](03_Risks_Of_Delegating_Work_to_Agent.md) · [Lecture 5: 02 Before the merge](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md) · [Lecture 5: 02, the way back](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md#7-the-other-side-of-the-button-the-way-back) · [05 What others recommend](05_Change_Quality_Recommendations.md) · [06 A ticket is done when the user can do it](06_Done_Means_The_User_Can.md) · [09 Product engineer vs product manager](09_Product_Engineer_vs_Product_Manager.md) · [11 Books](11_Books_For_Product_Engineers.md) · [Reminder: get back to this](../notes_for_later_use/2026-12-09-put-the-user-can-question-on-every-ticket-s03e01-note-06.md)
 
 Source: my own review setup (CodeRabbit, plus Claude Code on a Haiku model with the Superpowers review skill), Kent's talk, and the pages in Sources. Checked 2026-12-09.
 
@@ -76,8 +76,7 @@ So a decision that lives only in a Jira comment reaches neither reviewer unless 
 
 Details that decide whether CodeRabbit checks the ticket at all:
 - The Jira key goes in the PR title, in the branch name, or in a line starting `Closes`, `Fixes`, `Resolves` or `Refs`. Any other mention adds no requirements.
-- An underscore next to the key in a branch name stops the match.
-- A closed issue counts as background only.
+- An underscore next to the key in a branch name stops the match, and a closed issue counts as background only.
 - Pre-merge checks default to `warning`, which does not block. Built-in checks also depend on the configuration version.
 
 ## 4. A ticket a reviewer can check
@@ -103,9 +102,11 @@ CodeRabbit also flags changes outside the linked issue, so an explicit "out of s
 
 ## 5. Size and the model
 
-- **Small PRs.** Google's guidance: 100 lines is usually reasonable, 1000 usually too large, and the number of files counts too. Large changes lose points in review. This applies to reviewers who are agents as my design assumption.
-- **Haiku as the first pass** is cheap enough to run on every change. For auth, data, money and migrations I escalate to a stronger model, as in [Lecture 5: 02](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md).
-- **Same family.** If Claude writes and Claude reviews, they can share blind spots. CodeRabbit adds another view, with no guarantee.
+| Rule | Example | Basis |
+|---|---|---|
+| **Small PRs**: file count matters too | Split a refactor from the sign-in change | Google: 100 lines is usually reasonable, 1000 too large. Applying it to agent reviewers is my assumption |
+| **Haiku first**, stronger model for auth, data, money, migrations | A text change stays on Haiku, a migration escalates | [Lecture 5: 02](../Lecture_5_Workflows_not_tool_sets/02_Merge_Review_Second_Pair_Of_Eyes.md) |
+| **Same family** shares blind spots | Claude writes, Claude and CodeRabbit review | My reasoning, no guarantee |
 
 ## My take
 
@@ -137,7 +138,8 @@ Quality in: a testable ticket. Catch: the same intent given to two reviewers, ev
 | 2 | Pre-merge checks warn by default and block only in `error` mode with Automatic Approvals | **Agrees** | [Pre-merge checks](https://docs.coderabbit.ai/pr-reviews/pre-merge-checks) | 2026-12-09 |
 | 3 | The Superpowers review takes requirements and two commits, and names no model | **Agrees** | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md), [reviewer prompt](https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/code-reviewer.md) | 2026-12-09 |
 | 4 | Small changes are reviewed more thoroughly | **Agrees** for human review | [Google, small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html) | 2026-12-09 |
-| 5 | My two-reviewer setup improves PR quality | **Unverified**: my experience, not measured | Own observation | 2026-12-09 |
+| 5 | Quality in, catch, contain is the order of work (Kent) | **Lecture-specific** | `s03e01-transcript.md`, the closing part on the week's three phases | 2026-12-09 |
+| 6 | My two-reviewer setup improves PR quality | **Unverified**: my experience, not measured | Own observation | 2026-12-09 |
 
 ## Sources
 

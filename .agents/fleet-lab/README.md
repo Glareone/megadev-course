@@ -54,7 +54,7 @@ git add .agents .claude && git commit -m "Add fleet-lab skills"
 
 **Level 0, Claude Code only, nothing installed.** Claude Code worker worktrees branch from the default branch, so the skills must be on it: merge `fleet/setup` into the default branch first (or install there directly). Start Claude Code in the target repo, then: `/fleet-plan rewrite links and remove build output`, approve items in `.fleet/items/`, then `/fleet-run`. Changes are isolated, execution is not.
 
-**Level 1, one Pi agent in a sandbox.** Set up through the ten-step **run gate** in [Lecture 5: 10 Fleet lab threat model](../../Lecture_5_Workflows_not_tool_sets/10_Fleet_Lab_Threat_Model.md#7-run-gate-for-level-1), one approved step at a time. It turns off SSH agent forwarding, sets the Locked Down network preset with one allow rule, uses a capped lab key, and pins `pi-kit` by digest. I type every secret myself, never the agent. The defaults (`Balanced`, forwarding on, `pi-kit:latest`) are not safe for this lab.
+**Level 1, one Pi agent in a sandbox.** Set up through the ten-step **run gate** in [Lecture 5: 15 Run gate](../../Lecture_5_Workflows_not_tool_sets/15_Run_Gate_And_Remaining_Fleet_Risks.md#3-run-gate-for-level-1), one approved step at a time. It turns off SSH agent forwarding, sets the Locked Down network preset with one allow rule, uses a capped lab key, and pins `pi-kit` by digest. I type every secret myself, never the agent. The defaults (`Balanced`, forwarding on, `pi-kit:latest`) are not safe for this lab.
 
 Right after `sbx create`, cap Pi's output tokens, or every call fails with 402 (Pi requests the model's maximum, 938,712 tokens for DeepSeek V4.1 Flash, and OpenRouter reserves that against the key's limit):
 
@@ -125,7 +125,7 @@ Both installers add `*.sh text eol=lf` to the target's `.gitattributes`, so a Wi
 ## Before trusting it
 
 - **Only the shell logic is tested.** On 2026-11-11 `install.sh` and `run-pi-workers.sh` ran against a throwaway repo with a stub `pi`: two items in parallel, one worktree and branch each, an `after:` item held back, an unapproved item ignored, started items skipped on a rerun. `install.ps1` and `run-pi-workers.ps1` passed the same test under PowerShell 7.4 in a Linux container, so the Windows symbolic-link fallback is not tested. No model, no `sbx` and no real Pi have run these skills yet.
-- **Security first.** Read [Lecture 5: 10 Fleet lab threat model](../../Lecture_5_Workflows_not_tool_sets/10_Fleet_Lab_Threat_Model.md) before any run. The skills' "never" rules are guidance. Only the mechanisms listed there make an action impossible.
+- **Security first.** Read [Lecture 5: 10 Fleet lab threat model](../../Lecture_5_Workflows_not_tool_sets/10_Fleet_Lab_Threat_Model.md) before any run. The skills' "never" rules are guidance. Only the mechanisms listed there and in [14 Four risks](../../Lecture_5_Workflows_not_tool_sets/14_Four_Risks_Before_The_First_Run.md) make an action impossible.
 - **Level 1 must prove three things first:** `--clone` works together with `--kit`, Pi inside `pi-kit` uses the proxy's placeholder key for OpenRouter, and the model id `deepseek/deepseek-v4.1-flash` exists (check with `/model`).
 - **`sbx exec` working directory.** The commands above assume `sbx exec` starts in the clone's root. If not, add `cd` to the clone path first.
 - **Claude Code worktrees branch from the default branch**, not from the branch I am on. If the skills live only on `fleet/setup`, merge them first or run Level 0 from the default branch.

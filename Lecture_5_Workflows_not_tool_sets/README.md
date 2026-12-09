@@ -14,6 +14,8 @@ flowchart LR
     RS --> HO["Herdr or Orca"]
     HO --> LAB["Local fleet lab"]
     LAB --> TM["Fleet lab threat model"]
+    TM --> FR["Four risks"]
+    TM --> RG["Run gate"]
     GAP["Gap: build speed vs keeping up"] --> MR["Merge review, second pair of eyes"]
     GAP --> EM
     MR --> RA["Reviewer agent and loop"]
@@ -57,3 +59,5 @@ flowchart LR
 |---|---|---|---|
 | [09_Local_Fleet_Lab_Sandboxes_And_Worktrees.md](09_Local_Fleet_Lab_Sandboxes_And_Worktrees.md) | Local fleet lab, sandboxes and worktrees | Each Pi agent runs in a Docker Sandbox microVM in clone mode, each work item in its own worktree | sbx, docker sandbox, microvm, clone mode, worktree |
 | [10_Fleet_Lab_Threat_Model.md](10_Fleet_Lab_Threat_Model.md) | Fleet lab threat model | Every action falls in three zones: alone in the sandbox, with my approval, or never because a mechanism blocks it | threat model, zones, assets, boundaries, data flows |
+| [14_Four_Risks_Before_The_First_Run.md](14_Four_Risks_Before_The_First_Run.md) | Four risks before the first run | Data leaving for a provider, prompt injection, cost abuse and secrets in the repo, each put into the three zones | OWASP, prompt injection, key cap, privacy settings |
+| [15_Run_Gate_And_Remaining_Fleet_Risks.md](15_Run_Gate_And_Remaining_Fleet_Risks.md) | Run gate and the remaining risks | Supply chain, the poisoned return path and the steps to run before Level 1, each with undo and risk | run gate, path guard, return path, sbx |

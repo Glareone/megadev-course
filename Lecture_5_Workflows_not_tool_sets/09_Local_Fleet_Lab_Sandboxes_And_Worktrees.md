@@ -81,7 +81,7 @@ flowchart TD
 | Level | Commands I type (exact syntax in the [kit README](../.agents/fleet-lab/README.md)) | I move up when |
 |---|---|---|
 | 0 | `/fleet-plan` then `/fleet-run` in Claude Code | Plans are good and items do not overlap |
-| 1 | The run gate of [note 10](10_Fleet_Lab_Threat_Model.md#7-run-gate-for-level-1), then `sbx run --clone --kit docker.io/sbx/pi-kit@sha256:<digest> pi`, one item by hand | I fetched one clean branch from the sandbox |
+| 1 | The run gate of [note 15](15_Run_Gate_And_Remaining_Fleet_Risks.md#3-run-gate-for-level-1), then `sbx run --clone --kit docker.io/sbx/pi-kit@sha256:<digest> pi`, one item by hand | I fetched one clean branch from the sandbox |
 | 2 | `sbx exec <name> -- .agents/skills/fleet-run/scripts/run-pi-workers.sh 3` | Three branches come back, each with a status block |
 | 3 | One `sbx run --clone` per item, started from my Mac | A worker needs its own tools or services, or I don't trust one item's code near the others |
 
@@ -162,7 +162,7 @@ The lecturer's question is which control plane runs the fleet. The local lab sho
 ## Cautions
 
 - **Not run yet.** The kit is written from the docs. The `--clone` and `--kit` combination, Pi inside `pi-kit`, and the placeholder key with Pi's OpenRouter client are the three things Level 1 must prove first.
-- **Defaults are not safe for this lab.** SSH agent forwarding is on and the Balanced preset allows whole categories of hosts. The threat model ([10](10_Fleet_Lab_Threat_Model.md)) turns forwarding off, uses Locked Down with one allow rule, and gives the run gate for Level 1.
+- **Defaults are not safe for this lab.** SSH agent forwarding is on and the Balanced preset allows whole categories of hosts. The threat model ([10](10_Fleet_Lab_Threat_Model.md)) turns forwarding off, uses Locked Down with one allow rule, and [15](15_Run_Gate_And_Remaining_Fleet_Risks.md) gives the run gate for Level 1.
 - **Clone mode reads everything in the repo**, including git-ignored files. No `.env` in a repo I hand to a sandbox.
 - **Cheap models fail quietly.** A worker can claim "done" with a weak check. The done-check must be a command, and the reviewer runs on another family.
 
